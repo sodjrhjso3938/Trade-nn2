@@ -1,0 +1,2868 @@
+local Players = game:GetService("Players")
+local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local GH_HOST = "https://raw.githubusercontent." .. "com/"
+local GH_PATH = "sodjrhjso3938/Trade-nn2/refs/heads/main/mm2_supreme_values_full.txt"
+local VALUES_URL = GH_HOST .. GH_PATH
+
+local WAIT_TIME = 7
+local REQUEST_DELAY = 1.5
+local ROUND_COOLDOWN = 2.5
+local TRADE_DISABLED_CHECK_TIME = 2.6
+local STUCK_TIMEOUT = WAIT_TIME + 2
+local OFFER_CHANGE_COOLDOWN = 6.5
+local MAX_TRADE_DURATION = 180
+local SHOWCASE_COUNT = 4
+
+local VAL_UNIT = 100
+local PTS_COMMON = 1
+local PTS_UNCOMMON = 3
+local PTS_RARE = 7
+local PTS_LEGEND = 20
+local PTS_VINTAGE = 25
+local PTS_HIGH_TIER = 150
+local PTS_CHROMA_FALLBACK = 300
+
+local RARITY_PROFILES = {
+	{ Tier = "common", R = 106, G = 106, B = 106, Pts = PTS_COMMON, Label = "Common" },
+	{ Tier = "uncommon", R = 0, G = 255, B = 255, Pts = PTS_UNCOMMON, Label = "Uncommon" },
+	{ Tier = "rare", R = 0, G = 200, B = 0, Pts = PTS_RARE, Label = "Rare" },
+	{ Tier = "legendary", R = 220, G = 0, B = 5, Pts = PTS_LEGEND, Label = "Legendary" },
+	{ Tier = "vintage", R = 255, G = 215, B = 0, Pts = PTS_VINTAGE, Label = "Vintage" },
+	{ Tier = "godly", R = 255, G = 0, B = 179, Pts = PTS_HIGH_TIER, Label = "Godly" },
+	{ Tier = "ancient", R = 100, G = 10, B = 255, Pts = PTS_HIGH_TIER, Label = "Ancient" },
+}
+
+local MIN_FAIR_RATIO = 0.45
+local MAX_PROFIT_RATIO = 0.60
+local ENABLE_SHOWCASE = true
+local ENABLE_CONSOLE_LOGS = true
+local ENABLE_TRADE_LOGS = true
+local forceRebalanceFlag = false
+
+local ItemDatabaseByTypedTier = {}
+local ItemDatabaseByType = {}
+local ItemDatabaseByTier = {}
+local ItemDatabaseFallback = {}
+local PetNamesSet = {}
+local WeaponTypeByAssetId = {}
+local WeaponTypeByKey = {}
+local TradeHistory = {}
+local isDatabaseLoaded = false
+
+local function extractTrueAssetId(img)
+	local s = tostring(img or "")
+	if s == "" then return "" end
+	local thumbId = s:match("[?&]id=(%d+)")
+	if thumbId then return thumbId end
+	local rbxId = s:match("rbxassetid://(%d+)")
+	if rbxId then return rbxId end
+	return s
+end
+
+local function loadGameWeaponTypes()
+	table.clear(WeaponTypeByAssetId)
+	table.clear(WeaponTypeByKey)
+	for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
+		if obj:IsA("ModuleScript") then
+			local low = obj.Name:lower()
+			if low:find("database") or low:find("item") or low:find("weapon") then
+				local ok, data = pcall(require, obj)
+				if ok and type(data) == "table" then
+					local weaponsTbl = data.Weapons or data
+					if type(weaponsTbl) == "table" then
+						for id, info in pairs(weaponsTbl) do
+							if type(info) == "table" and info.ItemType then
+								local iType = tostring(info.ItemType):lower()
+								local wKind = nil
+								if iType:find("knife") then
+									wKind = "knife"
+								elseif iType:find("gun") then
+									wKind = "gun"
+								end
+								if wKind then
+									WeaponTypeByKey[tostring(id):lower()] = wKind
+									local assetId = extractTrueAssetId(info.Image or info.Icon or "")
+									if assetId ~= "" then
+										WeaponTypeByAssetId[assetId] = wKind
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+pcall(loadGameWeaponTypes)
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AutoTradeScannerMenu"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 9999
+ScreenGui.IgnoreGuiInset = false
+ScreenGui.Parent = PlayerGui
+
+local FULL_WIDTH, FULL_HEIGHT, MIN_HEIGHT = 420, 480, 38
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, FULL_WIDTH, 0, 0)
+MainFrame.Position = UDim2.new(0.02, 0, 0.5, -240)
+MainFrame.BackgroundColor3 = Color3.fromRGB(16, 26, 34)
+MainFrame.BackgroundTransparency = 1
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(160, 195, 215)
+MainStroke.Transparency = 1
+MainStroke.Thickness = 1
+MainStroke.Parent = MainFrame
+
+TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+	Size = UDim2.new(0, FULL_WIDTH, 0, FULL_HEIGHT),
+	BackgroundTransparency = 0.2
+}):Play()
+TweenService:Create(MainStroke, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+	Transparency = 0.65
+}):Play()
+
+local DotPattern = Instance.new("ImageLabel")
+DotPattern.Size = UDim2.new(1, 0, 1, 0)
+DotPattern.BackgroundTransparency = 1
+DotPattern.Image = "rbxassetid://6071575925"
+DotPattern.ImageColor3 = Color3.fromRGB(140, 185, 215)
+DotPattern.ImageTransparency = 0.86
+DotPattern.ScaleType = Enum.ScaleType.Tile
+DotPattern.TileSize = UDim2.new(0, 18, 0, 18)
+DotPattern.Parent = MainFrame
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, MIN_HEIGHT)
+TopBar.BackgroundColor3 = Color3.fromRGB(22, 34, 44)
+TopBar.BackgroundTransparency = 0.35
+TopBar.BorderSizePixel = 0
+TopBar.ZIndex = 2
+TopBar.Parent = MainFrame
+
+local TopDivider = Instance.new("Frame")
+TopDivider.Size = UDim2.new(1, 0, 0, 1)
+TopDivider.Position = UDim2.new(0, 0, 1, -1)
+TopDivider.BackgroundColor3 = Color3.fromRGB(160, 195, 215)
+TopDivider.BackgroundTransparency = 0.72
+TopDivider.BorderSizePixel = 0
+TopDivider.ZIndex = 2
+TopDivider.Parent = TopBar
+
+do
+	local dragging, dragStart, startPos = false, Vector2.zero, UDim2.new()
+	TopBar.InputBegan:Connect(function(inp)
+		if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = Vector2.new(inp.Position.X, inp.Position.Y)
+			startPos = MainFrame.Position
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(inp)
+		if dragging and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then
+			local d = Vector2.new(inp.Position.X, inp.Position.Y) - dragStart
+			MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(inp)
+		if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+end
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -80, 1, 0)
+Title.Position = UDim2.new(0, 14, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "Auto Trade Helper"
+Title.TextColor3 = Color3.fromRGB(225, 238, 245)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 15
+Title.ZIndex = 3
+Title.Parent = TopBar
+
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Size = UDim2.new(0, 34, 0, MIN_HEIGHT)
+MinimizeBtn.Position = UDim2.new(1, -68, 0, 0)
+MinimizeBtn.BackgroundTransparency = 1
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(190, 210, 225)
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.TextSize = 18
+MinimizeBtn.ZIndex = 3
+MinimizeBtn.Parent = TopBar
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 34, 0, MIN_HEIGHT)
+CloseBtn.Position = UDim2.new(1, -34, 0, 0)
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(225, 110, 110)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 15
+CloseBtn.ZIndex = 3
+CloseBtn.Parent = TopBar
+
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, 0, 1, -MIN_HEIGHT)
+Content.Position = UDim2.new(0, 0, 0, MIN_HEIGHT)
+Content.BackgroundTransparency = 1
+Content.ZIndex = 2
+Content.Parent = MainFrame
+
+local function makeStroke(parent, color, trans)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Transparency = trans
+	s.Thickness = 1
+	s.Parent = parent
+	return s
+end
+
+local function createCheckbox(parent, posY, labelText, defaultState, onToggle)
+	local holder = Instance.new("TextButton")
+	holder.Size = UDim2.new(1, -28, 0, 26)
+	holder.Position = UDim2.new(0, 14, 0, posY)
+	holder.BackgroundTransparency = 1
+	holder.Text = ""
+	holder.ZIndex = 3
+	holder.Parent = parent
+
+	local box = Instance.new("Frame")
+	box.Size = UDim2.new(0, 20, 0, 20)
+	box.Position = UDim2.new(0, 0, 0.5, -10)
+	box.BackgroundColor3 = Color3.fromRGB(16, 24, 30)
+	box.BackgroundTransparency = 0.35
+	box.BorderSizePixel = 0
+	box.ZIndex = 3
+	box.Parent = holder
+	makeStroke(box, Color3.fromRGB(215, 228, 238), 0.25)
+
+	local fill = Instance.new("Frame")
+	fill.Size = UDim2.new(1, -6, 1, -6)
+	fill.Position = UDim2.new(0, 3, 0, 3)
+	fill.BackgroundColor3 = Color3.fromRGB(240, 246, 252)
+	fill.BorderSizePixel = 0
+	fill.Visible = defaultState
+	fill.ZIndex = 4
+	fill.Parent = box
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -30, 1, 0)
+	lbl.Position = UDim2.new(0, 30, 0, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = labelText
+	lbl.TextColor3 = Color3.fromRGB(230, 238, 245)
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Font = Enum.Font.Gotham
+	lbl.TextSize = 13
+	lbl.ZIndex = 3
+	lbl.Parent = holder
+
+	local state = defaultState
+	local function setState(newState)
+		state = newState
+		fill.Visible = state
+		onToggle(state)
+	end
+	holder.MouseButton1Click:Connect(function()
+		setState(not state)
+	end)
+	return { SetState = setState, GetState = function() return state end }
+end
+
+local AutoTradeCheckbox
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, -28, 0, 18)
+StatusLabel.Position = UDim2.new(0, 14, 0, 40)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Статус: Инициализация..."
+StatusLabel.TextColor3 = Color3.fromRGB(175, 210, 235)
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextSize = 12
+StatusLabel.ZIndex = 3
+StatusLabel.Parent = Content
+
+local TabBar = Instance.new("Frame")
+TabBar.Size = UDim2.new(1, -28, 0, 28)
+TabBar.Position = UDim2.new(0, 14, 0, 64)
+TabBar.BackgroundColor3 = Color3.fromRGB(18, 27, 35)
+TabBar.BackgroundTransparency = 0.25
+TabBar.BorderSizePixel = 0
+TabBar.ZIndex = 5
+TabBar.Parent = Content
+makeStroke(TabBar, Color3.fromRGB(140, 175, 200), 0.7)
+
+local function makeTabBtn(text, xScale, wScale)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(wScale, 0, 1, 0)
+	b.Position = UDim2.new(xScale, 0, 0, 0)
+	b.BackgroundColor3 = Color3.fromRGB(20, 30, 38)
+	b.BackgroundTransparency = 0.6
+	b.BorderSizePixel = 0
+	b.Text = text
+	b.TextColor3 = Color3.fromRGB(175, 198, 215)
+	b.Font = Enum.Font.Gotham
+	b.TextSize = 12
+	b.ZIndex = 6
+	b.Parent = TabBar
+	return b
+end
+
+local TabTradesBtn = makeTabBtn("Трейд-логи", 0, 0.333)
+local TabLogsBtn = makeTabBtn("Логи", 0.333, 0.333)
+local TabSettingsBtn = makeTabBtn("Настройки", 0.666, 0.334)
+
+local function makePage(visible)
+	local p = Instance.new("Frame")
+	p.Size = UDim2.new(1, -28, 1, -104)
+	p.Position = UDim2.new(0, 14, 0, 98)
+	p.BackgroundTransparency = 1
+	p.Visible = visible
+	p.ZIndex = 3
+	p.Parent = Content
+	return p
+end
+
+local TradesPage = makePage(true)
+local LogsPage = makePage(false)
+local SettingsPage = makePage(false)
+SettingsPage.BackgroundColor3 = Color3.fromRGB(14, 21, 27)
+SettingsPage.BackgroundTransparency = 0.25
+makeStroke(SettingsPage, Color3.fromRGB(140, 175, 200), 0.72)
+
+local function styleTab(btn, active)
+	btn.BackgroundColor3 = active and Color3.fromRGB(36, 56, 74) or Color3.fromRGB(20, 30, 38)
+	btn.BackgroundTransparency = active and 0.15 or 0.6
+	btn.Font = active and Enum.Font.GothamBold or Enum.Font.Gotham
+	btn.TextColor3 = active and Color3.fromRGB(240, 248, 255) or Color3.fromRGB(175, 198, 215)
+end
+
+local function switchTab(tabName)
+	TradesPage.Visible = (tabName == "Trades")
+	LogsPage.Visible = (tabName == "Logs")
+	SettingsPage.Visible = (tabName == "Settings")
+	styleTab(TabTradesBtn, tabName == "Trades")
+	styleTab(TabLogsBtn, tabName == "Logs")
+	styleTab(TabSettingsBtn, tabName == "Settings")
+end
+
+switchTab("Trades")
+TabTradesBtn.MouseButton1Click:Connect(function() switchTab("Trades") end)
+TabLogsBtn.MouseButton1Click:Connect(function() switchTab("Logs") end)
+TabSettingsBtn.MouseButton1Click:Connect(function() switchTab("Settings") end)
+
+local TradesHeader = Instance.new("Frame")
+TradesHeader.Size = UDim2.new(1, 0, 0, 24)
+TradesHeader.BackgroundTransparency = 1
+TradesHeader.ZIndex = 4
+TradesHeader.Parent = TradesPage
+
+local TradesSummaryLabel = Instance.new("TextLabel")
+TradesSummaryLabel.Size = UDim2.new(1, -82, 1, 0)
+TradesSummaryLabel.BackgroundTransparency = 1
+TradesSummaryLabel.Text = "Всего: 0 | Плюс: +0.00 Val"
+TradesSummaryLabel.TextColor3 = Color3.fromRGB(190, 220, 240)
+TradesSummaryLabel.TextXAlignment = Enum.TextXAlignment.Left
+TradesSummaryLabel.Font = Enum.Font.GothamBold
+TradesSummaryLabel.TextSize = 11
+TradesSummaryLabel.ZIndex = 4
+TradesSummaryLabel.Parent = TradesHeader
+
+local ClearTradesBtn = Instance.new("TextButton")
+ClearTradesBtn.Size = UDim2.new(0, 76, 0, 20)
+ClearTradesBtn.Position = UDim2.new(1, -76, 0, 2)
+ClearTradesBtn.BackgroundColor3 = Color3.fromRGB(24, 34, 42)
+ClearTradesBtn.BackgroundTransparency = 0.25
+ClearTradesBtn.Text = "Очистить"
+ClearTradesBtn.TextColor3 = Color3.fromRGB(210, 225, 235)
+ClearTradesBtn.Font = Enum.Font.Gotham
+ClearTradesBtn.TextSize = 11
+ClearTradesBtn.ZIndex = 4
+ClearTradesBtn.Parent = TradesHeader
+makeStroke(ClearTradesBtn, Color3.fromRGB(140, 175, 200), 0.7)
+
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Size = UDim2.new(1, 0, 1, -28)
+Scroll.Position = UDim2.new(0, 0, 0, 28)
+Scroll.BackgroundColor3 = Color3.fromRGB(14, 21, 27)
+Scroll.BackgroundTransparency = 0.25
+Scroll.BorderSizePixel = 0
+Scroll.ScrollBarThickness = 4
+Scroll.ScrollBarImageColor3 = Color3.fromRGB(140, 175, 200)
+Scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+Scroll.ZIndex = 3
+Scroll.Parent = TradesPage
+makeStroke(Scroll, Color3.fromRGB(140, 175, 200), 0.72)
+
+local ListLayout = Instance.new("UIListLayout")
+ListLayout.Padding = UDim.new(0, 5)
+ListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ListLayout.Parent = Scroll
+
+local DetailOverlay = Instance.new("Frame")
+DetailOverlay.Size = UDim2.new(1, 0, 1, 0)
+DetailOverlay.BackgroundColor3 = Color3.fromRGB(12, 19, 25)
+DetailOverlay.BackgroundTransparency = 0.03
+DetailOverlay.BorderSizePixel = 0
+DetailOverlay.Visible = false
+DetailOverlay.ZIndex = 30
+DetailOverlay.Parent = TradesPage
+makeStroke(DetailOverlay, Color3.fromRGB(155, 195, 220), 0.45)
+
+local DetailHeader = Instance.new("Frame")
+DetailHeader.Size = UDim2.new(1, 0, 0, 30)
+DetailHeader.BackgroundColor3 = Color3.fromRGB(22, 34, 44)
+DetailHeader.BackgroundTransparency = 0.2
+DetailHeader.BorderSizePixel = 0
+DetailHeader.ZIndex = 31
+DetailHeader.Parent = DetailOverlay
+
+local DetailTitle = Instance.new("TextLabel")
+DetailTitle.Size = UDim2.new(1, -86, 1, 0)
+DetailTitle.Position = UDim2.new(0, 10, 0, 0)
+DetailTitle.BackgroundTransparency = 1
+DetailTitle.Text = "Детали трейда"
+DetailTitle.TextColor3 = Color3.fromRGB(235, 245, 255)
+DetailTitle.TextXAlignment = Enum.TextXAlignment.Left
+DetailTitle.Font = Enum.Font.GothamBold
+DetailTitle.TextSize = 12
+DetailTitle.ZIndex = 32
+DetailTitle.Parent = DetailHeader
+
+local DetailCloseBtn = Instance.new("TextButton")
+DetailCloseBtn.Size = UDim2.new(0, 72, 0, 22)
+DetailCloseBtn.Position = UDim2.new(1, -78, 0.5, -11)
+DetailCloseBtn.BackgroundColor3 = Color3.fromRGB(42, 58, 72)
+DetailCloseBtn.BackgroundTransparency = 0.15
+DetailCloseBtn.BorderSizePixel = 0
+DetailCloseBtn.Text = "Закрыть"
+DetailCloseBtn.TextColor3 = Color3.fromRGB(240, 246, 252)
+DetailCloseBtn.Font = Enum.Font.GothamBold
+DetailCloseBtn.TextSize = 11
+DetailCloseBtn.ZIndex = 32
+DetailCloseBtn.Parent = DetailHeader
+DetailCloseBtn.MouseButton1Click:Connect(function() DetailOverlay.Visible = false end)
+
+local function makeOfferDetailBox(posY, titleText, borderColor, titleColor)
+	local box = Instance.new("Frame")
+	box.Size = UDim2.new(1, -16, 0, 104)
+	box.Position = UDim2.new(0, 8, 0, posY)
+	box.BackgroundColor3 = Color3.fromRGB(20, 30, 38)
+	box.BackgroundTransparency = 0.2
+	box.BorderSizePixel = 0
+	box.ZIndex = 31
+	box.Parent = DetailOverlay
+	makeStroke(box, borderColor, 0.55)
+
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.new(1, -12, 0, 20)
+	t.Position = UDim2.new(0, 8, 0, 2)
+	t.BackgroundTransparency = 1
+	t.Text = titleText
+	t.TextColor3 = titleColor
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.Font = Enum.Font.GothamBold
+	t.TextSize = 11
+	t.ZIndex = 32
+	t.Parent = box
+
+	local body = Instance.new("TextLabel")
+	body.Size = UDim2.new(1, -16, 1, -24)
+	body.Position = UDim2.new(0, 8, 0, 22)
+	body.BackgroundTransparency = 1
+	body.Text = "—"
+	body.TextColor3 = Color3.fromRGB(230, 238, 245)
+	body.TextXAlignment = Enum.TextXAlignment.Left
+	body.TextYAlignment = Enum.TextYAlignment.Top
+	body.Font = Enum.Font.Gotham
+	body.TextSize = 11
+	body.TextWrapped = true
+	body.ZIndex = 32
+	body.Parent = box
+	return body
+end
+
+local YourBoxItems = makeOfferDetailBox(36, "МОЙ ОФФЕР (Отдали):", Color3.fromRGB(220, 155, 115), Color3.fromRGB(255, 195, 145))
+local TheirBoxItems = makeOfferDetailBox(146, "ИХ ОФФЕР (Получили):", Color3.fromRGB(125, 190, 240), Color3.fromRGB(145, 215, 255))
+
+local DetailProfitBanner = Instance.new("Frame")
+DetailProfitBanner.Size = UDim2.new(1, -16, 0, 42)
+DetailProfitBanner.Position = UDim2.new(0, 8, 1, -48)
+DetailProfitBanner.BackgroundColor3 = Color3.fromRGB(24, 72, 46)
+DetailProfitBanner.BackgroundTransparency = 0.15
+DetailProfitBanner.BorderSizePixel = 0
+DetailProfitBanner.ZIndex = 31
+DetailProfitBanner.Parent = DetailOverlay
+
+local DetailProfitLabel = Instance.new("TextLabel")
+DetailProfitLabel.Size = UDim2.new(1, -14, 1, 0)
+DetailProfitLabel.Position = UDim2.new(0, 8, 0, 0)
+DetailProfitLabel.BackgroundTransparency = 1
+DetailProfitLabel.Text = "ИТОГО: +0.00 Val"
+DetailProfitLabel.TextColor3 = Color3.fromRGB(130, 255, 175)
+DetailProfitLabel.TextXAlignment = Enum.TextXAlignment.Left
+DetailProfitLabel.Font = Enum.Font.GothamBold
+DetailProfitLabel.TextSize = 12
+DetailProfitLabel.TextWrapped = true
+DetailProfitLabel.ZIndex = 32
+DetailProfitLabel.Parent = DetailProfitBanner
+
+local function openTradeDetailModal(rec)
+	local statusWord = rec.Success and "ЗАВЕРШЕНО" or "ОТКЛОНЕНО"
+	DetailTitle.Text = string.format("[%s] %s — %s", rec.TimeStr, rec.Partner, statusWord)
+	YourBoxItems.Text = rec.YourItemsText ~= "" and rec.YourItemsText or "пусто"
+	TheirBoxItems.Text = rec.TheirItemsText ~= "" and rec.TheirItemsText or "пусто"
+
+	if rec.Success then
+		DetailProfitBanner.BackgroundColor3 = Color3.fromRGB(24, 76, 48)
+		DetailProfitLabel.TextColor3 = Color3.fromRGB(130, 255, 175)
+		DetailProfitLabel.Text = string.format("НАСКОЛЬКО В ПЛЮС: +%s", rec.ProfitValStr)
+	else
+		DetailProfitBanner.BackgroundColor3 = Color3.fromRGB(85, 32, 36)
+		DetailProfitLabel.TextColor3 = Color3.fromRGB(255, 170, 170)
+		DetailProfitLabel.Text = string.format("ОТКЛОНЕНО: %s\n(Разница в окне была: %s)", rec.Reason, rec.ProfitValStr)
+	end
+	DetailOverlay.Visible = true
+end
+local LogHeader = Instance.new("Frame")
+LogHeader.Size = UDim2.new(1, 0, 0, 24)
+LogHeader.BackgroundTransparency = 1
+LogHeader.ZIndex = 3
+LogHeader.Parent = LogsPage
+
+local LogTitle = Instance.new("TextLabel")
+LogTitle.Size = UDim2.new(0.6, 0, 1, 0)
+LogTitle.BackgroundTransparency = 1
+LogTitle.Text = "Console Logs"
+LogTitle.TextColor3 = Color3.fromRGB(185, 205, 220)
+LogTitle.TextXAlignment = Enum.TextXAlignment.Left
+LogTitle.Font = Enum.Font.GothamBold
+LogTitle.TextSize = 12
+LogTitle.ZIndex = 3
+LogTitle.Parent = LogHeader
+
+local ClearLogBtn = Instance.new("TextButton")
+ClearLogBtn.Size = UDim2.new(0, 75, 0, 20)
+ClearLogBtn.Position = UDim2.new(1, -75, 0, 2)
+ClearLogBtn.BackgroundColor3 = Color3.fromRGB(24, 34, 42)
+ClearLogBtn.BackgroundTransparency = 0.25
+ClearLogBtn.Text = "Clear"
+ClearLogBtn.TextColor3 = Color3.fromRGB(210, 225, 235)
+ClearLogBtn.Font = Enum.Font.Gotham
+ClearLogBtn.TextSize = 11
+ClearLogBtn.ZIndex = 3
+ClearLogBtn.Parent = LogHeader
+makeStroke(ClearLogBtn, Color3.fromRGB(140, 175, 200), 0.7)
+
+local LogScroll = Instance.new("ScrollingFrame")
+LogScroll.Size = UDim2.new(1, 0, 1, -28)
+LogScroll.Position = UDim2.new(0, 0, 0, 28)
+LogScroll.BackgroundColor3 = Color3.fromRGB(12, 18, 23)
+LogScroll.BackgroundTransparency = 0.2
+LogScroll.BorderSizePixel = 0
+LogScroll.ScrollBarThickness = 4
+LogScroll.ScrollBarImageColor3 = Color3.fromRGB(140, 175, 200)
+LogScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+LogScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+LogScroll.ZIndex = 3
+LogScroll.Parent = LogsPage
+makeStroke(LogScroll, Color3.fromRGB(140, 175, 200), 0.72)
+
+local LogLayout = Instance.new("UIListLayout")
+LogLayout.Padding = UDim.new(0, 2)
+LogLayout.SortOrder = Enum.SortOrder.LayoutOrder
+LogLayout.Parent = LogScroll
+
+local LogsDisabledNotice = Instance.new("TextLabel")
+LogsDisabledNotice.Size = UDim2.new(1, 0, 1, -28)
+LogsDisabledNotice.Position = UDim2.new(0, 0, 0, 28)
+LogsDisabledNotice.BackgroundColor3 = Color3.fromRGB(14, 21, 27)
+LogsDisabledNotice.BackgroundTransparency = 0.25
+LogsDisabledNotice.Text = "Console Logs отключены.\nВключите их во вкладке «Настройки»."
+LogsDisabledNotice.TextColor3 = Color3.fromRGB(165, 190, 210)
+LogsDisabledNotice.Font = Enum.Font.Gotham
+LogsDisabledNotice.TextSize = 13
+LogsDisabledNotice.Visible = false
+LogsDisabledNotice.ZIndex = 4
+LogsDisabledNotice.Parent = LogsPage
+
+local logCounter = 0
+local function writeLog(msg, color)
+	if not ENABLE_CONSOLE_LOGS then return end
+	logCounter = logCounter + 1
+	local formatted = string.format("[%s] %s", os.date("%H:%M:%S"), msg)
+	print("[AutoTradeBot]", formatted)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -8, 0, 18)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = formatted
+	lbl.TextColor3 = color or Color3.fromRGB(205, 222, 235)
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Font = Enum.Font.Code
+	lbl.TextSize = 11
+	lbl.TextWrapped = true
+	lbl.AutomaticSize = Enum.AutomaticSize.Y
+	lbl.LayoutOrder = logCounter
+	lbl.ZIndex = 4
+	lbl.Parent = LogScroll
+
+	local children = LogScroll:GetChildren()
+	if #children > 100 then
+		for idx, ch in ipairs(children) do
+			if ch:IsA("TextLabel") then
+				ch:Destroy()
+				break
+			end
+		end
+	end
+
+	task.defer(function()
+		if LogScroll and LogScroll.Parent then
+			LogScroll.CanvasPosition = Vector2.new(0, math.max(0, LogScroll.AbsoluteCanvasSize.Y))
+		end
+	end)
+end
+
+ClearLogBtn.MouseButton1Click:Connect(function()
+	for idx, ch in ipairs(LogScroll:GetChildren()) do
+		if ch:IsA("TextLabel") then ch:Destroy() end
+	end
+	writeLog("Логи очищены.", Color3.fromRGB(160, 195, 215))
+end)
+
+local SettingsTitle = Instance.new("TextLabel")
+SettingsTitle.Size = UDim2.new(1, -24, 0, 24)
+SettingsTitle.Position = UDim2.new(0, 14, 0, 8)
+SettingsTitle.BackgroundTransparency = 1
+SettingsTitle.Text = "Настройки бота и логов"
+SettingsTitle.TextColor3 = Color3.fromRGB(215, 232, 245)
+SettingsTitle.TextXAlignment = Enum.TextXAlignment.Left
+SettingsTitle.Font = Enum.Font.GothamBold
+SettingsTitle.TextSize = 13
+SettingsTitle.ZIndex = 4
+SettingsTitle.Parent = SettingsPage
+
+local renderTradeHistoryList
+
+createCheckbox(SettingsPage, 38, "Включить Console Logs", true, function(val)
+	ENABLE_CONSOLE_LOGS = val
+	LogScroll.Visible = val
+	ClearLogBtn.Visible = val
+	LogsDisabledNotice.Visible = not val
+end)
+
+createCheckbox(SettingsPage, 70, "Включить Трейд-логи (история сделок)", true, function(val)
+	ENABLE_TRADE_LOGS = val
+	if renderTradeHistoryList then renderTradeHistoryList() end
+end)
+
+createCheckbox(SettingsPage, 102, "Показывать витрину (до 4 лучших)", true, function(val)
+	ENABLE_SHOWCASE = val
+end)
+
+local ModeLabel = Instance.new("TextLabel")
+ModeLabel.Size = UDim2.new(1, -28, 0, 18)
+ModeLabel.Position = UDim2.new(0, 14, 0, 138)
+ModeLabel.BackgroundTransparency = 1
+ModeLabel.Text = "Режим подбора профита:"
+ModeLabel.TextColor3 = Color3.fromRGB(185, 210, 230)
+ModeLabel.TextXAlignment = Enum.TextXAlignment.Left
+ModeLabel.Font = Enum.Font.Gotham
+ModeLabel.TextSize = 12
+ModeLabel.ZIndex = 4
+ModeLabel.Parent = SettingsPage
+
+local DropdownMain = Instance.new("TextButton")
+DropdownMain.Size = UDim2.new(1, -28, 0, 32)
+DropdownMain.Position = UDim2.new(0, 14, 0, 160)
+DropdownMain.BackgroundColor3 = Color3.fromRGB(22, 27, 32)
+DropdownMain.BackgroundTransparency = 0.1
+DropdownMain.BorderSizePixel = 0
+DropdownMain.Text = ""
+DropdownMain.AutoButtonColor = false
+DropdownMain.ZIndex = 10
+DropdownMain.Parent = SettingsPage
+makeStroke(DropdownMain, Color3.fromRGB(130, 150, 165), 0.55)
+
+local DropSelectedLabel = Instance.new("TextLabel")
+DropSelectedLabel.Size = UDim2.new(1, -38, 1, 0)
+DropSelectedLabel.Position = UDim2.new(0, 10, 0, 0)
+DropSelectedLabel.BackgroundTransparency = 1
+DropSelectedLabel.Text = "Medium Profit (45% - 60%)"
+DropSelectedLabel.TextColor3 = Color3.fromRGB(235, 240, 245)
+DropSelectedLabel.TextXAlignment = Enum.TextXAlignment.Left
+DropSelectedLabel.Font = Enum.Font.Gotham
+DropSelectedLabel.TextSize = 13
+DropSelectedLabel.ZIndex = 11
+DropSelectedLabel.Parent = DropdownMain
+
+local DropArrowBox = Instance.new("Frame")
+DropArrowBox.Size = UDim2.new(0, 32, 1, 0)
+DropArrowBox.Position = UDim2.new(1, -32, 0, 0)
+DropArrowBox.BackgroundColor3 = Color3.fromRGB(16, 20, 24)
+DropArrowBox.BackgroundTransparency = 0.15
+DropArrowBox.BorderSizePixel = 0
+DropArrowBox.ZIndex = 11
+DropArrowBox.Parent = DropdownMain
+
+local DropArrow = Instance.new("TextLabel")
+DropArrow.Size = UDim2.new(1, 0, 1, 0)
+DropArrow.BackgroundTransparency = 1
+DropArrow.Text = "v"
+DropArrow.TextColor3 = Color3.fromRGB(160, 185, 205)
+DropArrow.Font = Enum.Font.GothamBold
+DropArrow.TextSize = 14
+DropArrow.ZIndex = 12
+DropArrow.Parent = DropArrowBox
+
+local DropdownList = Instance.new("Frame")
+DropdownList.Size = UDim2.new(1, 0, 0, 96)
+DropdownList.Position = UDim2.new(0, 0, 1, 0)
+DropdownList.BackgroundColor3 = Color3.fromRGB(24, 29, 34)
+DropdownList.BackgroundTransparency = 0.05
+DropdownList.BorderSizePixel = 0
+DropdownList.Visible = false
+DropdownList.ZIndex = 20
+DropdownList.Parent = DropdownMain
+makeStroke(DropdownList, Color3.fromRGB(130, 150, 165), 0.55)
+
+local modes = {
+	{ Name = "Fair Profit (60% - 75%)", Min = 0.60, Max = 0.75 },
+	{ Name = "Medium Profit (45% - 60%)", Min = 0.45, Max = 0.60 },
+	{ Name = "Max Profit (25% - 45%)", Min = 0.25, Max = 0.45 },
+}
+
+for idx, mode in ipairs(modes) do
+	local optBtn = Instance.new("TextButton")
+	optBtn.Size = UDim2.new(1, 0, 0, 32)
+	optBtn.Position = UDim2.new(0, 0, 0, (idx - 1) * 32)
+	optBtn.BackgroundColor3 = Color3.fromRGB(32, 39, 46)
+	optBtn.BackgroundTransparency = 1
+	optBtn.Text = ""
+	optBtn.ZIndex = 21
+	optBtn.Parent = DropdownList
+
+	local optLbl = Instance.new("TextLabel")
+	optLbl.Size = UDim2.new(1, -16, 1, 0)
+	optLbl.Position = UDim2.new(0, 10, 0, 0)
+	optLbl.BackgroundTransparency = 1
+	optLbl.Text = mode.Name
+	optLbl.TextColor3 = Color3.fromRGB(225, 232, 240)
+	optLbl.TextXAlignment = Enum.TextXAlignment.Left
+	optLbl.Font = Enum.Font.Gotham
+	optLbl.TextSize = 13
+	optLbl.ZIndex = 22
+	optLbl.Parent = optBtn
+
+	optBtn.MouseEnter:Connect(function() optBtn.BackgroundTransparency = 0.35 end)
+	optBtn.MouseLeave:Connect(function() optBtn.BackgroundTransparency = 1 end)
+	optBtn.MouseButton1Click:Connect(function()
+		MIN_FAIR_RATIO = mode.Min
+		MAX_PROFIT_RATIO = mode.Max
+		forceRebalanceFlag = true
+		DropSelectedLabel.Text = mode.Name
+		DropdownList.Visible = false
+		DropArrow.Text = "v"
+		writeLog("Режим профита изменён: " .. mode.Name, Color3.fromRGB(150, 215, 255))
+	end)
+end
+
+DropdownMain.MouseButton1Click:Connect(function()
+	DropdownList.Visible = not DropdownList.Visible
+	DropArrow.Text = DropdownList.Visible and "^" or "v"
+end)
+
+local isMinimized, isAnimatingWindow = false, false
+MinimizeBtn.MouseButton1Click:Connect(function()
+	if isAnimatingWindow then return end
+	isAnimatingWindow = true
+	isMinimized = not isMinimized
+	DropdownList.Visible = false
+	DropArrow.Text = "v"
+	MinimizeBtn.Text = isMinimized and "+" or "-"
+
+	if isMinimized then
+		TopDivider.Visible = false
+		local tw = TweenService:Create(MainFrame, TweenInfo.new(0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+			Size = UDim2.new(0, FULL_WIDTH, 0, MIN_HEIGHT)
+		})
+		tw:Play()
+		tw.Completed:Connect(function()
+			if isMinimized then Content.Visible = false end
+			isAnimatingWindow = false
+		end)
+	else
+		Content.Visible = true
+		TopDivider.Visible = true
+		local tw = TweenService:Create(MainFrame, TweenInfo.new(0.26, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+			Size = UDim2.new(0, FULL_WIDTH, 0, FULL_HEIGHT)
+		})
+		tw:Play()
+		tw.Completed:Connect(function()
+			isAnimatingWindow = false
+		end)
+	end
+end)
+
+local function normalizeName(name)
+	return (name:match("^%s*(.-)%s*$"):lower():gsub("’", "'"))
+end
+
+local function extractWeaponKindAndBase(cleanName)
+	local s = cleanName:gsub("%s*%b()", ""):gsub("%s*%b[]", "")
+	s = s:match("^%s*(.-)%s*$")
+	local kind = nil
+	if s:find("%s+knife$") or cleanName:find("%(knife%)") or cleanName:find("%[knife%]") then
+		kind = "knife"
+		s = s:gsub("%s+knife$", "")
+	elseif s:find("%s+gun$") or cleanName:find("%(gun%)") or cleanName:find("%[gun%]") then
+		kind = "gun"
+		s = s:gsub("%s+gun$", "")
+	end
+	return s:match("^%s*(.-)%s*$"), kind
+end
+
+local function stripModifiers(cleanName)
+	local base = extractWeaponKindAndBase(cleanName)
+	return base
+end
+
+local function detectWeaponKindFromSlot(slot, cleanName)
+	if slot then
+		local slotCont = slot:FindFirstChild("Container")
+		local directIcon = (slotCont and slotCont:FindFirstChild("Icon")) or slot:FindFirstChild("Icon", true)
+		if directIcon and (directIcon:IsA("ImageLabel") or directIcon:IsA("ImageButton")) then
+			local assetId = extractTrueAssetId(directIcon.Image)
+			if assetId ~= "" and WeaponTypeByAssetId[assetId] then
+				return WeaponTypeByAssetId[assetId]
+			end
+		end
+		for _, desc in ipairs(slot:GetDescendants()) do
+			if desc:IsA("ImageLabel") or desc:IsA("ImageButton") then
+				local assetId = extractTrueAssetId(desc.Image)
+				if assetId ~= "" and WeaponTypeByAssetId[assetId] then
+					return WeaponTypeByAssetId[assetId]
+				end
+			elseif desc:IsA("StringValue") then
+				local vLow = desc.Value:lower()
+				if WeaponTypeByKey[vLow] then
+					return WeaponTypeByKey[vLow]
+				end
+			end
+		end
+		for _, attrVal in pairs(slot:GetAttributes()) do
+			local vLow = tostring(attrVal):lower()
+			if WeaponTypeByKey[vLow] then
+				return WeaponTypeByKey[vLow]
+			end
+		end
+		local p = slot.Parent
+		while p and p ~= PlayerGui do
+			local pLow = p.Name:lower()
+			if pLow == "knives" or pLow:find("knife") then
+				return "knife"
+			elseif pLow == "guns" or pLow:find("gun") then
+				return "gun"
+			end
+			p = p.Parent
+		end
+	end
+	local _, kindFromName = extractWeaponKindAndBase(cleanName)
+	return kindFromName
+end
+
+local function formatWeaponTag(wKind)
+	if wKind == "knife" then return " [Knife]"
+	elseif wKind == "gun" then return " [Gun]" end
+	return ""
+end
+
+local function parseSlotStackCount(slotCont, isOfferSlot)
+	local amountLbl = slotCont:FindFirstChild("Amount")
+	local tradeAmountLbl = slotCont:FindFirstChild("TradeAmount")
+
+	local function extractNum(lbl)
+		if not lbl or not lbl:IsA("TextLabel") or not lbl.Visible then return nil end
+		local raw = (lbl.ContentText ~= "" and lbl.ContentText) or lbl.Text or ""
+		local trimmed = raw:match("^%s*(.-)%s*$")
+		if trimmed == "" then return nil end
+		local n = tonumber(trimmed:match("[xX×]?%s*(%d+)"))
+		if n and n >= 1 then return n end
+		return nil
+	end
+
+	if isOfferSlot then
+		return extractNum(tradeAmountLbl) or extractNum(amountLbl) or 1
+	end
+	return extractNum(amountLbl) or 1
+end
+
+local function hasChromaTagInSlot(slot)
+	if not slot then return false end
+	local slotCont = slot:FindFirstChild("Container")
+	local tagsFolder = slot:FindFirstChild("Tags") or (slotCont and slotCont:FindFirstChild("Tags"))
+	if not tagsFolder then return false end
+
+	local directChroma = tagsFolder:FindFirstChild("Chroma")
+	if directChroma then
+		if directChroma:IsA("GuiObject") then return directChroma.Visible end
+		return true
+	end
+
+	for idx, child in ipairs(tagsFolder:GetChildren()) do
+		if child:IsA("GuiObject") and child.Visible then
+			if child.Name:lower():find("chroma") then return true end
+			local tagNameLbl = child:FindFirstChild("TagName")
+			if tagNameLbl and tagNameLbl:IsA("TextLabel") then
+				local txt = (tagNameLbl.ContentText ~= "" and tagNameLbl.ContentText) or tagNameLbl.Text or ""
+				if txt:lower():find("chroma") then return true end
+			end
+		end
+	end
+	return false
+end
+
+local function detectTierFromSlot(slot)
+	if not slot then return nil, 0, "" end
+	if hasChromaTagInSlot(slot) then
+		return "chroma", PTS_CHROMA_FALLBACK, "Chroma"
+	end
+
+	local slotCont = slot:FindFirstChild("Container")
+	local itemNameObj = slot:FindFirstChild("ItemName") or (slotCont and slotCont:FindFirstChild("ItemName"))
+	if not itemNameObj or not itemNameObj:IsA("GuiObject") then
+		return nil, 0, ""
+	end
+
+	local c = itemNameObj.BackgroundColor3
+	local r, g, b = math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5)
+
+	local bestProf, bestDist = nil, math.huge
+	for idx, prof in ipairs(RARITY_PROFILES) do
+		local dr, dg, db = r - prof.R, g - prof.G, b - prof.B
+		local dist = dr * dr + dg * dg + db * db
+		if dist < bestDist then
+			bestDist = dist
+			bestProf = prof
+		end
+	end
+	if bestProf then
+		return bestProf.Tier, bestProf.Pts, bestProf.Label
+	end
+	return nil, 0, ""
+end
+
+local function normalizeCategoryGroup(catStr, rawNameStr)
+	local cat = catStr:lower()
+	local rName = (rawNameStr or ""):lower()
+	if cat:find("chroma") or rName:find("^chroma%s+") or rName:find("%(chroma%)") then
+		return "chroma"
+	elseif cat:find("common") and not cat:find("uncommon") then
+		return "common"
+	elseif cat:find("uncommon") then
+		return "uncommon"
+	elseif cat:find("rare") then
+		return "rare"
+	elseif cat:find("legend") then
+		return "legendary"
+	elseif cat:find("ancient") then
+		return "ancient"
+	elseif cat:find("vintage") or cat:find("unique") or cat:find("classic") then
+		return "vintage"
+	elseif cat:find("godly") then
+		return "godly"
+	end
+	return "other"
+end
+
+local function parseTableRow(valStr, categoryStr, colNameStr)
+	local lower = (valStr or ""):lower()
+	if lower:find("priceless") or lower:find("owner") then
+		return 0, "Untradable", "other", false
+	end
+
+	local tierGroup = normalizeCategoryGroup(categoryStr, colNameStr)
+	local isHighTierCat = (tierGroup == "godly" or tierGroup == "ancient" or tierGroup == "chroma")
+
+	local numPart = (valStr or ""):match("^([%d,%.]+)")
+	if numPart then
+		local num = tonumber((numPart:gsub(",", "")))
+		if num and num > 0 then
+			if isHighTierCat or num >= 1.0 then
+				local pts = math.max(VAL_UNIT, math.floor(num * VAL_UNIT + 0.5))
+				return pts, string.format("%s (%.1f Val)", categoryStr, num), tierGroup, true
+			elseif tierGroup == "vintage" then
+				local vPts = math.max(PTS_VINTAGE, math.floor(num * VAL_UNIT + 0.5))
+				return vPts, string.format("Vintage (%.2f Val)", vPts / VAL_UNIT), "vintage", false
+			else
+				local subPts = math.max(PTS_COMMON, math.floor(num * VAL_UNIT + 0.5))
+				return subPts, string.format("%s (%.2f Val)", categoryStr, num), tierGroup, false
+			end
+		end
+	end
+
+	if tierGroup == "chroma" then return PTS_CHROMA_FALLBACK, "Chroma (~3.0 Val)", "chroma", true
+	elseif isHighTierCat then return PTS_HIGH_TIER, string.format("%s (~1.5 Val)", categoryStr), tierGroup, true
+	elseif tierGroup == "vintage" then return PTS_VINTAGE, "Vintage (0.25 Val)", "vintage", false
+	elseif tierGroup == "common" then return PTS_COMMON, "Common", "common", false
+	elseif tierGroup == "uncommon" then return PTS_UNCOMMON, "Uncommon", "uncommon", false
+	elseif tierGroup == "rare" then return PTS_RARE, "Rare", "rare", false
+	elseif tierGroup == "legendary" then return PTS_LEGEND, "Legendary", "legendary", false end
+	return 0, "", "other", false
+end
+
+local function registerPetName(rawKey)
+	if not rawKey or rawKey == "" then return end
+	local exact = normalizeName(rawKey)
+	if exact ~= "" then
+		PetNamesSet[exact] = true
+		local stripped = stripModifiers(exact)
+		if stripped ~= "" then PetNamesSet[stripped] = true end
+	end
+end
+
+local function registerItemInDb(rawKey, ptsPrice, rarityLabel, tierGroup, isValItem, explicitKind)
+	if not rawKey or rawKey == "" or ptsPrice <= 0 then return end
+	local exact = normalizeName(rawKey)
+	if exact == "" or exact == "default knife" or exact == "default gun" then return end
+
+	local baseName, detectedKind = extractWeaponKindAndBase(exact)
+	local wKind = explicitKind or detectedKind
+
+	local keysToRegister = { exact }
+	if baseName ~= "" and baseName ~= exact then
+		table.insert(keysToRegister, baseName)
+	end
+	if tierGroup == "chroma" then
+		local withoutChromaPrefix = exact:gsub("^chroma%s+", "")
+		if withoutChromaPrefix ~= "" and withoutChromaPrefix ~= exact then
+			table.insert(keysToRegister, withoutChromaPrefix)
+			local baseNoChroma = extractWeaponKindAndBase(withoutChromaPrefix)
+			if baseNoChroma ~= "" then table.insert(keysToRegister, baseNoChroma) end
+		end
+	end
+
+	local entry = { Pts = ptsPrice, Rarity = rarityLabel, IsValItem = isValItem }
+	for _, k in ipairs(keysToRegister) do
+		if wKind then
+			local typedTierKey = k .. "|" .. tierGroup .. "|" .. wKind
+			if not ItemDatabaseByTypedTier[typedTierKey] or ptsPrice > ItemDatabaseByTypedTier[typedTierKey].Pts then
+				ItemDatabaseByTypedTier[typedTierKey] = entry
+			end
+			local typedKey = k .. "|" .. wKind
+			if not ItemDatabaseByType[typedKey] or ptsPrice > ItemDatabaseByType[typedKey].Pts then
+				ItemDatabaseByType[typedKey] = entry
+			end
+		end
+
+		local tierKey = k .. "|" .. tierGroup
+		if not ItemDatabaseByTier[tierKey] or ptsPrice > ItemDatabaseByTier[tierKey].Pts then
+			ItemDatabaseByTier[tierKey] = entry
+		end
+		if not ItemDatabaseFallback[k] or ptsPrice > ItemDatabaseFallback[k].Pts then
+			ItemDatabaseFallback[k] = entry
+		end
+	end
+end
+
+local function parseCsvLine(line)
+	local fields = {}
+	local pos, len = 1, #line
+	while pos <= len do
+		if line:sub(pos, pos) == '"' then
+			local endQuote = pos + 1
+			while endQuote <= len do
+				local nextQ = line:find('"', endQuote, true)
+				if not nextQ then endQuote = len + 1 break end
+				if line:sub(nextQ + 1, nextQ + 1) == '"' then
+					endQuote = nextQ + 2
+				else
+					table.insert(fields, (line:sub(pos + 1, nextQ - 1):gsub('""', '"')))
+					pos = nextQ + 2
+					break
+				end
+			end
+			if endQuote > len then
+				table.insert(fields, line:sub(pos + 1))
+				break
+			end
+		else
+			local nextComma = line:find(",", pos, true)
+			if nextComma then
+				table.insert(fields, line:sub(pos, nextComma - 1))
+				pos = nextComma + 1
+			else
+				table.insert(fields, line:sub(pos))
+				break
+			end
+		end
+	end
+	return fields
+end
+
+local function loadValuesFromGitHub(cb)
+	if cb then cb("Загружаю таблицу редкостей с GitHub...") end
+	local ok, response = pcall(function() return game:HttpGet(VALUES_URL) end)
+	if not ok or type(response) ~= "string" or #response < 100 then
+		if cb then cb("Таблица недоступна — определяю по RGB цветам и тегам!") end
+		return
+	end
+	table.clear(ItemDatabaseByTypedTier)
+	table.clear(ItemDatabaseByType)
+	table.clear(ItemDatabaseByTier)
+	table.clear(ItemDatabaseFallback)
+	table.clear(PetNamesSet)
+	local loaded, pets = 0, 0
+	for line in response:gmatch("[^\r\n]+") do
+		local cols = parseCsvLine(line)
+		local category = cols[1] or ""
+		local colName = cols[2] or ""
+		local colVal = cols[3] or ""
+		local stability = (cols[5] or ""):lower()
+		local rawText = cols[8] or ""
+		local catLower = category:lower()
+		if catLower ~= "category" and catLower ~= "sets" and colName ~= "" then
+			local inGameName = rawText:match("^([^|]+)")
+			local rowKind = nil
+			local rawLow = rawText:lower()
+			if rawLow:find("|%s*knife") or colName:lower():find("%s+knife$") then
+				rowKind = "knife"
+			elseif rawLow:find("|%s*gun") or colName:lower():find("%s+gun$") then
+				rowKind = "gun"
+			end
+
+			if catLower:find("pet") or rawLow:find("|%s*pet") then
+				registerPetName(colName)
+				if inGameName then registerPetName(inGameName) end
+				pets = pets + 1
+			elseif stability ~= "untradable" then
+				local ptsNum, rarityLabel, tierGroup, isValItem = parseTableRow(colVal, category, colName)
+				if ptsNum > 0 then
+					registerItemInDb(colName, ptsNum, rarityLabel, tierGroup, isValItem, rowKind)
+					if inGameName then registerItemInDb(inGameName, ptsNum, rarityLabel, tierGroup, isValItem, rowKind) end
+					loaded = loaded + 1
+				end
+			end
+		end
+	end
+	isDatabaseLoaded = true
+	local doneMsg = string.format("Таблица загружена (%d шт., петов в блоке: %d)!", loaded, pets)
+	if cb then cb(doneMsg) end
+	writeLog(doneMsg, Color3.fromRGB(110, 230, 140))
+end
+
+local function isPetItem(rawName, slot)
+	local clean = normalizeName(rawName)
+	local stripped = stripModifiers(clean)
+	if PetNamesSet[clean] or (stripped ~= "" and PetNamesSet[stripped]) then return true end
+	if clean:find("%(pet%)") or clean:find("%[pet%]") or clean:find(" pet$") then return true end
+	if slot and (slot.Name:lower():find("pet") or slot:FindFirstChild("Pet") or slot:FindFirstChild("IsPet")) then return true end
+	return false
+end
+
+local function resolveItemValueAndRarity(rawName, slot)
+	local clean = normalizeName(rawName)
+	if clean == "" or clean == "default knife" or clean == "default gun" then
+		return 0, "Default", false, false, nil
+	end
+	if isPetItem(rawName, slot) then
+		return 0, "PET (БЛОК)", true, false, "pet"
+	end
+
+	local stripped = stripModifiers(clean)
+	local wKind = detectWeaponKindFromSlot(slot, clean)
+	local slotTier, slotPts, slotLabel = detectTierFromSlot(slot)
+	local isHighTier = (slotTier == "godly" or slotTier == "ancient" or slotTier == "chroma")
+
+	if slotTier and wKind then
+		local typedTierHit = ItemDatabaseByTypedTier[clean .. "|" .. slotTier .. "|" .. wKind]
+			or (stripped ~= "" and ItemDatabaseByTypedTier[stripped .. "|" .. slotTier .. "|" .. wKind])
+		if typedTierHit then
+			return typedTierHit.Pts, typedTierHit.Rarity, false, typedTierHit.IsValItem, wKind
+		end
+	end
+
+	if wKind then
+		local typedHit = ItemDatabaseByType[clean .. "|" .. wKind]
+			or (stripped ~= "" and ItemDatabaseByType[stripped .. "|" .. wKind])
+		if typedHit then
+			return typedHit.Pts, typedHit.Rarity, false, typedHit.IsValItem, wKind
+		end
+	end
+
+	if slotTier then
+		local hit = ItemDatabaseByTier[clean .. "|" .. slotTier]
+			or (stripped ~= "" and ItemDatabaseByTier[stripped .. "|" .. slotTier])
+		if hit then
+			return hit.Pts, hit.Rarity, false, hit.IsValItem, wKind
+		end
+		return slotPts, slotLabel, false, isHighTier, wKind
+	end
+
+	local fb = ItemDatabaseFallback[clean] or (stripped ~= "" and ItemDatabaseFallback[stripped])
+	if fb then
+		return fb.Pts, fb.Rarity, false, fb.IsValItem, wKind
+	end
+	return PTS_COMMON, "Common", false, false, wKind
+end
+local function formatValueSmart(ptsVal)
+	if ptsVal <= 0 then
+		return "0.00 Val"
+	elseif ptsVal >= VAL_UNIT then
+		if ptsVal % VAL_UNIT == 0 then
+			return string.format("%.1f Val", ptsVal / VAL_UNIT)
+		end
+		return string.format("%.2f Val", ptsVal / VAL_UNIT)
+	else
+		local valFrac = ptsVal / VAL_UNIT
+		if ptsVal == PTS_COMMON then return "0.01 Val (1 Com)"
+		elseif ptsVal == PTS_UNCOMMON then return "0.03 Val (1 Unc)"
+		elseif ptsVal == PTS_RARE then return "0.07 Val (1 Rare)"
+		elseif ptsVal == PTS_LEGEND then return "0.20 Val (1 Leg)"
+		elseif ptsVal == PTS_VINTAGE then return "0.25 Val (1 Vintage)"
+		elseif ptsVal % PTS_LEGEND == 0 then
+			return string.format("%.2f Val (%d Leg)", valFrac, math.floor(ptsVal / PTS_LEGEND))
+		else
+			return string.format("%.2f Val (%d Com)", valFrac, ptsVal)
+		end
+	end
+end
+
+local function formatProfitInValAndCom(yourPts, theirPts)
+	local diffPts = theirPts - yourPts
+	local diffVal = diffPts / VAL_UNIT
+	if diffPts == 0 then return "0.00 Val", 0 end
+	local sign = diffPts > 0 and "+" or ""
+	local valStr = (math.abs(diffPts) >= VAL_UNIT) and string.format("%s%.1f Val", sign, diffVal) or string.format("%s%.2f Val", sign, diffVal)
+	if yourPts > 0 and diffPts > 0 then
+		local pct = math.floor((diffPts / yourPts) * 100 + 0.5)
+		return string.format("%s (+%d%%)", valStr, pct), diffPts
+	end
+	return valStr, diffPts
+end
+
+local function fireSignalConnections(signal)
+	local env = getfenv()
+	local fired = false
+	if type(env.firesignal) == "function" then
+		if pcall(env.firesignal, signal) then fired = true end
+	elseif type(env.getconnections) == "function" then
+		local ok, conns = pcall(env.getconnections, signal)
+		if ok and type(conns) == "table" then
+			for idx, conn in ipairs(conns) do
+				if type(conn.Fire) == "function" then
+					pcall(conn.Fire, conn)
+					fired = true
+				elseif type(conn.Function) == "function" then
+					pcall(conn.Function)
+					fired = true
+				end
+			end
+		end
+	end
+	return fired
+end
+
+local function triggerGuiButtonSignals(btn)
+	if not btn or not btn:IsA("GuiButton") then return false end
+	local a = fireSignalConnections(btn.MouseButton1Down)
+	local b = fireSignalConnections(btn.MouseButton1Up)
+	local c = fireSignalConnections(btn.MouseButton1Click)
+	local d = fireSignalConnections(btn.Activated)
+	local e = fireSignalConnections(btn.TouchTap)
+	return a or b or c or d or e
+end
+
+local function ensureButtonVisibleInScroll(btn)
+	local parent = btn.Parent
+	while parent do
+		if parent:IsA("ScrollingFrame") then
+			local fTop, fBot = parent.AbsolutePosition.Y, parent.AbsolutePosition.Y + parent.AbsoluteSize.Y
+			local oTop, oBot = btn.AbsolutePosition.Y, btn.AbsolutePosition.Y + btn.AbsoluteSize.Y
+			if oTop < fTop or oBot > fBot then
+				parent.CanvasPosition = Vector2.new(parent.CanvasPosition.X, math.max(0, (oTop - fTop) + parent.CanvasPosition.Y - parent.AbsoluteSize.Y * 0.3))
+				task.wait(0.06)
+			end
+			break
+		end
+		parent = parent.Parent
+	end
+end
+
+local function sendPhysicalTapAndClick(btn)
+	ensureButtonVisibleInScroll(btn)
+	local pos, size = btn.AbsolutePosition, btn.AbsoluteSize
+	if size.X > 0 and size.Y > 0 then
+		local x = pos.X + size.X / 2
+		local y = pos.Y + size.Y / 2 + GuiService:GetGuiInset().Y
+		local mPos, mSize = MainFrame.AbsolutePosition, MainFrame.AbsoluteSize
+		local isUnderMenu = (x >= mPos.X and x <= mPos.X + mSize.X and pos.Y >= mPos.Y and pos.Y <= mPos.Y + mSize.Y)
+		local oldActive = MainFrame.Active
+		if isUnderMenu then MainFrame.Active = false end
+		pcall(function()
+			VirtualInputManager:SendTouchEvent(0, 0, x, y)
+			task.wait(0.04)
+			VirtualInputManager:SendTouchEvent(0, 2, x, y)
+		end)
+		task.wait(0.03)
+		pcall(function()
+			VirtualInputManager:SendMouseButtonEvent(x, y, 0, true, game, 1)
+			task.wait(0.04)
+			VirtualInputManager:SendMouseButtonEvent(x, y, 0, false, game, 1)
+		end)
+		if isUnderMenu then MainFrame.Active = oldActive end
+	end
+end
+
+local function clickButton(btn)
+	if not btn or not btn:IsA("GuiObject") then return false end
+	if btn:IsA("GuiButton") then
+		triggerGuiButtonSignals(btn)
+	else
+		for idx, desc in ipairs(btn:GetDescendants()) do
+			if desc:IsA("GuiButton") then triggerGuiButtonSignals(desc) end
+		end
+	end
+	sendPhysicalTapAndClick(btn)
+	return true
+end
+
+local IgnoredItems = { ["default knife"] = true, ["default gun"] = true }
+local RemovedFromYourOffer = {}
+local lastOfferChangeTime = 0
+local lastTradePartnerName = "Игрок"
+
+local function getRemainingOfferCooldown()
+	if lastOfferChangeTime <= 0 then return 0 end
+	return math.max(0, OFFER_CHANGE_COOLDOWN - (os.clock() - lastOfferChangeTime))
+end
+
+local RomanMap = { I = 1, II = 2, III = 3, IV = 4, V = 5, VI = 6, VII = 7, VIII = 8, IX = 9, X = 10 }
+local function parsePrestige(str)
+	if not str or str == "" or str == "0" then return 0 end
+	local clean = str:gsub("%s+", ""):upper()
+	return RomanMap[clean] or tonumber(clean) or 1
+end
+
+local function isGuiVisible(obj)
+	return obj ~= nil and obj:IsA("GuiObject") and obj.Visible
+end
+
+local function isCharacterAlive()
+	local char = LocalPlayer.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	return char ~= nil and hum ~= nil and hum.Health > 0
+end
+
+local function isTradeWindowOpen()
+	local tradeGui = PlayerGui:FindFirstChild("TradeGUI")
+	if tradeGui then
+		if tradeGui:IsA("ScreenGui") and tradeGui.Enabled then
+			local cont = tradeGui:FindFirstChild("Container")
+			if cont and isGuiVisible(cont) then return true end
+		elseif tradeGui:IsA("GuiObject") and tradeGui.Visible then
+			return true
+		end
+	end
+	local mainGui = PlayerGui:FindFirstChild("MainGUI")
+	local gameFrame = mainGui and mainGui:FindFirstChild("Game")
+	local tradeFrame = (gameFrame and gameFrame:FindFirstChild("Trade")) or (mainGui and mainGui:FindFirstChild("Trade"))
+	return isGuiVisible(tradeFrame)
+end
+
+local function isTradeCompletedConfirmedInUI()
+	local tradeGui = PlayerGui:FindFirstChild("TradeGUI")
+	if not tradeGui then return false end
+	for idx, obj in ipairs(tradeGui:GetDescendants()) do
+		if obj:IsA("TextLabel") and obj.Visible then
+			local raw = (obj.ContentText ~= "" and obj.ContentText) or obj.Text or ""
+			local low = raw:lower()
+			if low:find("trade completed") or low:find("trade successful") or low:find("обмен заверш") then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local isRunning, isResetting, isManagingTrade = false, false, false
+local isActivelySending = false
+local isBalancingOffer = false
+
+local function clearTradeList()
+	for idx, child in ipairs(Scroll:GetChildren()) do
+		if child:IsA("Frame") or child:IsA("TextLabel") or child:IsA("TextButton") then
+			child:Destroy()
+		end
+	end
+end
+
+local function createTradeHistoryCard(rec, orderIdx)
+	local card = Instance.new("Frame")
+	card.Size = UDim2.new(1, -6, 0, 58)
+	card.BackgroundColor3 = rec.Success and Color3.fromRGB(22, 64, 42) or Color3.fromRGB(68, 28, 32)
+	card.BackgroundTransparency = 0.22
+	card.BorderSizePixel = 0
+	card.LayoutOrder = orderIdx
+	card.ZIndex = 4
+	card.Parent = Scroll
+	makeStroke(card, rec.Success and Color3.fromRGB(80, 210, 130) or Color3.fromRGB(220, 95, 95), 0.65)
+
+	local statusTag = rec.Success and "Завершено" or "Отклонено"
+	local topLine = Instance.new("TextLabel")
+	topLine.Size = UDim2.new(1, -86, 0, 18)
+	topLine.Position = UDim2.new(0, 8, 0, 3)
+	topLine.BackgroundTransparency = 1
+	topLine.Text = string.format("[%s] [%s] %s", rec.TimeStr, statusTag, rec.Partner)
+	topLine.TextColor3 = rec.Success and Color3.fromRGB(145, 255, 180) or Color3.fromRGB(255, 175, 175)
+	topLine.TextXAlignment = Enum.TextXAlignment.Left
+	topLine.Font = Enum.Font.GothamBold
+	topLine.TextSize = 11
+	topLine.TextTruncate = Enum.TextTruncate.AtEnd
+	topLine.ZIndex = 5
+	topLine.Parent = card
+
+	local midLine = Instance.new("TextLabel")
+	midLine.Size = UDim2.new(1, -86, 0, 16)
+	midLine.Position = UDim2.new(0, 8, 0, 21)
+	midLine.BackgroundTransparency = 1
+	midLine.Text = rec.Success and ("Плюс: " .. rec.ProfitValStr) or ("Причина: " .. rec.Reason)
+	midLine.TextColor3 = rec.Success and Color3.fromRGB(220, 240, 230) or Color3.fromRGB(230, 200, 200)
+	midLine.TextXAlignment = Enum.TextXAlignment.Left
+	midLine.Font = Enum.Font.Gotham
+	midLine.TextSize = 10
+	midLine.TextTruncate = Enum.TextTruncate.AtEnd
+	midLine.ZIndex = 5
+	midLine.Parent = card
+
+	local itemsLine = Instance.new("TextLabel")
+	itemsLine.Size = UDim2.new(1, -86, 0, 16)
+	itemsLine.Position = UDim2.new(0, 8, 0, 38)
+	itemsLine.BackgroundTransparency = 1
+	itemsLine.Text = string.format("Мой: %s -> Их: %s", rec.YourShort or "пусто", rec.TheirShort or "пусто")
+	itemsLine.TextColor3 = Color3.fromRGB(175, 210, 235)
+	itemsLine.TextXAlignment = Enum.TextXAlignment.Left
+	itemsLine.Font = Enum.Font.Gotham
+	itemsLine.TextSize = 10
+	itemsLine.TextTruncate = Enum.TextTruncate.AtEnd
+	itemsLine.ZIndex = 5
+	itemsLine.Parent = card
+
+	local openBtn = Instance.new("TextButton")
+	openBtn.Size = UDim2.new(0, 70, 0, 28)
+	openBtn.Position = UDim2.new(1, -76, 0.5, -14)
+	openBtn.BackgroundColor3 = Color3.fromRGB(30, 46, 60)
+	openBtn.BackgroundTransparency = 0.12
+	openBtn.BorderSizePixel = 0
+	openBtn.Text = "Открыть"
+	openBtn.TextColor3 = Color3.fromRGB(235, 245, 255)
+	openBtn.Font = Enum.Font.GothamBold
+	openBtn.TextSize = 11
+	openBtn.ZIndex = 5
+	openBtn.Parent = card
+	makeStroke(openBtn, Color3.fromRGB(160, 200, 230), 0.55)
+	openBtn.MouseButton1Click:Connect(function() openTradeDetailModal(rec) end)
+end
+
+renderTradeHistoryList = function()
+	clearTradeList()
+	if not ENABLE_TRADE_LOGS then
+		TradesSummaryLabel.Text = "Трейд-логи отключены"
+		local notice = Instance.new("TextLabel")
+		notice.Size = UDim2.new(1, -6, 0, 44)
+		notice.BackgroundColor3 = Color3.fromRGB(24, 34, 42)
+		notice.BackgroundTransparency = 0.25
+		notice.Text = "Трейд-логи отключены.\nВключите их во вкладке «Настройки»."
+		notice.TextColor3 = Color3.fromRGB(185, 210, 230)
+		notice.Font = Enum.Font.Gotham
+		notice.TextSize = 12
+		notice.ZIndex = 4
+		notice.Parent = Scroll
+		return
+	end
+
+	local totalProfitPts, successCount = 0, 0
+	for idx, rec in ipairs(TradeHistory) do
+		if rec.Success then
+			successCount = successCount + 1
+			totalProfitPts = totalProfitPts + (rec.ProfitPts or 0)
+		end
+	end
+
+	TradesSummaryLabel.Text = string.format("Всего: %d (Завершено: %d) | Плюс: +%.2f Val", #TradeHistory, successCount, totalProfitPts / VAL_UNIT)
+
+	if #TradeHistory == 0 then
+		local emptyLbl = Instance.new("TextLabel")
+		emptyLbl.Size = UDim2.new(1, -6, 0, 34)
+		emptyLbl.BackgroundColor3 = Color3.fromRGB(24, 34, 42)
+		emptyLbl.BackgroundTransparency = 0.25
+		emptyLbl.Text = "  История трейдов пуста. Ожидание сделок..."
+		emptyLbl.TextColor3 = Color3.fromRGB(190, 212, 230)
+		emptyLbl.TextXAlignment = Enum.TextXAlignment.Left
+		emptyLbl.Font = Enum.Font.Gotham
+		emptyLbl.TextSize = 11
+		emptyLbl.ZIndex = 4
+		emptyLbl.Parent = Scroll
+		return
+	end
+
+	local order = 0
+	for revIdx = #TradeHistory, 1, -1 do
+		order = order + 1
+		createTradeHistoryCard(TradeHistory[revIdx], order)
+	end
+end
+
+ClearTradesBtn.MouseButton1Click:Connect(function()
+	table.clear(TradeHistory)
+	DetailOverlay.Visible = false
+	renderTradeHistoryList()
+	writeLog("История трейдов очищена.", Color3.fromRGB(160, 195, 215))
+end)
+
+renderTradeHistoryList()
+task.spawn(function()
+	loadValuesFromGitHub(function(msg) StatusLabel.Text = "Статус: " .. msg end)
+end)
+
+local function extractCleanPartnerNick(rawText)
+	local s = rawText:gsub("'s Offer", "")
+	if s:sub(1, 1) == "(" and s:sub(-1) == ")" then s = s:sub(2, -2) end
+	return s:match("^%s*(.-)%s*$") or ""
+end
+
+local function getTradeWindowContainers()
+	local tradeGui = PlayerGui:FindFirstChild("TradeGUI")
+	local topContainer = tradeGui and tradeGui:FindFirstChild("Container")
+	if not topContainer then return nil end
+
+	local itemsFrame = topContainer:FindFirstChild("Items")
+	local mainFrame = itemsFrame and itemsFrame:FindFirstChild("Main")
+	local weaponsFrame = mainFrame and mainFrame:FindFirstChild("Weapons")
+	local weaponsItems = weaponsFrame and weaponsFrame:FindFirstChild("Items")
+	local weaponsContainer = weaponsItems and weaponsItems:FindFirstChild("Container")
+	local currentFolder = weaponsContainer and weaponsContainer:FindFirstChild("Current")
+	local inventoryContainer = currentFolder and currentFolder:FindFirstChild("Container")
+
+	local tradePanel = topContainer:FindFirstChild("Trade")
+	local theirOffer = tradePanel and tradePanel:FindFirstChild("TheirOffer")
+	local theirContainer = theirOffer and theirOffer:FindFirstChild("Container")
+	local yourOffer = tradePanel and tradePanel:FindFirstChild("YourOffer")
+	local yourContainer = yourOffer and yourOffer:FindFirstChild("Container")
+
+	local partnerName = lastTradePartnerName
+	if theirOffer then
+		for idx, ch in ipairs(theirOffer:GetChildren()) do
+			if ch:IsA("TextLabel") then
+				local txt = (ch.ContentText ~= "" and ch.ContentText) or ch.Text or ""
+				local upper = txt:upper():gsub("%s+", " ")
+				if txt ~= "" and upper ~= "THEIR OFFER" and upper ~= "THEIR OFFER:" then
+					local cleanNick = extractCleanPartnerNick(txt)
+					if cleanNick ~= "" then
+						partnerName = cleanNick
+						break
+					end
+				end
+			end
+		end
+	end
+
+	local actions = tradePanel and tradePanel:FindFirstChild("Actions")
+	local acceptFrame = actions and actions:FindFirstChild("Accept")
+	local acceptBtn = acceptFrame and acceptFrame:FindFirstChild("ActionButton")
+	local acceptCooldown = acceptFrame and acceptFrame:FindFirstChild("Cooldown")
+	local confirmFrame = acceptFrame and acceptFrame:FindFirstChild("Confirm")
+	local confirmBtn = confirmFrame and confirmFrame:FindFirstChild("ActionButton")
+	local cancelFrame = acceptFrame and acceptFrame:FindFirstChild("Cancel")
+	local cancelBtn = cancelFrame and cancelFrame:FindFirstChild("ActionButton")
+	local declineFrame = actions and actions:FindFirstChild("Decline")
+	local declineBtn = declineFrame and declineFrame:FindFirstChild("ActionButton")
+
+	return {
+		PartnerName = partnerName,
+		WeaponsFrame = weaponsFrame,
+		Inventory = inventoryContainer,
+		TheirContainer = theirContainer,
+		YourContainer = yourContainer,
+		AcceptBtn = acceptBtn,
+		AcceptCooldown = acceptCooldown,
+		ConfirmFrame = confirmFrame,
+		ConfirmBtn = confirmBtn,
+		CancelFrame = cancelFrame,
+		CancelBtn = cancelBtn,
+		DeclineBtn = declineBtn,
+	}
+end
+
+local function readSlotInfo(slot, isOfferSlot)
+	if not slot:IsA("GuiObject") or not slot.Visible then return nil end
+	local slotCont = slot:FindFirstChild("Container")
+	if not slotCont then return nil end
+	local actionBtn = slotCont:FindFirstChild("ActionButton") or slotCont:FindFirstChildOfClass("GuiButton") or slot:FindFirstChildOfClass("GuiButton")
+	local lockedObj = slotCont:FindFirstChild("Locked") or slot:FindFirstChild("Locked")
+	local itemNameFrame = slot:FindFirstChild("ItemName") or slotCont:FindFirstChild("ItemName")
+	local nameLabel = itemNameFrame and itemNameFrame:FindFirstChild("Label")
+
+	local rawName = ""
+	if nameLabel and nameLabel:IsA("TextLabel") then
+		rawName = (nameLabel.ContentText ~= "" and nameLabel.ContentText) or nameLabel.Text
+	end
+	local cleanName = normalizeName(rawName)
+	if cleanName == "" then return nil end
+
+	local count = parseSlotStackCount(slotCont, isOfferSlot)
+	local isLocked = lockedObj ~= nil and lockedObj:IsA("GuiObject") and lockedObj.Visible
+	local unitPts, rarityStr, isPet, isValItem, wKind = resolveItemValueAndRarity(rawName, slot)
+	local typedKey = cleanName .. "|" .. (wKind or "any")
+
+	return {
+		SlotObj = slot,
+		RawName = rawName,
+		CleanName = cleanName,
+		BaseName = stripModifiers(cleanName),
+		WeaponKind = wKind,
+		WeaponTag = formatWeaponTag(wKind),
+		TypedKey = typedKey,
+		Rarity = rarityStr,
+		IsPet = isPet,
+		IsValItem = isValItem,
+		Count = count,
+		IsLocked = isLocked,
+		ActionBtn = actionBtn,
+		UnitPts = unitPts,
+		TotalPts = unitPts * count
+	}
+end
+
+local function scanInventory(invCont)
+	local list = {}
+	if not invCont then return list end
+	for idx, ch in ipairs(invCont:GetChildren()) do
+		local info = readSlotInfo(ch, false)
+		if info then table.insert(list, info) end
+	end
+	return list
+end
+
+local function scanOffer(offerCont)
+	local list, totalPts, hasPet = {}, 0, false
+	if not offerCont then return list, 0, false end
+	for idx, slot in ipairs(offerCont:GetChildren()) do
+		local info = readSlotInfo(slot, true)
+		if info then
+			table.insert(list, info)
+			if info.IsPet then hasPet = true
+			else totalPts = totalPts + info.TotalPts end
+		end
+	end
+	return list, totalPts, hasPet
+end
+
+local function formatShortItemsList(items)
+	if #items == 0 then return "пусто" end
+	local parts = {}
+	for idx, it in ipairs(items) do
+		local q = it.Count > 1 and (" x" .. tostring(it.Count)) or ""
+		table.insert(parts, string.format("%s%s%s (%s)", it.RawName, it.WeaponTag, q, formatValueSmart(it.TotalPts)))
+	end
+	return table.concat(parts, ", ")
+end
+
+local function formatCompactItemsNames(items)
+	if #items == 0 then return "пусто" end
+	local parts = {}
+	for idx, it in ipairs(items) do
+		local q = it.Count > 1 and (" x" .. tostring(it.Count)) or ""
+		table.insert(parts, string.format("%s%s%s", it.RawName, it.WeaponTag, q))
+	end
+	return table.concat(parts, ", ")
+end
+
+local function countOfferCopiesTyped(offerCont, typedKey, cleanName)
+	local items = scanOffer(offerCont)
+	local total = 0
+	for idx, it in ipairs(items) do
+		if (typedKey ~= "" and it.TypedKey == typedKey) or (typedKey == "" and it.CleanName == cleanName) then
+			total = total + it.Count
+		end
+	end
+	return total
+end
+
+local function getAvailableInventory(invCont, yourCont, ignoreRemoved)
+	local out = {}
+	for idx, info in ipairs(scanInventory(invCont)) do
+		if not info.IsLocked and not info.IsPet and not IgnoredItems[info.CleanName] and not IgnoredItems[info.BaseName] and info.ActionBtn then
+			local wasRemoved = (not ignoreRemoved) and (RemovedFromYourOffer[info.TypedKey] or RemovedFromYourOffer[info.CleanName])
+			local inOfferCount = countOfferCopiesTyped(yourCont, info.TypedKey, info.CleanName)
+			local rem = info.Count - inOfferCount
+			if not wasRemoved and rem > 0 then
+				info.AvailableCount = rem
+				info.TotalPts = info.UnitPts * rem
+				table.insert(out, info)
+			end
+		end
+	end
+	return out
+end
+
+local function formatOfferDetailBlock(items, totalPts)
+	if #items == 0 then return "пусто (0.00 Val)" end
+	local lines = {}
+	for idx, it in ipairs(items) do
+		local itemValStr = formatValueSmart(it.TotalPts)
+		if it.Count > 1 then
+			table.insert(lines, string.format("• %s%s x%d [%s] — %s", it.RawName, it.WeaponTag, it.Count, it.Rarity, itemValStr))
+		else
+			table.insert(lines, string.format("• %s%s [%s] — %s", it.RawName, it.WeaponTag, it.Rarity, itemValStr))
+		end
+	end
+	table.insert(lines, string.format("Итого: %s", formatValueSmart(totalPts)))
+	return table.concat(lines, "\n")
+end
+
+local function buildSnapshot(theirCont, yourCont)
+	local tItems, tPts, tPet = scanOffer(theirCont)
+	local yItems, yPts, yPet = scanOffer(yourCont)
+	local p = { string.format("T:%d:%d:%s", tPts, #tItems, tostring(tPet)) }
+	for idx, it in ipairs(tItems) do
+		table.insert(p, string.format("T_%s_%d_%d_%s", it.TypedKey, it.Count, it.TotalPts, tostring(it.IsPet)))
+	end
+	table.insert(p, string.format("Y:%d:%d:%s", yPts, #yItems, tostring(yPet)))
+	for idx, it in ipairs(yItems) do
+		table.insert(p, string.format("Y_%s_%d_%d", it.TypedKey, it.Count, it.TotalPts))
+	end
+	return table.concat(p, "|")
+end
+
+local function addSlotToTrade(itemInfo, yourCont)
+	if not itemInfo or itemInfo.IsPet or not itemInfo.ActionBtn then return false end
+	local startCnt = countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName)
+
+	triggerGuiButtonSignals(itemInfo.ActionBtn)
+	local t1 = 0
+	while t1 < 0.55 do
+		task.wait(0.07)
+		t1 = t1 + 0.07
+		if countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName) > startCnt then
+			lastOfferChangeTime = os.clock()
+			writeLog(string.format("[+] Добавил: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(160, 235, 190))
+			return true
+		end
+	end
+
+	sendPhysicalTapAndClick(itemInfo.ActionBtn)
+	local t2 = 0
+	while t2 < 0.75 do
+		task.wait(0.07)
+		t2 = t2 + 0.07
+		if countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName) > startCnt then
+			lastOfferChangeTime = os.clock()
+			writeLog(string.format("[+] Добавил: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(160, 235, 190))
+			return true
+		end
+	end
+
+	return false
+end
+
+local function triggerAllSlotButtons(slotObj, primaryBtn)
+	if primaryBtn and primaryBtn:IsA("GuiButton") then triggerGuiButtonSignals(primaryBtn) end
+	if slotObj then
+		for idx, desc in ipairs(slotObj:GetDescendants()) do
+			if desc:IsA("GuiButton") and desc ~= primaryBtn then triggerGuiButtonSignals(desc) end
+		end
+	end
+end
+
+local function removeSlotFromTrade(itemInfo, yourCont)
+	if not itemInfo then return false end
+
+	local startCnt = countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName)
+	local _, startPts = scanOffer(yourCont)
+
+	triggerAllSlotButtons(itemInfo.SlotObj, itemInfo.ActionBtn)
+	local t1 = 0
+	while t1 < 0.55 do
+		task.wait(0.07)
+		t1 = t1 + 0.07
+		local nowCnt = countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName)
+		local _, nowPts = scanOffer(yourCont)
+		if nowCnt < startCnt or nowPts < startPts then
+			lastOfferChangeTime = os.clock()
+			writeLog(string.format("[-] Убрал: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 190, 145))
+			return true
+		end
+	end
+
+	local clickTarget = itemInfo.ActionBtn or itemInfo.SlotObj
+	if clickTarget and clickTarget:IsA("GuiObject") then sendPhysicalTapAndClick(clickTarget) end
+	local t2 = 0
+	while t2 < 0.75 do
+		task.wait(0.07)
+		t2 = t2 + 0.07
+		local nowCnt = countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName)
+		local _, nowPts = scanOffer(yourCont)
+		if nowCnt < startCnt or nowPts < startPts then
+			lastOfferChangeTime = os.clock()
+			writeLog(string.format("[-] Убрал: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 190, 145))
+			return true
+		end
+	end
+
+	return false
+end
+
+local function clearAllYourOfferSlots(yourCont)
+	if not yourCont then return end
+	local yItems = scanOffer(yourCont)
+	if #yItems > 0 then writeLog("Очищаю свой оффер...", Color3.fromRGB(235, 190, 140)) end
+	local guard = 0
+	while isTradeWindowOpen() and #yItems > 0 and guard < 16 do
+		guard = guard + 1
+		removeSlotFromTrade(yItems[1], yourCont)
+		task.wait(0.15)
+		yItems = scanOffer(yourCont)
+	end
+end
+local function calculateTargetRange(theirPts, totalInvPts)
+	if theirPts <= PTS_COMMON then return 0, 0 end
+
+	local maxP = math.floor(theirPts * MAX_PROFIT_RATIO)
+	local minP = math.max(PTS_COMMON, math.floor(theirPts * MIN_FAIR_RATIO))
+
+	if theirPts == PTS_LEGEND then
+		if MAX_PROFIT_RATIO >= 0.70 then
+			minP = 7
+			maxP = 11
+		elseif MAX_PROFIT_RATIO >= 0.55 then
+			minP = 6
+			maxP = 9
+		else
+			minP = 4
+			maxP = 7
+		end
+	elseif theirPts >= 8 and theirPts <= 19 then
+		minP = math.max(PTS_COMMON, math.floor(theirPts * 0.45))
+		maxP = math.max(minP, math.floor(theirPts * 0.65))
+	elseif theirPts == PTS_RARE then
+		if MAX_PROFIT_RATIO >= 0.70 then
+			minP = 3
+			maxP = 5
+		elseif MAX_PROFIT_RATIO >= 0.55 then
+			minP = 2
+			maxP = 4
+		else
+			minP = 1
+			maxP = 3
+		end
+	elseif theirPts == PTS_UNCOMMON then
+		minP = 1
+		maxP = 2
+	end
+
+	if totalInvPts < minP and theirPts >= (PTS_COMMON * 2) then
+		minP = math.max(PTS_COMMON, totalInvPts)
+	end
+
+	if maxP >= theirPts then maxP = theirPts - 1 end
+	if maxP < PTS_COMMON then maxP = PTS_COMMON end
+	if minP > maxP then minP = maxP end
+	return minP, maxP
+end
+
+local function buildSmartDealPlan(allPoolItems, minPts, maxPts, theirPts)
+	local groups = {}
+	local groupByTyped = {}
+	for idx, item in ipairs(allPoolItems) do
+		if item.UnitPts > 0 and item.UnitPts <= maxPts and item.UnitPts < theirPts then
+			local existing = groupByTyped[item.TypedKey]
+			if existing then
+				existing.MaxCount = existing.MaxCount + item.Count
+				existing.CurrentCount = existing.CurrentCount + (item.CurrentCount or 0)
+			else
+				local g = {
+					TypedKey = item.TypedKey,
+					CleanName = item.CleanName,
+					RawName = item.RawName,
+					UnitPts = item.UnitPts,
+					MaxCount = item.Count,
+					CurrentCount = item.CurrentCount or 0
+				}
+				groupByTyped[item.TypedKey] = g
+				table.insert(groups, g)
+			end
+		end
+	end
+
+	table.sort(groups, function(a, b)
+		if a.UnitPts ~= b.UnitPts then return a.UnitPts > b.UnitPts end
+		if a.CurrentCount ~= b.CurrentCount then return a.CurrentCount > b.CurrentCount end
+		if a.MaxCount ~= b.MaxCount then return a.MaxCount > b.MaxCount end
+		return a.TypedKey < b.TypedKey
+	end)
+
+	if #groups > 24 then
+		local trimmed = {}
+		for i = 1, 24 do trimmed[i] = groups[i] end
+		groups = trimmed
+	end
+
+	local bestList = {}
+	local bestPts = 0
+	local bestScore = -math.huge
+	local curList = {}
+
+	local function dfs(stepIdx, slotsUsed, curPts, keptBonus)
+		if curPts > 0 then
+			local inRange = (curPts >= minPts and curPts <= maxPts)
+			local score = 0
+			if inRange then
+				score = 1000000 - (curPts - minPts) * 40 - slotsUsed * 15 + keptBonus * 10
+			else
+				score = curPts * 120 - slotsUsed * 10 + keptBonus * 8
+			end
+			if score > bestScore then
+				bestScore = score
+				bestPts = curPts
+				table.clear(bestList)
+				for idx, entry in ipairs(curList) do
+					table.insert(bestList, { TypedKey = entry.TypedKey, CleanName = entry.CleanName, Count = entry.Count })
+				end
+			end
+		end
+
+		if slotsUsed >= 4 or stepIdx > #groups or curPts >= maxPts then return end
+
+		local g = groups[stepIdx]
+		local maxCanTake = math.min(g.MaxCount, math.floor((maxPts - curPts) / g.UnitPts))
+		for take = maxCanTake, 0, -1 do
+			if take > 0 then
+				local bonus = math.min(take, g.CurrentCount)
+				table.insert(curList, { TypedKey = g.TypedKey, CleanName = g.CleanName, Count = take })
+				dfs(stepIdx + 1, slotsUsed + 1, curPts + take * g.UnitPts, keptBonus + bonus)
+				table.remove(curList)
+			else
+				dfs(stepIdx + 1, slotsUsed, curPts, keptBonus)
+			end
+		end
+	end
+
+	dfs(1, 0, 0, 0)
+	return bestList, bestPts
+end
+
+local function balanceYourOffer(theirPts, remTime)
+	if isBalancingOffer then return end
+	isBalancingOffer = true
+
+	local ok, err = pcall(function()
+		local ui = getTradeWindowContainers()
+		if not ui or not ui.Inventory or not ui.YourContainer then return end
+
+		if ui.WeaponsFrame and ui.WeaponsFrame:IsA("GuiObject") then
+			ui.WeaponsFrame.Visible = true
+		end
+
+		if theirPts <= PTS_COMMON then
+			clearAllYourOfferSlots(ui.YourContainer)
+			StatusLabel.Text = string.format("Их (%s) слишком мало! Жду ещё (%dс)...", formatValueSmart(theirPts), math.ceil(remTime))
+			return
+		end
+
+		table.clear(RemovedFromYourOffer)
+
+		local invList = scanInventory(ui.Inventory)
+		local yourItems, yourPts = scanOffer(ui.YourContainer)
+
+		local fullPool = {}
+		local totalInv = 0
+		for idx, info in ipairs(invList) do
+			if not info.IsLocked and not info.IsPet and not IgnoredItems[info.CleanName] and not IgnoredItems[info.BaseName] and info.ActionBtn then
+				local inOfferNow = countOfferCopiesTyped(ui.YourContainer, info.TypedKey, info.CleanName)
+				local totalAvailable = math.max(info.Count, inOfferNow)
+				if totalAvailable > 0 then
+					table.insert(fullPool, {
+						TypedKey = info.TypedKey,
+						CleanName = info.CleanName,
+						RawName = info.RawName,
+						UnitPts = info.UnitPts,
+						Count = totalAvailable,
+						CurrentCount = inOfferNow
+					})
+					totalInv = totalInv + info.UnitPts * totalAvailable
+				end
+			end
+		end
+		for idx, yIt in ipairs(yourItems) do
+			local foundInPool = false
+			for pIdx, pIt in ipairs(fullPool) do
+				if pIt.TypedKey == yIt.TypedKey then foundInPool = true break end
+			end
+			if not foundInPool then
+				table.insert(fullPool, {
+					TypedKey = yIt.TypedKey,
+					CleanName = yIt.CleanName,
+					RawName = yIt.RawName,
+					UnitPts = yIt.UnitPts,
+					Count = yIt.Count,
+					CurrentCount = yIt.Count
+				})
+				totalInv = totalInv + yIt.TotalPts
+			end
+		end
+
+		local rangeMin, rangeMax = calculateTargetRange(theirPts, totalInv)
+		writeLog(string.format("Пересчёт под Их %s | Бюджет: %s .. %s", formatValueSmart(theirPts), formatValueSmart(rangeMin), formatValueSmart(rangeMax)), Color3.fromRGB(165, 215, 250))
+
+		local desiredList, plannedPts = buildSmartDealPlan(fullPool, rangeMin, rangeMax, theirPts)
+		if plannedPts <= 0 then
+			clearAllYourOfferSlots(ui.YourContainer)
+			StatusLabel.Text = string.format("Их (%s) мало или нет подходящих вещей! (%dс)", formatValueSmart(theirPts), math.ceil(remTime))
+			return
+		end
+
+		local desiredMap = {}
+		for idx, entry in ipairs(desiredList) do desiredMap[entry.TypedKey] = entry.Count end
+
+		local removeGuard = 0
+		while isTradeWindowOpen() and removeGuard < 14 do
+			removeGuard = removeGuard + 1
+			ui = getTradeWindowContainers()
+			if not ui or not ui.YourContainer then return end
+			yourItems = scanOffer(ui.YourContainer)
+			local removedAny = false
+			for idx, yIt in ipairs(yourItems) do
+				local wantCount = desiredMap[yIt.TypedKey] or 0
+				local curCount = countOfferCopiesTyped(ui.YourContainer, yIt.TypedKey, yIt.CleanName)
+				if curCount > wantCount then
+					if removeSlotFromTrade(yIt, ui.YourContainer) then
+						removedAny = true
+						task.wait(0.2)
+						break
+					end
+				end
+			end
+			if not removedAny then break end
+		end
+
+		local failedAdd = {}
+		local addGuard = 0
+		while isTradeWindowOpen() and addGuard < 16 do
+			addGuard = addGuard + 1
+			ui = getTradeWindowContainers()
+			if not ui or not ui.Inventory or not ui.YourContainer then return end
+
+			local addedAny = false
+			for idx, entry in ipairs(desiredList) do
+				local tKey = entry.TypedKey
+				local wantCount = entry.Count
+				if (failedAdd[tKey] or 0) < 2 then
+					local curCount = countOfferCopiesTyped(ui.YourContainer, tKey, entry.CleanName)
+					if curCount < wantCount then
+						local invItem = nil
+						for invIdx, info in ipairs(scanInventory(ui.Inventory)) do
+							if info.TypedKey == tKey and not info.IsLocked and not info.IsPet and info.ActionBtn then
+								invItem = info
+								break
+							end
+						end
+						if invItem then
+							if addSlotToTrade(invItem, ui.YourContainer) then
+								addedAny = true
+								task.wait(0.22)
+								break
+							else
+								failedAdd[tKey] = (failedAdd[tKey] or 0) + 1
+							end
+						else
+							failedAdd[tKey] = 2
+						end
+					end
+				end
+			end
+
+			if not addedAny then break end
+		end
+
+		ui = getTradeWindowContainers()
+		if ui and ui.YourContainer then
+			yourItems, yourPts = scanOffer(ui.YourContainer)
+		end
+
+		local profLogStr = formatProfitInValAndCom(yourPts, theirPts)
+		writeLog(string.format("Сделка собрана: Мой = %s | Их = %s | Профит: %s", formatValueSmart(yourPts), formatValueSmart(theirPts), profLogStr), Color3.fromRGB(150, 235, 210))
+
+		if yourPts == 0 then
+			StatusLabel.Text = string.format("Их (%s) мало! Жду ещё (%dс)...", formatValueSmart(theirPts), math.ceil(remTime))
+		end
+	end)
+
+	isBalancingOffer = false
+	if not ok and err then
+		writeLog("Ошибка балансировки: " .. tostring(err), Color3.fromRGB(255, 110, 110))
+	end
+end
+
+local function recordFinishedTrade(rec)
+	if not ENABLE_TRADE_LOGS then return end
+	table.insert(TradeHistory, rec)
+	renderTradeHistoryList()
+end
+
+local function handleActiveTradeSession()
+	if isManagingTrade then return end
+	isManagingTrade = true
+
+	task.spawn(function()
+		local w = 0
+		while w < 3.0 and isTradeWindowOpen() do
+			local checkUI = getTradeWindowContainers()
+			if checkUI and checkUI.Inventory and #scanInventory(checkUI.Inventory) > 0 then break end
+			task.wait(0.25)
+			w = w + 0.25
+		end
+
+		if not isTradeWindowOpen() then
+			recordFinishedTrade({
+				Partner = lastTradePartnerName,
+				Success = false,
+				Reason = "Закрыто до загрузки",
+				YourItemsText = "пусто",
+				TheirItemsText = "пусто",
+				YourShort = "пусто",
+				TheirShort = "пусто",
+				YourPts = 0,
+				TheirPts = 0,
+				ProfitValStr = "0.00 Val",
+				ProfitPts = 0,
+				TimeStr = os.date("%H:%M")
+			})
+			isManagingTrade = false
+			return
+		end
+
+		if not isDatabaseLoaded then loadValuesFromGitHub(nil) end
+
+		table.clear(RemovedFromYourOffer)
+		forceRebalanceFlag = false
+		lastOfferChangeTime = os.clock()
+		local startTime = os.clock()
+		local sessionUI = getTradeWindowContainers()
+		if not sessionUI or not sessionUI.Inventory then
+			isManagingTrade = false
+			return
+		end
+
+		local partnerName = sessionUI.PartnerName or lastTradePartnerName
+		writeLog(string.format("=== ОКНО ТРЕЙДА ОТКРЫТО (Партнёр: %s) ===", partnerName), Color3.fromRGB(120, 220, 255))
+
+		if sessionUI.WeaponsFrame and sessionUI.WeaponsFrame:IsA("GuiObject") then
+			sessionUI.WeaponsFrame.Visible = true
+		end
+
+		local swappedFlag, lastDomChange = false, 0
+		local conns = {}
+
+		local function bindCont(cont, isTheir)
+			if not cont then return end
+			for idx, slot in ipairs(cont:GetChildren()) do
+				if slot:IsA("GuiObject") then
+					table.insert(conns, slot:GetPropertyChangedSignal("Visible"):Connect(function()
+						if isBalancingOffer then return end
+						lastOfferChangeTime = os.clock()
+						if isTheir then
+							lastDomChange = os.clock()
+							swappedFlag = true
+							table.clear(RemovedFromYourOffer)
+						end
+					end))
+					local sc = slot:FindFirstChild("Container")
+					local al = sc and sc:FindFirstChild("Amount")
+					if al and al:IsA("TextLabel") then
+						table.insert(conns, al:GetPropertyChangedSignal("Text"):Connect(function()
+							if isBalancingOffer then return end
+							lastOfferChangeTime = os.clock()
+							if isTheir then
+								lastDomChange = os.clock()
+								swappedFlag = true
+								table.clear(RemovedFromYourOffer)
+							end
+						end))
+					end
+					local tal = sc and sc:FindFirstChild("TradeAmount")
+					if tal and tal:IsA("TextLabel") then
+						table.insert(conns, tal:GetPropertyChangedSignal("Text"):Connect(function()
+							if isBalancingOffer then return end
+							lastOfferChangeTime = os.clock()
+							if isTheir then
+								lastDomChange = os.clock()
+								swappedFlag = true
+								table.clear(RemovedFromYourOffer)
+							end
+						end))
+					end
+				end
+			end
+		end
+
+		bindCont(sessionUI.TheirContainer, true)
+		bindCont(sessionUI.YourContainer, false)
+
+		if ENABLE_SHOWCASE then
+			isBalancingOffer = true
+			local avail = getAvailableInventory(sessionUI.Inventory, sessionUI.YourContainer, false)
+			if #avail > 0 then writeLog("Выставляю витрину (до 4 лучших вещей)...", Color3.fromRGB(185, 210, 240)) end
+			for step = 1, math.min(SHOWCASE_COUNT, #avail) do
+				if not isTradeWindowOpen() then break end
+				sessionUI = getTradeWindowContainers()
+				if not sessionUI then break end
+				local tNow, tPts, tPet = scanOffer(sessionUI.TheirContainer)
+				if #tNow > 0 and (tPts > 0 or tPet) then break end
+				local fresh = getAvailableInventory(sessionUI.Inventory, sessionUI.YourContainer, false)
+				table.sort(fresh, function(a, b)
+					if a.UnitPts ~= b.UnitPts then return a.UnitPts > b.UnitPts end
+					return a.TypedKey < b.TypedKey
+				end)
+				if not fresh[1] then break end
+				if not addSlotToTrade(fresh[1], sessionUI.YourContainer) then
+					RemovedFromYourOffer[fresh[1].TypedKey] = true
+				end
+				task.wait(0.22)
+			end
+			isBalancingOffer = false
+		end
+
+		local lastAcceptT, lastConfirmT = 0, 0
+		local lastWaitPartnerLogT = 0
+		local acceptedSnap = nil
+		local prevTheirSnap = ""
+		local lastBalancedForTheirSig = ""
+		local clickedConfirm = false
+		local tradeCompleted = false
+		local closeReason = "Игрок отменил или закрыл трейд"
+
+		local lastYText, lastTText = "пусто", "пусто"
+		local lastYShort, lastTShort = "пусто", "пусто"
+		local lastYPts, lastTPts = 0, 0
+		local lastProfStr, lastProfPts = "0.00 Val", 0
+
+		local confYText, confTText = nil, nil
+		local confYShort, confTShort = nil, nil
+		local confYPts, confTPts = nil, nil
+		local confProfStr, confProfPts = nil, nil
+
+		while isTradeWindowOpen() and ScreenGui.Parent do
+			if isTradeCompletedConfirmedInUI() then
+				tradeCompleted = true
+				break
+			end
+
+			sessionUI = getTradeWindowContainers()
+			if not sessionUI then break end
+			if isBalancingOffer or (lastDomChange > 0 and (os.clock() - lastDomChange) < 0.45) then
+				task.wait(0.12)
+				continue
+			end
+
+			local timeLeft = math.max(0, MAX_TRADE_DURATION - (os.clock() - startTime))
+			local tItems, tPts, tHasPet = scanOffer(sessionUI.TheirContainer)
+			local yItems, yPts = scanOffer(sessionUI.YourContainer)
+
+			lastYText = formatOfferDetailBlock(yItems, yPts)
+			lastTText = formatOfferDetailBlock(tItems, tPts)
+			lastYShort = formatCompactItemsNames(yItems)
+			lastTShort = formatCompactItemsNames(tItems)
+			lastYPts, lastTPts = yPts, tPts
+			lastProfStr, lastProfPts = formatProfitInValAndCom(yPts, tPts)
+
+			local tSig = buildSnapshot(sessionUI.TheirContainer, nil)
+			local tChanged = (tSig ~= prevTheirSnap) or swappedFlag
+			if tChanged then
+				swappedFlag = false
+				prevTheirSnap = tSig
+				forceRebalanceFlag = true
+				lastBalancedForTheirSig = ""
+				table.clear(RemovedFromYourOffer)
+				writeLog(string.format("Партнёр изменил оффер: %s | Итого: %s", formatShortItemsList(tItems), formatValueSmart(tPts)), Color3.fromRGB(145, 215, 255))
+			end
+
+			if timeLeft <= 0 and (tPts <= PTS_COMMON or tPts <= yPts or tHasPet) then
+				closeReason = tHasPet and "Игрок предлагал петов" or "Истекли 3 минуты (оффер не в плюс)"
+				writeLog("Таймаут 3 минуты — отклоняю трейд.", Color3.fromRGB(255, 165, 110))
+				if sessionUI.DeclineBtn then clickButton(sessionUI.DeclineBtn) end
+				break
+			end
+
+			local curSnap = buildSnapshot(sessionUI.TheirContainer, sessionUI.YourContainer)
+			if acceptedSnap ~= nil and curSnap ~= acceptedSnap then
+				acceptedSnap = nil
+				clickedConfirm = false
+				forceRebalanceFlag = true
+				lastBalancedForTheirSig = ""
+				confYText, confTText, confYShort, confTShort, confYPts, confTPts, confProfStr, confProfPts = nil, nil, nil, nil, nil, nil, nil, nil
+				lastOfferChangeTime = os.clock()
+				closeReason = "Попытка подмены вещей!"
+				writeLog("АНТИ-СКАМ: Обнаружена подмена вещей после Accept! Снимаю готовность.", Color3.fromRGB(255, 85, 85))
+				if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
+					triggerGuiButtonSignals(sessionUI.CancelBtn)
+					task.wait(0.3)
+				elseif not isGuiVisible(sessionUI.CancelFrame) and isGuiVisible(sessionUI.ConfirmFrame) and sessionUI.DeclineBtn then
+					clickButton(sessionUI.DeclineBtn)
+					break
+				end
+			end
+
+			if tHasPet then
+				acceptedSnap = nil
+				clickedConfirm = false
+				closeReason = "Игрок положил пета"
+				StatusLabel.Text = string.format("БЛОК: Игрок положил пета! (%dс)", math.ceil(timeLeft))
+				if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
+					writeLog("Партнёр положил пета — отменяю Accept.", Color3.fromRGB(255, 130, 130))
+					triggerGuiButtonSignals(sessionUI.CancelBtn)
+				end
+				task.wait(0.25)
+				continue
+			end
+
+			if #tItems > 0 and tPts <= PTS_COMMON then
+				acceptedSnap = nil
+				clickedConfirm = false
+				if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
+					triggerGuiButtonSignals(sessionUI.CancelBtn)
+					task.wait(0.2)
+				end
+				if #yItems > 0 then
+					isBalancingOffer = true
+					clearAllYourOfferSlots(sessionUI.YourContainer)
+					isBalancingOffer = false
+				end
+				StatusLabel.Text = string.format("Их (0.01 Val / 1 Com) мало! Жду ещё (%dс)...", math.ceil(timeLeft))
+				task.wait(0.3)
+				continue
+			end
+
+			if #tItems > 0 and tPts > PTS_COMMON then
+				local invSum = yPts
+				for idx, it in ipairs(getAvailableInventory(sessionUI.Inventory, sessionUI.YourContainer, true)) do
+					invSum = invSum + it.TotalPts
+				end
+				local _, targetMax = calculateTargetRange(tPts, invSum)
+
+				local needRebalance = (forceRebalanceFlag and lastBalancedForTheirSig ~= tSig)
+					or (yPts >= tPts)
+					or (yPts > targetMax)
+					or (#yItems == 0 and lastBalancedForTheirSig ~= tSig)
+
+				if needRebalance then
+					forceRebalanceFlag = false
+					lastBalancedForTheirSig = tSig
+					acceptedSnap = nil
+					clickedConfirm = false
+
+					if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
+						writeLog("Снимаю Accept для пересчёта оффера...", Color3.fromRGB(235, 200, 140))
+						triggerGuiButtonSignals(sessionUI.CancelBtn)
+						task.wait(0.25)
+					end
+
+					balanceYourOffer(tPts, timeLeft)
+					sessionUI = getTradeWindowContainers()
+					if not sessionUI then break end
+					tItems, tPts, tHasPet = scanOffer(sessionUI.TheirContainer)
+					yItems, yPts = scanOffer(sessionUI.YourContainer)
+					lastYText = formatOfferDetailBlock(yItems, yPts)
+					lastTText = formatOfferDetailBlock(tItems, tPts)
+					lastYShort = formatCompactItemsNames(yItems)
+					lastTShort = formatCompactItemsNames(tItems)
+					lastYPts, lastTPts = yPts, tPts
+					lastProfStr, lastProfPts = formatProfitInValAndCom(yPts, tPts)
+				end
+
+				local invSumAfter = yPts
+				for idx, it in ipairs(getAvailableInventory(sessionUI.Inventory, sessionUI.YourContainer, true)) do
+					invSumAfter = invSumAfter + it.TotalPts
+				end
+				local _, validMax = calculateTargetRange(tPts, invSumAfter)
+
+				local isProfitable = (#yItems >= 1)
+					and (yPts >= PTS_COMMON)
+					and (yPts <= validMax)
+					and (#tItems >= 1)
+					and (tPts > PTS_COMMON)
+					and (not tHasPet)
+					and (tPts > yPts)
+
+				if isProfitable then
+					local cd = getRemainingOfferCooldown()
+					local cancelVisible = isGuiVisible(sessionUI.CancelFrame)
+					local confirmVisible = isGuiVisible(sessionUI.ConfirmFrame)
+
+					if cd > 0 or isGuiVisible(sessionUI.AcceptCooldown) then
+						StatusLabel.Text = string.format("Оффер в + (%s > %s)! КД: %.1fс", formatValueSmart(tPts), formatValueSmart(yPts), cd)
+					elseif cancelVisible then
+						StatusLabel.Text = string.format("Accept нажат! Жду партнёра (%s)...", lastProfStr)
+						if os.clock() - lastWaitPartnerLogT >= 4.0 then
+							lastWaitPartnerLogT = os.clock()
+							writeLog("Accept активен (горит Cancel) — жду, пока партнёр нажмёт Accept...", Color3.fromRGB(165, 215, 240))
+						end
+					elseif confirmVisible and sessionUI.ConfirmBtn then
+						if acceptedSnap ~= nil and buildSnapshot(sessionUI.TheirContainer, sessionUI.YourContainer) ~= acceptedSnap then
+							closeReason = "Подмена вещей на Confirm!"
+							if sessionUI.DeclineBtn then clickButton(sessionUI.DeclineBtn) end
+							break
+						end
+						if os.clock() - lastConfirmT >= 2.0 then
+							lastConfirmT = os.clock()
+							clickedConfirm = true
+							closeReason = "Игрок отклонил на этапе Confirm"
+							confYText = formatOfferDetailBlock(yItems, yPts)
+							confTText = formatOfferDetailBlock(tItems, tPts)
+							confYShort = formatCompactItemsNames(yItems)
+							confTShort = formatCompactItemsNames(tItems)
+							confYPts, confTPts = yPts, tPts
+							confProfStr, confProfPts = formatProfitInValAndCom(yPts, tPts)
+							StatusLabel.Text = "Confirm (2/2) — жду подтверждения партнёра..."
+							writeLog("Нажимаю CONFIRM (2/2) | Ожидаемый плюс: " .. confProfStr, Color3.fromRGB(90, 250, 130))
+							triggerGuiButtonSignals(sessionUI.ConfirmBtn)
+						end
+					elseif sessionUI.AcceptBtn then
+						if os.clock() - lastAcceptT >= 2.0 then
+							lastAcceptT = os.clock()
+							acceptedSnap = buildSnapshot(sessionUI.TheirContainer, sessionUI.YourContainer)
+							StatusLabel.Text = "Accept (1/2)..."
+							writeLog(string.format("Нажимаю ACCEPT (1/2) | Мой: %s -> Их: %s (%s)", formatValueSmart(yPts), formatValueSmart(tPts), lastProfStr), Color3.fromRGB(110, 235, 160))
+							triggerGuiButtonSignals(sessionUI.AcceptBtn)
+						end
+					end
+				else
+					acceptedSnap = nil
+					clickedConfirm = false
+					if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
+						triggerGuiButtonSignals(sessionUI.CancelBtn)
+					end
+					StatusLabel.Text = string.format("Жду больше: Их %s vs Наш %s (%dс)", formatValueSmart(tPts), formatValueSmart(yPts), math.ceil(timeLeft))
+				end
+			else
+				acceptedSnap = nil
+				clickedConfirm = false
+				StatusLabel.Text = string.format("Жду вещей в окне обмена (%dс)", math.ceil(timeLeft))
+			end
+			task.wait(0.3)
+		end
+
+		for idx, c in ipairs(conns) do c:Disconnect() end
+
+		if not tradeCompleted and isTradeCompletedConfirmedInUI() then tradeCompleted = true end
+		if not tradeCompleted and clickedConfirm then
+			task.wait(0.25)
+			if isTradeCompletedConfirmedInUI() then tradeCompleted = true end
+		end
+
+		local finalProf = confProfStr or lastProfStr
+		local finalProfNum = confProfPts or lastProfPts
+		recordFinishedTrade({
+			Partner = partnerName,
+			Success = tradeCompleted,
+			Reason = tradeCompleted and "Сделка завершена" or closeReason,
+			YourItemsText = confYText or lastYText,
+			TheirItemsText = confTText or lastTText,
+			YourShort = confYShort or lastYShort,
+			TheirShort = confTShort or lastTShort,
+			YourPts = confYPts or lastYPts,
+			TheirPts = confTPts or lastTPts,
+			ProfitValStr = finalProf,
+			ProfitPts = tradeCompleted and finalProfNum or 0,
+			TimeStr = os.date("%H:%M")
+		})
+
+		if tradeCompleted then
+			StatusLabel.Text = string.format("Трейд с %s ЗАВЕРШЁН (%s)!", partnerName, finalProf)
+			writeLog(string.format("[ЗАВЕРШЕНО] %s | Плюс: %s", partnerName, finalProf), Color3.fromRGB(95, 255, 155))
+		else
+			StatusLabel.Text = string.format("Трейд с %s отклонён (%s).", partnerName, closeReason)
+			writeLog(string.format("[ОТКЛОНЕНО] %s (%s)", partnerName, closeReason), Color3.fromRGB(255, 160, 110))
+		end
+
+		isManagingTrade = false
+	end)
+end
+
+local function stopAutoTrade(reasonText)
+	isRunning = false
+	isActivelySending = false
+	if AutoTradeCheckbox then AutoTradeCheckbox.SetState(false) end
+	if reasonText then
+		StatusLabel.Text = reasonText
+		writeLog(reasonText, Color3.fromRGB(200, 220, 255))
+	end
+end
+
+local function waitWhileTradeActive()
+	if isTradeWindowOpen() or isManagingTrade then
+		if not isManagingTrade then handleActiveTradeSession() end
+		while isRunning and (isTradeWindowOpen() or isManagingTrade) do task.wait(0.35) end
+		if isRunning then task.wait(0.8) end
+	end
+	return isRunning
+end
+
+local function getGameUI()
+	local mainGui = PlayerGui:FindFirstChild("MainGUI")
+	local gameFrame = mainGui and mainGui:FindFirstChild("Game")
+	local lb = gameFrame and gameFrame:FindFirstChild("Leaderboard")
+	if not lb then return nil end
+	local cont = lb:FindFirstChild("Container")
+	local insp = lb:FindFirstChild("Inspect")
+	local inspCont = insp and insp:FindFirstChild("Container")
+	local tradeReq = lb:FindFirstChild("TradeRequest", true) or (gameFrame and gameFrame:FindFirstChild("TradeRequest", true))
+	return {
+		Container = cont,
+		Inspect = insp,
+		TradeBtn = inspCont and inspCont:FindFirstChild("Trade"),
+		TradeReq = tradeReq,
+		SendingReq = tradeReq and tradeReq:FindFirstChild("SendingRequest", true),
+		ReceivingReq = tradeReq and tradeReq:FindFirstChild("ReceivingRequest", true)
+	}
+end
+
+local function isIncomingReq(ui)
+	return ui ~= nil and isGuiVisible(ui.TradeReq) and isGuiVisible(ui.ReceivingReq) and not isGuiVisible(ui.SendingReq)
+end
+
+local function hasActiveSendingText(sendingReq)
+	if not sendingReq then return false end
+	for idx, desc in ipairs(sendingReq:GetDescendants()) do
+		if desc:IsA("TextLabel") then
+			local txt = ((desc.ContentText ~= "" and desc.ContentText) or desc.Text or ""):match("^%s*(.-)%s*$")
+			local low = txt:lower()
+			if low:find("sending") and (lastTradePartnerName == "" or low:find(lastTradePartnerName:lower(), 1, true)) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function isSendingReq(ui)
+	if not ui or not ui.SendingReq then return false end
+	if isGuiVisible(ui.TradeReq) and isGuiVisible(ui.SendingReq) then return true end
+	if isGuiVisible(ui.TradeReq) and not isIncomingReq(ui) and hasActiveSendingText(ui.SendingReq) then return true end
+	return false
+end
+
+local function revealIfInvisiblePendingRequest(ui)
+	local targetUI = ui or getGameUI()
+	if not targetUI or not targetUI.SendingReq or isIncomingReq(targetUI) then return false end
+	if not isActivelySending and not isGuiVisible(targetUI.TradeReq) then return false end
+	local hiddenReq = (not isGuiVisible(targetUI.SendingReq) or not isGuiVisible(targetUI.TradeReq))
+	if hiddenReq and hasActiveSendingText(targetUI.SendingReq) then
+		if targetUI.TradeReq and targetUI.TradeReq:IsA("GuiObject") then targetUI.TradeReq.Visible = true end
+		if targetUI.SendingReq:IsA("GuiObject") then targetUI.SendingReq.Visible = true end
+		return true
+	end
+	return false
+end
+
+local function forceCancelPendingRequest(ui)
+	local targetUI = ui or getGameUI()
+	if not targetUI then return end
+	if targetUI.SendingReq then
+		local can = targetUI.SendingReq:FindFirstChild("Cancel", true)
+			or targetUI.SendingReq:FindFirstChild("Close", true)
+			or targetUI.SendingReq:FindFirstChild("Decline", true)
+		if can then
+			clickButton(can)
+		else
+			for idx, desc in ipairs(targetUI.SendingReq:GetDescendants()) do
+				if desc:IsA("GuiButton") and desc.Visible then
+					clickButton(desc)
+					break
+				end
+			end
+		end
+		local waitClose = 0
+		while waitClose < 1.2 do
+			task.wait(0.15)
+			waitClose = waitClose + 0.15
+			local checkUI = getGameUI()
+			if not checkUI or not isSendingReq(checkUI) then break end
+		end
+		if targetUI.SendingReq:IsA("GuiObject") then targetUI.SendingReq.Visible = false end
+		if targetUI.TradeReq and targetUI.TradeReq:IsA("GuiObject") and not isIncomingReq(targetUI) then
+			targetUI.TradeReq.Visible = false
+		end
+	end
+end
+
+local function waitUntilAlive()
+	if not isCharacterAlive() then
+		StatusLabel.Text = "Статус: Жду возрождения..."
+		while isRunning and not isCharacterAlive() do task.wait(0.3) end
+		task.wait(0.8)
+	end
+	return isRunning
+end
+
+local function resetCharacterAndWait()
+	if isResetting then return end
+	isResetting = true
+	if isCharacterAlive() then
+		local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.Health = 0
+			task.wait(0.2)
+		end
+	end
+	waitUntilAlive()
+	isResetting = false
+end
+
+local function getSortedTargets(container)
+	local list = {}
+	for idx, frame in ipairs(container:GetChildren()) do
+		if frame:IsA("Frame") and frame:FindFirstChild("IsPlayerFrame") and frame.Name ~= LocalPlayer.Name then
+			local lvlIcon = frame:FindFirstChild("Level")
+			local lvlObj = lvlIcon and lvlIcon:FindFirstChild("Level")
+			local prestObj = lvlIcon and lvlIcon:FindFirstChild("Prestige")
+			local pLbl = frame:FindFirstChild("PlayerLabel")
+			if lvlObj and lvlObj:IsA("TextLabel") and prestObj and prestObj:IsA("TextLabel") and frame:FindFirstChild("ActionButton") then
+				local nick = (pLbl and pLbl:IsA("TextLabel") and pLbl.Text ~= "") and pLbl.Text or frame.Name
+				local lvl = tonumber(lvlObj.Text) or 0
+				local prest = (prestObj.Visible and prestObj.Text:gsub("%s+", "") ~= "") and parsePrestige(prestObj.Text) or 0
+				if prest > 0 or lvl >= 10 then
+					table.insert(list, { FrameName = frame.Name, Nick = nick, Level = lvl, PrestigeNum = prest })
+				end
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.PrestigeNum ~= b.PrestigeNum then return a.PrestigeNum > b.PrestigeNum end
+		return a.Level > b.Level
+	end)
+	return list
+end
+
+task.spawn(function()
+	local stuckSec = 0
+	while ScreenGui.Parent do
+		pcall(function()
+			local loopUI = getGameUI()
+			if not loopUI then return end
+
+			if not isRunning or not isActivelySending then
+				if isSendingReq(loopUI) then
+					writeLog("Отменяю зависший запрос...", Color3.fromRGB(255, 195, 130))
+					forceCancelPendingRequest(loopUI)
+					stuckSec = 0
+					return
+				end
+			end
+
+			if isRunning then
+				if isTradeWindowOpen() then
+					stuckSec = 0
+					if not isManagingTrade then handleActiveTradeSession() end
+				elseif not isManagingTrade and isCharacterAlive() then
+					if isIncomingReq(loopUI) and loopUI.ReceivingReq then
+						stuckSec = 0
+						local acc = loopUI.ReceivingReq:FindFirstChild("Accept")
+						if acc then
+							local sObj = loopUI.ReceivingReq:FindFirstChild("Username")
+							lastTradePartnerName = (sObj and sObj:IsA("TextLabel") and sObj.Text ~= "") and sObj.Text or "Игрок"
+							writeLog("Входящий трейд от: " .. lastTradePartnerName .. " — принимаю!", Color3.fromRGB(130, 230, 255))
+							clickButton(acc)
+							task.wait(0.6)
+							if isTradeWindowOpen() and not isManagingTrade then handleActiveTradeSession() end
+						end
+					elseif isSendingReq(loopUI) or (isActivelySending and revealIfInvisiblePendingRequest(loopUI)) then
+						stuckSec = stuckSec + 0.25
+						if stuckSec >= STUCK_TIMEOUT then
+							writeLog("Запрос завис — отменяю и сбрасываю...", Color3.fromRGB(255, 185, 120))
+							forceCancelPendingRequest(loopUI)
+							stuckSec = 0
+							task.spawn(resetCharacterAndWait)
+						end
+					else
+						stuckSec = 0
+					end
+				end
+			else
+				stuckSec = 0
+			end
+		end)
+		task.wait(0.25)
+	end
+end)
+
+local function runAutoTrade()
+	if not isDatabaseLoaded then
+		loadValuesFromGitHub(function(msg) StatusLabel.Text = "Статус: " .. msg end)
+	end
+
+	local roundNum = 0
+	while isRunning and ScreenGui.Parent do
+		if not waitUntilAlive() or not waitWhileTradeActive() then break end
+
+		local startUI = getGameUI()
+		if not startUI or not startUI.Container or not startUI.TradeBtn then
+			StatusLabel.Text = "Статус: Жду загрузки Leaderboard..."
+			task.wait(1.5)
+			continue
+		end
+
+		local targets = getSortedTargets(startUI.Container)
+		if #targets == 0 then
+			StatusLabel.Text = "Статус: Жду подходящих игроков на сервере..."
+			task.wait(2.5)
+			continue
+		end
+
+		roundNum = roundNum + 1
+		writeLog(string.format("--- Круг #%d (Игроков в очереди: %d) ---", roundNum, #targets), Color3.fromRGB(150, 210, 245))
+
+		for targetIdx, target in ipairs(targets) do
+			if not isRunning or not waitWhileTradeActive() or not waitUntilAlive() then break end
+			while isResetting and isRunning do task.wait(0.2) end
+
+			local curUI = getGameUI()
+			if curUI and isSendingReq(curUI) then
+				writeLog("Отменяю предыдущий зависший запрос...", Color3.fromRGB(255, 195, 130))
+				forceCancelPendingRequest(curUI)
+				task.wait(0.3)
+				curUI = getGameUI()
+			end
+
+			local pFrame = curUI and curUI.Container and curUI.Container:FindFirstChild(target.FrameName)
+			local actBtn = pFrame and pFrame:FindFirstChild("ActionButton")
+			if not actBtn then continue end
+
+			lastTradePartnerName = target.Nick
+			StatusLabel.Text = string.format("[Круг %d | %d/%d] Игрок: %s", roundNum, targetIdx, #targets, target.Nick)
+			writeLog(string.format("[Круг %d | %d/%d] Отправляю запрос: %s (Lvl %d)", roundNum, targetIdx, #targets, target.Nick, target.Level), Color3.fromRGB(185, 210, 230))
+			clickButton(actBtn)
+			task.wait(0.45)
+
+			if not isRunning then break end
+			if isTradeWindowOpen() or isManagingTrade then
+				if not waitWhileTradeActive() then break end
+				continue
+			end
+
+			curUI = getGameUI()
+			if curUI and curUI.Inspect and not isGuiVisible(curUI.Inspect) then
+				clickButton(actBtn)
+				task.wait(0.4)
+				curUI = getGameUI()
+			end
+
+			isActivelySending = true
+			if curUI and curUI.TradeBtn then clickButton(curUI.TradeBtn) end
+
+			local reqElapsed, accepted = 0, false
+			local sawVisibleSending = false
+			while reqElapsed < WAIT_TIME and isRunning do
+				task.wait(0.3)
+				reqElapsed = reqElapsed + 0.3
+
+				if isTradeWindowOpen() then
+					accepted = true
+					break
+				end
+
+				if not isCharacterAlive() then break end
+
+				curUI = getGameUI()
+				if curUI and (isSendingReq(curUI) or revealIfInvisiblePendingRequest(curUI)) then
+					sawVisibleSending = true
+				elseif sawVisibleSending and curUI and not isSendingReq(curUI) then
+					task.wait(0.3)
+					accepted = isTradeWindowOpen()
+					break
+				elseif not sawVisibleSending and reqElapsed >= TRADE_DISABLED_CHECK_TIME then
+					writeLog("У " .. target.Nick .. " трейды выключены — пропускаю.", Color3.fromRGB(210, 195, 165))
+					break
+				end
+			end
+
+			isActivelySending = false
+
+			if accepted or isTradeWindowOpen() or isManagingTrade then
+				if not waitWhileTradeActive() then break end
+				if isRunning then task.wait(REQUEST_DELAY) end
+				continue
+			end
+
+			curUI = getGameUI()
+			if curUI and isSendingReq(curUI) then
+				writeLog("Отменяю неотвеченный запрос для " .. target.Nick .. "...", Color3.fromRGB(220, 185, 140))
+				forceCancelPendingRequest(curUI)
+				task.wait(0.3)
+			end
+
+			if isRunning and sawVisibleSending then
+				writeLog("Игрок " .. target.Nick .. " не принял за " .. WAIT_TIME .. "с — иду дальше.", Color3.fromRGB(220, 185, 140))
+				resetCharacterAndWait()
+				if isRunning then task.wait(REQUEST_DELAY) end
+			end
+		end
+
+		if isRunning then
+			StatusLabel.Text = string.format("Круг #%d завершён — обновляю список игроков...", roundNum)
+			task.wait(ROUND_COOLDOWN)
+		end
+	end
+
+	isActivelySending = false
+end
+
+AutoTradeCheckbox = createCheckbox(Content, 10, "Запустить Auto-Trade", false, function(enabled)
+	if enabled then
+		if not isRunning then
+			isRunning = true
+			writeLog("=== АВТО-ТРЕЙД ЗАПУЩЕН (БЕСКОНЕЧНЫЙ ЦИКЛ) ===", Color3.fromRGB(110, 240, 140))
+			task.spawn(runAutoTrade)
+		end
+	elseif isRunning then
+		stopAutoTrade("Статус: Остановлено пользователем")
+	end
+end)
+
+CloseBtn.MouseButton1Click:Connect(function()
+	isRunning = false
+	isActivelySending = false
+	Content.Visible = false
+	TopDivider.Visible = false
+	local tw = TweenService:Create(MainFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+		Size = UDim2.new(0, FULL_WIDTH, 0, 0),
+		BackgroundTransparency = 1
+	})
+	TweenService:Create(MainStroke, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.In), { Transparency = 1 }):Play()
+	tw:Play()
+	tw.Completed:Connect(function() ScreenGui:Destroy() end)
+end)
