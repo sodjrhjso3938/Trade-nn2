@@ -1,0 +1,1017 @@
+[23:30:50] === УНИКАЛЬНЫЕ ДУБЛИ ПРЕДМЕТОВ В БАЗЕ MM2 (Всего в базе: 1077) ===
+
+--- ??? (2 шт.) ---
+Key: Emptybringer             | Type: Gun    | Rarity: Godly      | AssetID: 4751388150        
+Key: EmptybringerChroma       | Type: Gun    | Rarity: Godly      | AssetID: 4751388150        
+
+--- Adurite (2 шт.) ---
+Key: Adurite                  | Type: Knife  | Rarity: Uncommon   | AssetID: 192492943         
+Key: AduriteGun               | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=175668921
+
+--- Alienbeam (2 шт.) ---
+Key: UFOKnife                 | Type: Knife  | Rarity: Godly      | AssetID: 77607127867154     | Год/Ивент: 2025
+Key: UFOKnifeChroma           | Type: Knife  | Rarity: Godly      | AssetID: 104256106059730    | Год/Ивент: 2025
+
+--- Apocalypse (2 шт.) ---
+Key: Apoc_G_2022              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255501940 | Год/Ивент: 2022
+Key: Apoc_K_2022              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254172968 | Год/Ивент: 2022
+
+--- Aquarium (2 шт.) ---
+Key: Aquarium_G_2025          | Type: Gun    | Rarity: Legendary  | AssetID: 129460052425837    | Год/Ивент: 2025
+Key: Aquarium_K_2025          | Type: Knife  | Rarity: Legendary  | AssetID: 80900354672590     | Год/Ивент: 2025
+
+--- Arctic (2 шт.) ---
+Key: Arctic_G_2022            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834443783 | Год/Ивент: 2022
+Key: Arctic_K_2022            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834401547 | Год/Ивент: 2022
+
+--- Aurora (4 шт.) ---
+Key: Aurora_G_2019            | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534875165 | Год/Ивент: 2019
+Key: Aurora_G_2021            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304766165 | Год/Ивент: 2021
+Key: Aurora_K_2019            | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534860689 | Год/Ивент: 2019
+Key: Aurora_K_2021            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304750877 | Год/Ивент: 2021
+
+--- Bats (7 шт.) ---
+Key: Bats                     | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873625 | Год/Ивент: 2016
+Key: BatsG                    | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513741174 | Год/Ивент: 2018
+Key: BatsK                    | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513732731 | Год/Ивент: 2018
+Key: Bats_G_2024              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=71258273720666 | Год/Ивент: 2024
+Key: Bats_K_2020              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5930729222 | Год/Ивент: 2020
+Key: Bats_K_2024              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=104747488009018 | Год/Ивент: 2024
+Key: Bats_K_2026              | Type: Knife  | Rarity: Uncommon   | AssetID: 97796748868270     | Год/Ивент: 2026
+
+--- Bauble (2 шт.) ---
+Key: Bauble                   | Type: Gun    | Rarity: Godly      | AssetID: 84481559639371     | Год/Ивент: 2024
+Key: BaubleChroma             | Type: Gun    | Rarity: Godly      | AssetID: 137938731902685    | Год/Ивент: 2024
+
+--- Beachy (2 шт.) ---
+Key: Beachy                   | Type: Knife  | Rarity: Godly      | AssetID: 120888453565511    | Год/Ивент: 2026
+Key: BeachyChroma             | Type: Knife  | Rarity: Godly      | AssetID: 111734394956319    | Год/Ивент: 2026
+
+--- Blizzard (2 шт.) ---
+Key: Blizzard                 | Type: Gun    | Rarity: Godly      | AssetID: 88928894807422     | Год/Ивент: 2025
+Key: BlizzardChroma           | Type: Gun    | Rarity: Godly      | AssetID: 139495852635932    | Год/Ивент: 2025
+
+--- Blossom (3 шт.) ---
+Key: Blossom                  | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=363150561
+Key: Blossom_G                | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12339377105 | Год/Ивент: 2023
+Key: Blossom_K_2026           | Type: Knife  | Rarity: Uncommon   | AssetID: 110160120309916    | Год/Ивент: 2026
+
+--- Blue Elderwood (2 шт.) ---
+Key: ElderwoodGunBlue         | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4468574885 | Год/Ивент: 2019
+Key: ElderwoodKnifeBlue       | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11505913287 | Год/Ивент: 2022
+
+--- Blue Swirly (2 шт.) ---
+Key: SwirlyAxeBlue            | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552048857 | Год/Ивент: 2021
+Key: SwirlyGunBlue            | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552060741 | Год/Ивент: 2021
+
+--- Bluesteel (2 шт.) ---
+Key: Bluesteel                | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=159947939
+Key: BluesteelGun             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=162668203
+
+--- Boneblade (2 шт.) ---
+Key: Boneblade                | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513505477 | Год/Ивент: 2018
+Key: BonebladeChroma          | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513597845 | Год/Ивент: 2018
+
+--- Bones (4 шт.) ---
+Key: Bones                    | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873816 | Год/Ивент: 2016
+Key: Bones2019                | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210926347 | Год/Ивент: 2019
+Key: Bones_K_2020             | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5872492951 | Год/Ивент: 2020
+Key: Bones_K_2024             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=76461209737867 | Год/Ивент: 2024
+
+--- Brains (3 шт.) ---
+Key: Brains                   | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873956 | Год/Ивент: 2016
+Key: Brains2019               | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210929184 | Год/Ивент: 2019
+Key: Brains_G_2022            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11284145298 | Год/Ивент: 2022
+
+--- Bronze Elderwood (2 шт.) ---
+Key: ElderwoodGunBronze       | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4468585407 | Год/Ивент: 2019
+Key: ElderwoodKnifeBronze     | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11505914752 | Год/Ивент: 2022
+
+--- Bronze Swirly (2 шт.) ---
+Key: SwirlyAxeBronze          | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552050165 | Год/Ивент: 2021
+Key: SwirlyGunBronze          | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552063524 | Год/Ивент: 2021
+
+--- Camo (2 шт.) ---
+Key: Camo                     | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=160024789
+Key: CamoKnife                | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=3183606225
+
+--- Candied (2 шт.) ---
+Key: Candied_G_2022           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834435627 | Год/Ивент: 2022
+Key: Candied_K_2022           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834384755 | Год/Ивент: 2022
+
+--- Candies (2 шт.) ---
+Key: Candies                  | Type: Misc   | Rarity: Halloween  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531203559 | Год/Ивент: 2016
+Key: Candies2017              | Type: Misc   | Rarity: Halloween  | AssetID: 1130939504         | Год/Ивент: 2017
+
+--- Candleflame (3 шт.) ---
+Key: Candleflame              | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7805833970 | Год/Ивент: 2021
+Key: CandleflameChroma        | Type: Knife  | Rarity: Godly      | AssetID: 7806149582         | Год/Ивент: 2021
+Key: Candleflame_G_2024       | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=90595111293037 | Год/Ивент: 2024
+
+--- Candy (3 шт.) ---
+Key: Candy                    | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332021011 | Год/Ивент: 2015
+Key: Candy_G_2026             | Type: Gun    | Rarity: Rare       | AssetID: 125567485067397    | Год/Ивент: 2026
+Key: Candy_K_2026             | Type: Knife  | Rarity: Rare       | AssetID: 84185214563768     | Год/Ивент: 2026
+
+--- Candy Corn (10 шт.) ---
+Key: CandyCorn2019            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210934082 | Год/Ивент: 2019
+Key: CandyCorn_G_2020         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866454590 | Год/Ивент: 2020
+Key: CandyCorn_G_2022         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255558166 | Год/Ивент: 2022
+Key: CandyCorn_G_2024         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=117473869340749 | Год/Ивент: 2024
+Key: CandyCorn_G_2025         | Type: Gun    | Rarity: Common     | AssetID: 129781304866793    | Год/Ивент: 2025
+Key: CandyCorn_K_2020         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866435364 | Год/Ивент: 2020
+Key: CandyCorn_K_2022         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254057417 | Год/Ивент: 2022
+Key: CandyCorn_K_2024         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=115093067149752 | Год/Ивент: 2024
+Key: CandyCorn_K_2025         | Type: Knife  | Rarity: Common     | AssetID: 86405207895194     | Год/Ивент: 2025
+Key: CandyCorn_K_2026         | Type: Knife  | Rarity: Common     | AssetID: 76239234099948     | Год/Ивент: 2026
+
+--- Candy Swirl (3 шт.) ---
+Key: CandySwirl_G_2019        | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534874602 | Год/Ивент: 2019
+Key: CandySwirl_K_2019        | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534860226 | Год/Ивент: 2019
+Key: CandySwirl_K_2026        | Type: Knife  | Rarity: Common     | AssetID: 75725659135696     | Год/Ивент: 2026
+
+--- CandyCorn (2 шт.) ---
+Key: CandyCorn                | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133337797 | Год/Ивент: 2017
+Key: CandyCorn_G_2026         | Type: Gun    | Rarity: Common     | AssetID: 129860191945341    | Год/Ивент: 2026
+
+--- Cane (6 шт.) ---
+Key: Cane                     | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331140746 | Год/Ивент: 2015
+Key: CaneGun                  | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497187 | Год/Ивент: 2015
+Key: Cane_G_2018              | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669785546 | Год/Ивент: 2018
+Key: Cane_G_2021              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304768700 | Год/Ивент: 2021
+Key: Cane_K_2018              | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669638508 | Год/Ивент: 2018
+Key: Cane_K_2021              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304750295 | Год/Ивент: 2021
+
+--- Canes (2 шт.) ---
+Key: Canes_G_2023             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635558982 | Год/Ивент: 2023
+Key: Canes_K_2023             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635574962 | Год/Ивент: 2023
+
+--- Carrot (4 шт.) ---
+Key: Carrot                   | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=387874071 | Год/Ивент: 2016
+Key: Carrot_G_2024            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16960082652
+Key: Carrot_K_2023            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965307410 | Год/Ивент: 2023
+Key: Carrot_K_2024            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16959771850
+
+--- Carved (2 шт.) ---
+Key: Carved_G_2020            | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866457985 | Год/Ивент: 2020
+Key: Carved_K_2020            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866436906 | Год/Ивент: 2020
+
+--- Catseye (2 шт.) ---
+Key: Catseye_G_2026           | Type: Gun    | Rarity: Rare       | AssetID: 76987905535653     | Год/Ивент: 2026
+Key: Catseye_K_2026           | Type: Knife  | Rarity: Rare       | AssetID: 139022213069738    | Год/Ивент: 2026
+
+--- Cavern (2 шт.) ---
+Key: Cavern_G_2019            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534875511 | Год/Ивент: 2019
+Key: Cavern_K_2019            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534861110 | Год/Ивент: 2019
+
+--- Chromatic (2 шт.) ---
+Key: Chromatic_G_2023         | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965339774 | Год/Ивент: 2023
+Key: Chromatic_K_2023         | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965304445 | Год/Ивент: 2023
+
+--- Clown (5 шт.) ---
+Key: Clown                    | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=315501118
+Key: Clown_G                  | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4659627976
+Key: Clown_G_2024             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=71982363966070 | Год/Ивент: 2024
+Key: SlouseClown              | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=315501118
+Key: SlouseClownGun           | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4659627976
+
+--- Clownfish (2 шт.) ---
+Key: Clownfish_G_2024         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322197952 | Год/Ивент: 2024
+Key: Clownfish_K_2024         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322183619 | Год/Ивент: 2024
+
+--- Coal (7 шт.) ---
+Key: Coal                     | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268699677 | Год/Ивент: 2017
+Key: Coal_G_2018              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669784920 | Год/Ивент: 2018
+Key: Coal_G_2021              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304769409 | Год/Ивент: 2021
+Key: Coal_G_2022              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834434264 | Год/Ивент: 2022
+Key: Coal_K_2018              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669638285 | Год/Ивент: 2018
+Key: Coal_K_2021              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304751659 | Год/Ивент: 2021
+Key: Coal_K_2022              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834390120 | Год/Ивент: 2022
+
+--- Constellation (2 шт.) ---
+Key: Constellation            | Type: Gun    | Rarity: Godly      | AssetID: 114197436469014    | Год/Ивент: 2024
+Key: ConstellationChroma      | Type: Gun    | Rarity: Godly      | AssetID: 98517109155878     | Год/Ивент: 2024
+
+--- Cookie (2 шт.) ---
+Key: Cookie_G_2021            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304771148 | Год/Ивент: 2021
+Key: Cookie_K_2021            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304752586 | Год/Ивент: 2021
+
+--- Cookiecane (2 шт.) ---
+Key: Gingermint_K             | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855306927 | Год/Ивент: 2022
+Key: Gingermint_KChroma       | Type: Knife  | Rarity: Godly      | AssetID: 11979596437        | Год/Ивент: 2022
+
+--- Cookiegun (2 шт.) ---
+Key: CookieGun                | Type: Gun    | Rarity: Godly      | AssetID: 109030495505351    | Год/Ивент: 2026
+Key: CookieGunChroma          | Type: Gun    | Rarity: Godly      | AssetID: 117366359197899    | Год/Ивент: 2026
+
+--- Cookies (2 шт.) ---
+Key: Cookies_G_2026           | Type: Gun    | Rarity: Uncommon   | AssetID: 123237182981033    | Год/Ивент: 2026
+Key: Cookies_K_2026           | Type: Knife  | Rarity: Uncommon   | AssetID: 75532638870177     | Год/Ивент: 2026
+
+--- Cowboy (2 шт.) ---
+Key: Cowboy_K_2026            | Type: Knife  | Rarity: Rare       | AssetID: 137905346768007    | Год/Ивент: 2026
+Key: Gun1                     | Type: Gun    | Rarity: Classic    | AssetID: 144290769         
+
+--- Cracks (2 шт.) ---
+Key: Cracks_G_2021            | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800254737 | Год/Ивент: 2021
+Key: Cracks_K_2021            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800224981 | Год/Ивент: 2021
+
+--- Cursed (2 шт.) ---
+Key: Cursed_G_2024            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=122855768693454 | Год/Ивент: 2024
+Key: Cursed_K_2024            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=132565936309463 | Год/Ивент: 2024
+
+--- Darkbringer (2 шт.) ---
+Key: ChromaDarkbringer        | Type: Gun    | Rarity: Godly      | AssetID: 4751507011        
+Key: Darkbringer              | Type: Gun    | Rarity: Godly      | AssetID: 4751387674        
+
+--- Darkness (2 шт.) ---
+Key: Darkness_G_2022          | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255507374 | Год/Ивент: 2022
+Key: Darkness_K_2022          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254081561 | Год/Ивент: 2022
+
+--- Deathshard (2 шт.) ---
+Key: Deathshard               | Type: Knife  | Rarity: Godly      | AssetID: 3175017717        
+Key: DeathshardChroma         | Type: Knife  | Rarity: Godly      | AssetID: 3187397317        
+
+--- Drool (2 шт.) ---
+Key: Drool_G_2026             | Type: Gun    | Rarity: Uncommon   | AssetID: 127882805300276    | Год/Ивент: 2026
+Key: Drool_K_2026             | Type: Knife  | Rarity: Uncommon   | AssetID: 98538217869001     | Год/Ивент: 2026
+
+--- Elderwood Blade (2 шт.) ---
+Key: ElderwoodKnife           | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254879631 | Год/Ивент: 2022
+Key: ElderwoodKnifeChroma     | Type: Knife  | Rarity: Godly      | AssetID: 11255021976        | Год/Ивент: 2022
+
+--- Elf (5 шт.) ---
+Key: Elf                      | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331746317 | Год/Ивент: 2015
+Key: Elf2017                  | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268703023 | Год/Ивент: 2017
+Key: ElfGun                   | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332767999 | Год/Ивент: 2015
+Key: Elf_G_2023               | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635569893 | Год/Ивент: 2023
+Key: Santa_G_2018             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669785184 | Год/Ивент: 2018
+
+--- Emberbow (2 шт.) ---
+Key: Emberbow                 | Type: Gun    | Rarity: Ancient    | AssetID: 109700223945658    | Год/Ивент: 2026
+Key: EmberbowChroma           | Type: Gun    | Rarity: Ancient    | AssetID: 116169547934994    | Год/Ивент: 2026
+
+--- Emberscythe (2 шт.) ---
+Key: Emberscythe              | Type: Knife  | Rarity: Ancient    | AssetID: 113246722870618    | Год/Ивент: 2026
+Key: EmberscytheChroma        | Type: Knife  | Rarity: Ancient    | AssetID: 97078043406069     | Год/Ивент: 2026
+
+--- Embersickle (2 шт.) ---
+Key: Embersickle              | Type: Knife  | Rarity: Godly      | AssetID: 113946366917108    | Год/Ивент: 2026
+Key: EmbersickleChroma        | Type: Knife  | Rarity: Godly      | AssetID: 78843406455139     | Год/Ивент: 2026
+
+--- Energized (2 шт.) ---
+Key: Energized_G_2025         | Type: Gun    | Rarity: Legendary  | AssetID: 114403390530326    | Год/Ивент: 2025
+Key: Energized_K_2025         | Type: Knife  | Rarity: Legendary  | AssetID: 86258299490709     | Год/Ивент: 2025
+
+--- Evergreen (2 шт.) ---
+Key: TreeKnife2023            | Type: Knife  | Rarity: Godly      | AssetID: 15694357137        | Год/Ивент: 2023
+Key: TreeKnife2023Chroma      | Type: Knife  | Rarity: Godly      | AssetID: 15694192241        | Год/Ивент: 2023
+
+--- Evergun (2 шт.) ---
+Key: TreeGun2023              | Type: Gun    | Rarity: Godly      | AssetID: 15694357721        | Год/Ивент: 2023
+Key: TreeGun2023Chroma        | Type: Gun    | Rarity: Godly      | AssetID: 15694208971        | Год/Ивент: 2023
+
+--- Fang (2 шт.) ---
+Key: Fang                     | Type: Knife  | Rarity: Godly      | AssetID: 3187397768        
+Key: FangChroma               | Type: Knife  | Rarity: Godly      | AssetID: 3187397850        
+
+--- Floral (3 шт.) ---
+Key: Floral_G_2024            | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18323751219 | Год/Ивент: 2024
+Key: Floral_G_2026            | Type: Gun    | Rarity: Uncommon   | AssetID: 107508982214346    | Год/Ивент: 2026
+Key: Floral_K_2023            | Type: Knife  | Rarity: Rare       | AssetID: 13944135218        | Год/Ивент: 2023
+
+--- Fragile (2 шт.) ---
+Key: Fragile_G_2023           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965349193 | Год/Ивент: 2023
+Key: Fragile_K_2023           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965294432 | Год/Ивент: 2023
+
+--- Frost Rune (2 шт.) ---
+Key: FrostRune_G_2026         | Type: Gun    | Rarity: Rare       | AssetID: 81634419930198     | Год/Ивент: 2026
+Key: FrostRune_K_2026         | Type: Knife  | Rarity: Rare       | AssetID: 99132438406093     | Год/Ивент: 2026
+
+--- Frosted (2 шт.) ---
+Key: Frosted_G_2019           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534866678 | Год/Ивент: 2019
+Key: Frosted_K_2019           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534853444 | Год/Ивент: 2019
+
+--- Frostfade (2 шт.) ---
+Key: Frostfade_G_2023         | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635577623 | Год/Ивент: 2023
+Key: Frostfade_K_2023         | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635565488 | Год/Ивент: 2023
+
+--- Frostflame (2 шт.) ---
+Key: Frostflame_G_2024        | Type: Gun    | Rarity: Rare       | AssetID: 114781759936576    | Год/Ивент: 2024
+Key: Frostflame_K_2024        | Type: Knife  | Rarity: Rare       | AssetID: 104988218477551    | Год/Ивент: 2024
+
+--- Frosting (2 шт.) ---
+Key: Frosting                 | Type: Knife  | Rarity: Godly      | AssetID: 121130543715192    | Год/Ивент: 2026
+Key: FrostingChroma           | Type: Knife  | Rarity: Godly      | AssetID: 105042394472720    | Год/Ивент: 2026
+
+--- Frozen (8 шт.) ---
+Key: Frozen_G_2019            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534873956 | Год/Ивент: 2019
+Key: Frozen_G_2022            | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834445016 | Год/Ивент: 2022
+Key: Frozen_G_2023            | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635571468 | Год/Ивент: 2023
+Key: Frozen_G_2025            | Type: Gun    | Rarity: Legendary  | AssetID: 90622014285727     | Год/Ивент: 2025
+Key: Frozen_K_2019            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534857523 | Год/Ивент: 2019
+Key: Frozen_K_2022            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834404402 | Год/Ивент: 2022
+Key: Frozen_K_2023            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635556891 | Год/Ивент: 2023
+Key: Frozen_K_2025            | Type: Knife  | Rarity: Legendary  | AssetID: 108996627787763    | Год/Ивент: 2025
+
+--- Gemstone (2 шт.) ---
+Key: Gemstone                 | Type: Knife  | Rarity: Godly      | AssetID: 3183657748        
+Key: GemstoneChroma           | Type: Knife  | Rarity: Godly      | AssetID: 3183657875        
+
+--- Ghastly (2 шт.) ---
+Key: Ghastly_G_2023           | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091342564 | Год/Ивент: 2023
+Key: Ghastly_K_2023           | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091407068 | Год/Ивент: 2023
+
+--- Ghost (4 шт.) ---
+Key: GhostG2018               | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513741407 | Год/Ивент: 2018
+Key: GhostK2018               | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513732969 | Год/Ивент: 2018
+Key: GhostKnife               | Type: Knife  | Rarity: Classic    | AssetID: 144268841         
+Key: Ghost_G_2026             | Type: Gun    | Rarity: Uncommon   | AssetID: 120512330305244    | Год/Ивент: 2026
+
+--- Ghosts (4 шт.) ---
+Key: Ghosts_G_2020            | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866465099 | Год/Ивент: 2020
+Key: Ghosts_K_2020            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866442790 | Год/Ивент: 2020
+Key: Ghosts_K_2023            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091326116 | Год/Ивент: 2023
+Key: Ghosts_K_2024            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=134681523511387 | Год/Ивент: 2024
+
+--- Gift Bag (2 шт.) ---
+Key: Giftbag_G_2020           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121864813 | Год/Ивент: 2020
+Key: Giftbag_K_2020           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121847170 | Год/Ивент: 2020
+
+--- Gifts (5 шт.) ---
+Key: Gifts_G_2019             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534867381 | Год/Ивент: 2019
+Key: Gifts_G_2026             | Type: Gun    | Rarity: Legendary  | AssetID: 73066381532592     | Год/Ивент: 2026
+Key: Gifts_K_2019             | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534856285 | Год/Ивент: 2019
+Key: Gifts_K_2024             | Type: Knife  | Rarity: Common     | AssetID: 129290011017110    | Год/Ивент: 2024
+Key: Gifts_K_2026             | Type: Knife  | Rarity: Legendary  | AssetID: 128141339534103    | Год/Ивент: 2026
+
+--- Ginger (4 шт.) ---
+Key: Ginger                   | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331744703 | Год/Ивент: 2015
+Key: GingerGun                | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497038 | Год/Ивент: 2015
+Key: Ginger_G_2018            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669785821 | Год/Ивент: 2018
+Key: Ginger_K_2018            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669638742 | Год/Ивент: 2018
+
+--- Gingerblade (2 шт.) ---
+Key: Gingerblade              | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669336659 | Год/Ивент: 2018
+Key: GingerbladeChroma        | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2672351679 | Год/Ивент: 2018
+
+--- Gingerbread (10 шт.) ---
+Key: Gingerbread2017          | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268705527 | Год/Ивент: 2017
+Key: Gingerbread_G_2019       | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534872116 | Год/Ивент: 2019
+Key: Gingerbread_G_2020       | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121860619 | Год/Ивент: 2020
+Key: Gingerbread_G_2021       | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304772140 | Год/Ивент: 2021
+Key: Gingerbread_G_2022       | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834442414 | Год/Ивент: 2022
+Key: Gingerbread_G_2025       | Type: Gun    | Rarity: Uncommon   | AssetID: 74908113882525     | Год/Ивент: 2025
+Key: Gingerbread_K_2019       | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534856940 | Год/Ивент: 2019
+Key: Gingerbread_K_2020       | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121850031 | Год/Ивент: 2020
+Key: Gingerbread_K_2022       | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834399071 | Год/Ивент: 2022
+Key: Gingerbread_K_2025       | Type: Knife  | Rarity: Uncommon   | AssetID: 134478959354477    | Год/Ивент: 2025
+
+--- Gingercookie (2 шт.) ---
+Key: Gingercookie_G_2025      | Type: Gun    | Rarity: Rare       | AssetID: 99160839686845     | Год/Ивент: 2025
+Key: Gingercookie_K_2025      | Type: Knife  | Rarity: Rare       | AssetID: 111408683823094    | Год/Ивент: 2025
+
+--- Gingerscythe (4 шт.) ---
+Key: Gingerscythe             | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15683138101 | Год/Ивент: 2023
+Key: Gingerscythe_Ancient     | Type: Knife  | Rarity: Ancient    | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15683188776 | Год/Ивент: 2023
+Key: Gingerscythe_Godly       | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15683175970 | Год/Ивент: 2023
+Key: Gingerscythe_Legendary   | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15683140564 | Год/Ивент: 2023
+
+--- Gingerspray (2 шт.) ---
+Key: Gingerspray              | Type: Gun    | Rarity: Godly      | AssetID: 113141363683959    | Год/Ивент: 2026
+Key: GingersprayChroma        | Type: Gun    | Rarity: Godly      | AssetID: 135209769002754    | Год/Ивент: 2026
+
+--- Gold Elderwood (2 шт.) ---
+Key: ElderwoodGunGold         | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4468584345 | Год/Ивент: 2019
+Key: ElderwoodKnifeGold       | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11505917850 | Год/Ивент: 2022
+
+--- Gold Swirly (2 шт.) ---
+Key: SwirlyAxeGold            | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552054920 | Год/Ивент: 2021
+Key: SwirlyGunGold            | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552065167 | Год/Ивент: 2021
+
+--- Golden (2 шт.) ---
+Key: GoldenGun                | Type: Gun    | Rarity: Classic    | AssetID: 147835357         
+Key: Golden_K_2026            | Type: Knife  | Rarity: Legendary  | AssetID: 117280525154459    | Год/Ивент: 2026
+
+--- Gothic (2 шт.) ---
+Key: Gothic_G_2021            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800253970 | Год/Ивент: 2021
+Key: Gothic_K_2021            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800221141 | Год/Ивент: 2021
+
+--- Grave (2 шт.) ---
+Key: GraveG                   | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513731746 | Год/Ивент: 2018
+Key: GraveK                   | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513728474 | Год/Ивент: 2018
+
+--- Haunted (4 шт.) ---
+Key: HauntedG                 | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513741901 | Год/Ивент: 2018
+Key: HauntedHouse_K_2025      | Type: Knife  | Rarity: Common     | AssetID: 90194465176219     | Год/Ивент: 2025
+Key: HauntedK                 | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513733741 | Год/Ивент: 2018
+Key: Haunted_K_2021           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800222135 | Год/Ивент: 2021
+
+--- Hazard (2 шт.) ---
+Key: Hazard_G_2022            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255505449 | Год/Ивент: 2022
+Key: Hazard_K_2022            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254083234 | Год/Ивент: 2022
+
+--- Heart Wand (2 шт.) ---
+Key: HeartWand                | Type: Knife  | Rarity: Godly      | AssetID: 118334707962654    | Год/Ивент: 2026
+Key: HeartWandChroma          | Type: Knife  | Rarity: Godly      | AssetID: 99154743764163     | Год/Ивент: 2026
+
+--- Hearts (2 шт.) ---
+Key: Hearts                   | Type: Knife  | Rarity: Common     | AssetID: 363362737         
+Key: Hearts_K_2026            | Type: Knife  | Rarity: Common     | AssetID: 99939659856909     | Год/Ивент: 2026
+
+--- Heat (2 шт.) ---
+Key: Heat                     | Type: Knife  | Rarity: Godly      | AssetID: 3187444758        
+Key: HeatChroma               | Type: Knife  | Rarity: Godly      | AssetID: 3187444849        
+
+--- Holly (2 шт.) ---
+Key: Holly_G_2018             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669786261 | Год/Ивент: 2018
+Key: Holly_K_2018             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669638990 | Год/Ивент: 2018
+
+--- Hologram (2 шт.) ---
+Key: Hologram_G_2025          | Type: Gun    | Rarity: Rare       | AssetID: 108751717527377    | Год/Ивент: 2025
+Key: Hologram_K_2025          | Type: Knife  | Rarity: Rare       | AssetID: 77773918675860     | Год/Ивент: 2025
+
+--- Icecream (2 шт.) ---
+Key: Icecream                 | Type: Knife  | Rarity: Godly      | AssetID: 87189663191639     | Год/Ивент: 2026
+Key: IcecreamChroma           | Type: Knife  | Rarity: Godly      | AssetID: 71468636903740     | Год/Ивент: 2026
+
+--- Icecrusher (4 шт.) ---
+Key: IceHammer                | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855360152 | Год/Ивент: 2022
+Key: IceHammer_Ancient        | Type: Knife  | Rarity: Ancient    | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855274019 | Год/Ивент: 2022
+Key: IceHammer_Godly          | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855282546 | Год/Ивент: 2022
+Key: IceHammer_Legendary      | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855361567 | Год/Ивент: 2022
+
+--- Icicles (2 шт.) ---
+Key: Icicles_G_2018           | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669786044 | Год/Ивент: 2018
+Key: Icicles_K_2018           | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669639638 | Год/Ивент: 2018
+
+--- Icing (2 шт.) ---
+Key: Icing                    | Type: Gun    | Rarity: Godly      | AssetID: 92494977332650     | Год/Ивент: 2026
+Key: IcingChroma              | Type: Gun    | Rarity: Godly      | AssetID: 128690460418966    | Год/Ивент: 2026
+
+--- Igloo (2 шт.) ---
+Key: Igloo_G_2024             | Type: Gun    | Rarity: Common     | AssetID: 95517099886712     | Год/Ивент: 2024
+Key: Igloo_K_2024             | Type: Knife  | Rarity: Common     | AssetID: 73203940450745     | Год/Ивент: 2024
+
+--- Immortal (2 шт.) ---
+Key: Immortal                 | Type: Gun    | Rarity: Godly      | AssetID: 112675577042738    | Год/Ивент: 2026
+Key: ImmortalChroma           | Type: Gun    | Rarity: Godly      | AssetID: 134963780553700    | Год/Ивент: 2026
+
+--- Infected (3 шт.) ---
+Key: Infected                 | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=200953094
+Key: Infected_G_2022          | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255502768 | Год/Ивент: 2022
+Key: Infected_K_2022          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254175272 | Год/Ивент: 2022
+
+--- Laser (4 шт.) ---
+Key: Disint                   | Type: Gun    | Rarity: Classic    | AssetID: 54798135          
+Key: Laser                    | Type: Gun    | Rarity: Godly      | AssetID: 3187422496        
+Key: LaserChroma              | Type: Gun    | Rarity: Godly      | AssetID: 3187422628        
+Key: Laser_K_2026             | Type: Knife  | Rarity: Rare       | AssetID: 76785021563290     | Год/Ивент: 2026
+
+--- Latte (2 шт.) ---
+Key: Latte_G_2023             | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15413116029
+Key: Latte_K_2023             | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15413114703
+
+--- Lava (2 шт.) ---
+Key: Lava_G_2025              | Type: Gun    | Rarity: Uncommon   | AssetID: 90170220549489     | Год/Ивент: 2025
+Key: Lava_K_2025              | Type: Knife  | Rarity: Uncommon   | AssetID: 131417913843701    | Год/Ивент: 2025
+
+--- Leaves (3 шт.) ---
+Key: Leaves_G_2024            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=129970927613267 | Год/Ивент: 2024
+Key: Leaves_K_2023            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091400883 | Год/Ивент: 2023
+Key: Leaves_K_2025            | Type: Knife  | Rarity: Common     | AssetID: 73486056426142     | Год/Ивент: 2025
+
+--- Lightbringer (2 шт.) ---
+Key: ChromaLightbringer       | Type: Gun    | Rarity: Godly      | AssetID: 4751507078        
+Key: Lightbringer             | Type: Gun    | Rarity: Godly      | AssetID: 4751387063        
+
+--- Lights (4 шт.) ---
+Key: Lights_G_2019            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534872673 | Год/Ивент: 2019
+Key: Lights_G_2025            | Type: Gun    | Rarity: Common     | AssetID: 104258636970738    | Год/Ивент: 2025
+Key: Lights_K_2019            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534858185 | Год/Ивент: 2019
+Key: Lights_K_2025            | Type: Knife  | Rarity: Common     | AssetID: 71228862432065     | Год/Ивент: 2025
+
+--- Lollipop (2 шт.) ---
+Key: Lollipop                 | Type: Knife  | Rarity: Godly      | AssetID: 129132047972505    | Год/Ивент: 2026
+Key: LollipopChroma           | Type: Knife  | Rarity: Godly      | AssetID: 122663060962048    | Год/Ивент: 2026
+
+--- Love (3 шт.) ---
+Key: Love                     | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=196750845
+Key: LoveGun                  | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=203867650
+Key: Love_K_2023              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12339328595 | Год/Ивент: 2023
+
+--- Luger (2 шт.) ---
+Key: Luger                    | Type: Gun    | Rarity: Godly      | AssetID: 3187399148        
+Key: LugerChroma              | Type: Gun    | Rarity: Godly      | AssetID: 3187399258        
+
+--- Magma (3 шт.) ---
+Key: MagmaK                   | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133317890 | Год/Ивент: 2017
+Key: Magma_G_2021             | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800252572 | Год/Ивент: 2021
+Key: Magma_K_2021             | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800225996 | Год/Ивент: 2021
+
+--- Makeshift (2 шт.) ---
+Key: Makeshift                | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229837140 | Год/Ивент: 2022
+Key: Survivors_K_2022         | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254180750 | Год/Ивент: 2022
+
+--- Melon (2 шт.) ---
+Key: Melon                    | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=315501369
+Key: Melon_G_2023             | Type: Gun    | Rarity: Uncommon   | AssetID: 13944154336        | Год/Ивент: 2023
+
+--- Mistletoe (2 шт.) ---
+Key: Mistletoe_G_2022         | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834438982 | Год/Ивент: 2022
+Key: Mistletoe_K_2022         | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834394793 | Год/Ивент: 2022
+
+--- Molten (2 шт.) ---
+Key: Molten                   | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=203869308
+Key: MoltenKnife              | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=235371809
+
+--- Monster (2 шт.) ---
+Key: Monster                  | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210941474 | Год/Ивент: 2019
+Key: Monster_K_2024           | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=109292073070223 | Год/Ивент: 2024
+
+--- Moons (2 шт.) ---
+Key: Moons                    | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873154 | Год/Ивент: 2016
+Key: Moons_K_2024             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=91446990047399 | Год/Ивент: 2024
+
+--- Mortal (2 шт.) ---
+Key: Mortal                   | Type: Knife  | Rarity: Godly      | AssetID: 72199828838672     | Год/Ивент: 2026
+Key: MortalChroma             | Type: Knife  | Rarity: Godly      | AssetID: 85510985265018     | Год/Ивент: 2026
+
+--- Mummy (6 шт.) ---
+Key: Mummy                    | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=315155591 | Год/Ивент: 2015
+Key: MummyG2018               | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513741663 | Год/Ивент: 2018
+Key: MummyK                   | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133352032 | Год/Ивент: 2017
+Key: MummyK2018               | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513733542 | Год/Ивент: 2018
+Key: Mummy_G_2020             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866463755 | Год/Ивент: 2020
+Key: Mummy_K_2020             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866447521 | Год/Ивент: 2020
+
+--- Neon (3 шт.) ---
+Key: Neon                     | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=159746637
+Key: Neon_G_2023              | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635560825 | Год/Ивент: 2023
+Key: Neon_G_2025              | Type: Gun    | Rarity: Rare       | AssetID: 134429631587448    | Год/Ивент: 2025
+
+--- Ornament (3 шт.) ---
+Key: BaubleKnife              | Type: Knife  | Rarity: Godly      | AssetID: 111092946728824    | Год/Ивент: 2025
+Key: BaubleKnifeChroma        | Type: Knife  | Rarity: Godly      | AssetID: 116076334016329    | Год/Ивент: 2025
+Key: Ornament1                | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331745428 | Год/Ивент: 2015
+
+--- Ornament2 (2 шт.) ---
+Key: Ornament2                | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331745341 | Год/Ивент: 2015
+Key: Ornament2Gun             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497550 | Год/Ивент: 2015
+
+--- Ornaments (3 шт.) ---
+Key: Ornaments_G_2020         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121863515 | Год/Ивент: 2020
+Key: Ornaments_K_2020         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121853160 | Год/Ивент: 2020
+Key: Ornaments_K_2025         | Type: Knife  | Rarity: Uncommon   | AssetID: 132504094164819    | Год/Ивент: 2025
+
+--- Overseer (2 шт.) ---
+Key: Overseer                 | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=175668680
+Key: OverseerKnife            | Type: Knife  | Rarity: Legendary  | AssetID: 198458910         
+
+--- Painted (2 шт.) ---
+Key: Painted_G_2023           | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965344675 | Год/Ивент: 2023
+Key: Painted_K_2023           | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12965311567 | Год/Ивент: 2023
+
+--- Palms (2 шт.) ---
+Key: Palms_G_2024             | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322192817 | Год/Ивент: 2024
+Key: Palms_K_2024             | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322137551 | Год/Ивент: 2024
+
+--- Peppermint (3 шт.) ---
+Key: Peppermint               | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6076067750 | Год/Ивент: 2020
+Key: Peppermint_G_2025        | Type: Gun    | Rarity: Common     | AssetID: 73148873488539     | Год/Ивент: 2025
+Key: Peppermint_K_2025        | Type: Knife  | Rarity: Common     | AssetID: 84605926178412     | Год/Ивент: 2025
+
+--- Peppermint Hammer (2 шт.) ---
+Key: MintHammer               | Type: Knife  | Rarity: Ancient    | AssetID: 133116668810534    | Год/Ивент: 2026
+Key: MintHammerChroma         | Type: Knife  | Rarity: Ancient    | AssetID: 95864044186240     | Год/Ивент: 2026
+
+--- Phantom (2 шт.) ---
+Key: Phantom                  | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133332075 | Год/Ивент: 2017
+Key: Phantom2022              | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037 | Год/Ивент: 2022
+
+--- Phaser (2 шт.) ---
+Key: Phaser                   | Type: Gun    | Rarity: Classic    | AssetID: 144325423         
+Key: Phaser_K_2026            | Type: Knife  | Rarity: Rare       | AssetID: 88433569053641     | Год/Ивент: 2026
+
+--- Pine (2 шт.) ---
+Key: Pine_G_2019              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534871260 | Год/Ивент: 2019
+Key: Pine_K_2019              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534855710 | Год/Ивент: 2019
+
+--- Pop Art (2 шт.) ---
+Key: PopArt_G_2025            | Type: Gun    | Rarity: Rare       | AssetID: 90526048501163     | Год/Ивент: 2025
+Key: PopArt_K_2025            | Type: Knife  | Rarity: Rare       | AssetID: 123269723073737    | Год/Ивент: 2025
+
+--- Popsicle (2 шт.) ---
+Key: Popsicle_G_2024          | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322191060 | Год/Ивент: 2024
+Key: Popsicle_K_2023          | Type: Knife  | Rarity: Uncommon   | AssetID: 13944131578        | Год/Ивент: 2023
+
+--- Portal (2 шт.) ---
+Key: Portal_G_2020            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866461926 | Год/Ивент: 2020
+Key: Portal_K_2020            | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866444722 | Год/Ивент: 2020
+
+--- Potion (3 шт.) ---
+Key: Potion                   | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133366632 | Год/Ивент: 2017
+Key: PotionG2018              | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513742133 | Год/Ивент: 2018
+Key: PotionK2018              | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513733987 | Год/Ивент: 2018
+
+--- Predator (2 шт.) ---
+Key: Predator                 | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=203810176
+Key: PredatorKnife            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=235372015
+
+--- Present (3 шт.) ---
+Key: Present                  | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268699212 | Год/Ивент: 2017
+Key: Present_K_2023           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635553149 | Год/Ивент: 2023
+Key: Present_K_2026           | Type: Knife  | Rarity: Common     | AssetID: 125852634343244    | Год/Ивент: 2026
+
+--- Prince (2 шт.) ---
+Key: Prince_G_2026            | Type: Gun    | Rarity: Rare       | AssetID: 87296563281923     | Год/Ивент: 2026
+Key: TimeKnife                | Type: Knife  | Rarity: Classic    | AssetID: 143917700         
+
+--- Pumpkin (4 шт.) ---
+Key: PumpkinPatch             | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210931354 | Год/Ивент: 2019
+Key: PumpkinPatch_K_2025      | Type: Knife  | Rarity: Uncommon   | AssetID: 119626042140839    | Год/Ивент: 2025
+Key: Pumpkin_G_2023           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091327743 | Год/Ивент: 2023
+Key: Pumpkin_K_2020           | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5872490600 | Год/Ивент: 2020
+
+--- Rainbow (3 шт.) ---
+Key: Rainbow                  | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=159747377
+Key: RainbowGun               | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=3183640145
+Key: Rainbow_K                | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12966184630 | Год/Ивент: 2023
+
+--- Raygun (2 шт.) ---
+Key: Raygun                   | Type: Gun    | Rarity: Godly      | AssetID: 139431943195380    | Год/Ивент: 2025
+Key: RaygunChroma             | Type: Gun    | Rarity: Godly      | AssetID: 83259634072260     | Год/Ивент: 2025
+
+--- Reaver (4 шт.) ---
+Key: Reaver                   | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7791484774 | Год/Ивент: 2021
+Key: Reaver_Ancient           | Type: Knife  | Rarity: Ancient    | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7791640819 | Год/Ивент: 2021
+Key: Reaver_Godly             | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7791511648 | Год/Ивент: 2021
+Key: Reaver_Legendary         | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7791485669 | Год/Ивент: 2021
+
+--- Reindeer (2 шт.) ---
+Key: Reindeer_K_2024          | Type: Knife  | Rarity: Common     | AssetID: 109101361674956    | Год/Ивент: 2024
+Key: Reindeer_K_2025          | Type: Knife  | Rarity: Common     | AssetID: 122078592955794    | Год/Ивент: 2025
+
+--- Ripper (2 шт.) ---
+Key: Ripper_G_2020            | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866460591 | Год/Ивент: 2020
+Key: Ripper_K_2020            | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866441301 | Год/Ивент: 2020
+
+--- Sands (2 шт.) ---
+Key: Sands                    | Type: Gun    | Rarity: Godly      | AssetID: 119213058412452    | Год/Ивент: 2026
+Key: SandsChroma              | Type: Gun    | Rarity: Godly      | AssetID: 87010945460323     | Год/Ивент: 2026
+
+--- Sandy (2 шт.) ---
+Key: Sandy                    | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=365568056
+Key: Sandy_G_2024             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18323752709 | Год/Ивент: 2024
+
+--- Santa (5 шт.) ---
+Key: Santa                    | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331746096 | Год/Ивент: 2015
+Key: Santa2017                | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268703618 | Год/Ивент: 2017
+Key: SantaGun                 | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332496861 | Год/Ивент: 2015
+Key: Santa_G_2023             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635550625 | Год/Ивент: 2023
+Key: Santa_K_2018             | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669637780 | Год/Ивент: 2018
+
+--- Saw (2 шт.) ---
+Key: Saw                      | Type: Knife  | Rarity: Godly      | AssetID: 3187397991        
+Key: SawChroma                | Type: Knife  | Rarity: Godly      | AssetID: 3187398132        
+
+--- Scratch (2 шт.) ---
+Key: Scratch                  | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873371 | Год/Ивент: 2016
+Key: ScratchBlue              | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133316381 | Год/Ивент: 2017
+
+--- Seer (2 шт.) ---
+Key: SeerChroma               | Type: Knife  | Rarity: Godly      | AssetID: 3184140321        
+Key: TheSeer                  | Type: Knife  | Rarity: Godly      | AssetID: 3184139765        
+
+--- Shadow (2 шт.) ---
+Key: ShadowKnife              | Type: Knife  | Rarity: Classic    | AssetID: 144070096         
+Key: Shadow_G_2026            | Type: Gun    | Rarity: Legendary  | AssetID: 131289807674112    | Год/Ивент: 2026
+
+--- Shark (2 шт.) ---
+Key: Shark                    | Type: Gun    | Rarity: Godly      | AssetID: 3187421705        
+Key: SharkChroma              | Type: Gun    | Rarity: Godly      | AssetID: 3187421856        
+
+--- Silent Night (2 шт.) ---
+Key: SilentNight_G_2020       | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121862034 | Год/Ивент: 2020
+Key: SilentNight_K_2020       | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121851313 | Год/Ивент: 2020
+
+--- Silver Elderwood (2 шт.) ---
+Key: ElderwoodGunSilver       | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4468583758 | Год/Ивент: 2019
+Key: ElderwoodKnifeSilver     | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11505916486 | Год/Ивент: 2022
+
+--- Silver Swirly (2 шт.) ---
+Key: SwirlyAxeSilver          | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552051805 | Год/Ивент: 2021
+Key: SwirlyGunSilver          | Type: Gun    | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=9552064240 | Год/Ивент: 2021
+
+--- Skulls (3 шт.) ---
+Key: Skulls                   | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210915060 | Год/Ивент: 2019
+Key: Skulls_K_2021            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800220325 | Год/Ивент: 2021
+Key: Skulls_K_2026            | Type: Knife  | Rarity: Common     | AssetID: 81097195353289     | Год/Ивент: 2026
+
+--- Slasher (2 шт.) ---
+Key: Slasher                  | Type: Knife  | Rarity: Godly      | AssetID: 3187398274        
+Key: SlasherChroma            | Type: Knife  | Rarity: Godly      | AssetID: 3187398385        
+
+--- Slime (2 шт.) ---
+Key: SlimeG                   | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513742319 | Год/Ивент: 2018
+Key: SlimeK                   | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513734227 | Год/Ивент: 2018
+
+--- Snakebite (2 шт.) ---
+Key: SnakebiteG               | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210925026 | Год/Ивент: 2019
+Key: SnakebiteK               | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210939388 | Год/Ивент: 2019
+
+--- Snow Dagger (2 шт.) ---
+Key: SnowDagger               | Type: Knife  | Rarity: Godly      | AssetID: 95328449981238     | Год/Ивент: 2025
+Key: SnowDaggerChroma         | Type: Knife  | Rarity: Godly      | AssetID: 128749805685925    | Год/Ивент: 2025
+
+--- Snow Whisp (2 шт.) ---
+Key: SnowWhisp_G_2026         | Type: Gun    | Rarity: Common     | AssetID: 74620543595683     | Год/Ивент: 2026
+Key: SnowWhisp_K_2026         | Type: Knife  | Rarity: Common     | AssetID: 88673861523166     | Год/Ивент: 2026
+
+--- Snowball (2 шт.) ---
+Key: Snowball_G_2025          | Type: Gun    | Rarity: Common     | AssetID: 104416405402940    | Год/Ивент: 2025
+Key: Snowball_K_2025          | Type: Knife  | Rarity: Common     | AssetID: 119914093248842    | Год/Ивент: 2025
+
+--- Snowcannon (2 шт.) ---
+Key: Snowcannon               | Type: Gun    | Rarity: Godly      | AssetID: 129186939023729    | Год/Ивент: 2025
+Key: SnowcannonChroma         | Type: Gun    | Rarity: Godly      | AssetID: 110767110638211    | Год/Ивент: 2025
+
+--- Snowflake (6 шт.) ---
+Key: Snowflake                | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268932977 | Год/Ивент: 2017
+Key: Snowflake_G_2018         | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669786515 | Год/Ивент: 2018
+Key: Snowflake_G_2022         | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834437796 | Год/Ивент: 2022
+Key: Snowflake_G_2023         | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635575718 | Год/Ивент: 2023
+Key: Snowflake_K_2018         | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669639913 | Год/Ивент: 2018
+Key: Snowflake_K_2022         | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834397133 | Год/Ивент: 2022
+
+--- Snowflakes (3 шт.) ---
+Key: Snowflakes_G_2019        | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534866065 | Год/Ивент: 2019
+Key: Snowflakes_K_2019        | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4534855045 | Год/Ивент: 2019
+Key: Snowflakes_K_2020        | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6123338102 | Год/Ивент: 2020
+
+--- Snowman (10 шт.) ---
+Key: Snowman                  | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331745799 | Год/Ивент: 2015
+Key: SnowmanGun               | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497603 | Год/Ивент: 2015
+Key: Snowman_G_2018           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669786846 | Год/Ивент: 2018
+Key: Snowman_G_2021           | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304766932 | Год/Ивент: 2021
+Key: Snowman_G_2022           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834436620 | Год/Ивент: 2022
+Key: Snowman_G_2023           | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635572427 | Год/Ивент: 2023
+Key: Snowman_K_2018           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669640152 | Год/Ивент: 2018
+Key: Snowman_K_2021           | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304753468 | Год/Ивент: 2021
+Key: Snowman_K_2022           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834391469 | Год/Ивент: 2022
+Key: Snowman_K_2024           | Type: Knife  | Rarity: Uncommon   | AssetID: 85751270338066     | Год/Ивент: 2024
+
+--- Snowstorm (2 шт.) ---
+Key: Snowstorm                | Type: Knife  | Rarity: Godly      | AssetID: 70973050894155     | Год/Ивент: 2025
+Key: SnowstormChroma          | Type: Knife  | Rarity: Godly      | AssetID: 94202294092932     | Год/Ивент: 2025
+
+--- Snowy (2 шт.) ---
+Key: Snowy                    | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332011125 | Год/Ивент: 2015
+Key: Snowy2017                | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268705947 | Год/Ивент: 2017
+
+--- Soda (3 шт.) ---
+Key: Cola                     | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=238546400
+Key: Soda_G_2025              | Type: Gun    | Rarity: Uncommon   | AssetID: 132525981806780    | Год/Ивент: 2025
+Key: Soda_K_2025              | Type: Knife  | Rarity: Uncommon   | AssetID: 89899263078420     | Год/Ивент: 2025
+
+--- Spearmint (2 шт.) ---
+Key: Spearmint_G_2025         | Type: Gun    | Rarity: Rare       | AssetID: 81352860339620     | Год/Ивент: 2025
+Key: Spearmint_K_2025         | Type: Knife  | Rarity: Rare       | AssetID: 98506456649552     | Год/Ивент: 2025
+
+--- Spectral (2 шт.) ---
+Key: Spectral_G_2021          | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800255531 | Год/Ивент: 2021
+Key: Spectral_K_2021          | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800226793 | Год/Ивент: 2021
+
+--- Spider (2 шт.) ---
+Key: Spider                   | Type: Knife  | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=315120760 | Год/Ивент: 2015
+Key: Spider_K_2023            | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091399982 | Год/Ивент: 2023
+
+--- Splash (2 шт.) ---
+Key: Splash                   | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=235371439
+Key: Splash_G                 | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4659626370
+
+--- Starfish (2 шт.) ---
+Key: Starfish_G_2024          | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322189584 | Год/Ивент: 2024
+Key: Starfish_K_2024          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322176343 | Год/Ивент: 2024
+
+--- Starry (4 шт.) ---
+Key: Starry_G_2020            | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5930731295 | Год/Ивент: 2020
+Key: Starry_G_2021            | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304772774 | Год/Ивент: 2021
+Key: Starry_K_2021            | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304757707 | Год/Ивент: 2021
+Key: Starry_K_2026            | Type: Knife  | Rarity: Uncommon   | AssetID: 130537925107449    | Год/Ивент: 2026
+
+--- Stars (2 шт.) ---
+Key: Stars_G_2023             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635574031 | Год/Ивент: 2023
+Key: Stars_K_2023             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635559978 | Год/Ивент: 2023
+
+--- Steel (2 шт.) ---
+Key: Steel_G_2023             | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091341552 | Год/Ивент: 2023
+Key: Steel_K_2023             | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091405483 | Год/Ивент: 2023
+
+--- Stickers (20 шт.) ---
+Key: StickersH_K_2025         | Type: Knife  | Rarity: Common     | AssetID: 100461386281007    | Год/Ивент: 2025
+Key: StickersT2025            | Type: Knife  | Rarity: Common     | AssetID: 115280072896190    | Год/Ивент: 2025
+Key: StickersX25              | Type: Knife  | Rarity: Common     | AssetID: 115280072896190    | Год/Ивент: 2025
+Key: StickersX_G_2022         | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834432971 | Год/Ивент: 2022
+Key: StickersX_G_2025         | Type: Gun    | Rarity: Common     | AssetID: 127489830827583    | Год/Ивент: 2025
+Key: StickersX_K_2022         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834387858 | Год/Ивент: 2022
+Key: StickersX_K_2025         | Type: Knife  | Rarity: Common     | AssetID: 102283625659356    | Год/Ивент: 2025
+Key: Stickers_G_2021          | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800257010 | Год/Ивент: 2021
+Key: Stickers_G_2024          | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=108122054293502 | Год/Ивент: 2024
+Key: Stickers_G_2025          | Type: Gun    | Rarity: Common     | AssetID: 75123474631661     | Год/Ивент: 2025
+Key: Stickers_K_2021          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800229084 | Год/Ивент: 2021
+Key: Stickers_K_2022          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254067158 | Год/Ивент: 2022
+Key: Stickers_K_2024          | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=120248733900674 | Год/Ивент: 2024
+Key: Stickers_K_2025          | Type: Knife  | Rarity: Common     | AssetID: 98868784444742     | Год/Ивент: 2025
+Key: Stickers_X_G_2024        | Type: Gun    | Rarity: Common     | AssetID: 91224254479440     | Год/Ивент: 2024
+Key: Stickers_X_K_2024        | Type: Knife  | Rarity: Common     | AssetID: 83843575465564     | Год/Ивент: 2024
+Key: Summer_Stickers_G_2023   | Type: Gun    | Rarity: Common     | AssetID: 13944151909        | Год/Ивент: 2023
+Key: Summer_Stickers_K_2023   | Type: Knife  | Rarity: Common     | AssetID: 13944129977        | Год/Ивент: 2023
+Key: XmasStickers_G_2021      | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304770115 | Год/Ивент: 2021
+Key: XmasStickers_K_2021      | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304755417 | Год/Ивент: 2021
+
+--- Stockings (4 шт.) ---
+Key: Stockings_G_2022         | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834440319 | Год/Ивент: 2022
+Key: Stockings_G_2024         | Type: Gun    | Rarity: Common     | AssetID: 76288270695961     | Год/Ивент: 2024
+Key: Stockings_K_2020         | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6123335682 | Год/Ивент: 2020
+Key: Stockings_K_2022         | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834392930 | Год/Ивент: 2022
+
+--- Strawberries (2 шт.) ---
+Key: Strawberries_G_2026      | Type: Gun    | Rarity: Common     | AssetID: 128646835922561    | Год/Ивент: 2026
+Key: Strawberries_K_2026      | Type: Knife  | Rarity: Common     | AssetID: 73897192147749     | Год/Ивент: 2026
+
+--- Striped (2 шт.) ---
+Key: Striped_G_2025           | Type: Gun    | Rarity: Common     | AssetID: 118530164125152    | Год/Ивент: 2025
+Key: Striped_K_2025           | Type: Knife  | Rarity: Common     | AssetID: 136747578920542    | Год/Ивент: 2025
+
+--- Sunrise (2 шт.) ---
+Key: SunsetGun                | Type: Gun    | Rarity: Godly      | AssetID: 129480661108374    | Год/Ивент: 2025
+Key: SunsetGunChroma          | Type: Gun    | Rarity: Godly      | AssetID: 124766755976937    | Год/Ивент: 2025
+
+--- Sunset (3 шт.) ---
+Key: SunsetKnife              | Type: Knife  | Rarity: Godly      | AssetID: 103526268515240    | Год/Ивент: 2025
+Key: SunsetKnifeChroma        | Type: Knife  | Rarity: Godly      | AssetID: 118232478609755    | Год/Ивент: 2025
+Key: Sunset_G_2026            | Type: Gun    | Rarity: Rare       | AssetID: 120907601916735    | Год/Ивент: 2026
+
+--- Sweater (6 шт.) ---
+Key: Sweater                  | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268704902 | Год/Ивент: 2017
+Key: Sweater_G_2018           | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669787088 | Год/Ивент: 2018
+Key: Sweater_G_2025           | Type: Gun    | Rarity: Uncommon   | AssetID: 118557229750245    | Год/Ивент: 2025
+Key: Sweater_K_2018           | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669640567 | Год/Ивент: 2018
+Key: Sweater_K_2025           | Type: Knife  | Rarity: Uncommon   | AssetID: 102130993592804    | Год/Ивент: 2025
+Key: Sweater_K_2026           | Type: Knife  | Rarity: Uncommon   | AssetID: 125235148355312    | Год/Ивент: 2026
+
+--- Sweet (2 шт.) ---
+Key: Sweet                    | Type: Knife  | Rarity: Godly      | AssetID: 126937716954396    | Год/Ивент: 2026
+Key: SweetChroma              | Type: Knife  | Rarity: Godly      | AssetID: 90923771881248     | Год/Ивент: 2026
+
+--- Swirly Gun (2 шт.) ---
+Key: SwirlyGun                | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8305002569 | Год/Ивент: 2021
+Key: SwirlyGunChroma          | Type: Gun    | Rarity: Godly      | AssetID: 8311453396         | Год/Ивент: 2021
+
+--- Synthwave (4 шт.) ---
+Key: Synthwave                | Type: Knife  | Rarity: Rare       | AssetID: 84935740002917     | Год/Ивент: 2025
+Key: Synthwave_Ancient        | Type: Knife  | Rarity: Ancient    | AssetID: 133828016595037    | Год/Ивент: 2025
+Key: Synthwave_Godly          | Type: Knife  | Rarity: Godly      | AssetID: 116075729415230    | Год/Ивент: 2025
+Key: Synthwave_Legendary      | Type: Knife  | Rarity: Legendary  | AssetID: 132040985617451    | Год/Ивент: 2025
+
+--- Tides (2 шт.) ---
+Key: Tides                    | Type: Knife  | Rarity: Godly      | AssetID: 3187398809        
+Key: TidesChroma              | Type: Knife  | Rarity: Godly      | AssetID: 3187398906        
+
+--- Toxic (2 шт.) ---
+Key: ToxicG                   | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513742519 | Год/Ивент: 2018
+Key: ToxicK                   | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513734535 | Год/Ивент: 2018
+
+--- Toy (2 шт.) ---
+Key: Toy_G_2023               | Type: Gun    | Rarity: Common     | AssetID: 13944153112        | Год/Ивент: 2023
+Key: Toy_K_2023               | Type: Knife  | Rarity: Common     | AssetID: 13944128440        | Год/Ивент: 2023
+
+--- Traveler (2 шт.) ---
+Key: Traveler_G_2023          | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091344462 | Год/Ивент: 2023
+Key: Traveler_K_2023          | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091407901 | Год/Ивент: 2023
+
+--- Traveler's Gun (2 шт.) ---
+Key: TravelerGun              | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091442039 | Год/Ивент: 2023
+Key: TravelerGunChroma        | Type: Gun    | Rarity: Godly      | AssetID: 15097920149        | Год/Ивент: 2023
+
+--- Treat (2 шт.) ---
+Key: Treat                    | Type: Gun    | Rarity: Godly      | AssetID: 131626924640663    | Год/Ивент: 2026
+Key: TreatChroma              | Type: Gun    | Rarity: Godly      | AssetID: 98449489175264     | Год/Ивент: 2026
+
+--- Treats (2 шт.) ---
+Key: Treats_G_2025            | Type: Gun    | Rarity: Uncommon   | AssetID: 76537883908961     | Год/Ивент: 2025
+Key: Treats_K_2025            | Type: Knife  | Rarity: Uncommon   | AssetID: 115298865715727    | Год/Ивент: 2025
+
+--- Tree (7 шт.) ---
+Key: Tree                     | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331745577 | Год/Ивент: 2015
+Key: Tree2017                 | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268704124 | Год/Ивент: 2017
+Key: TreeGun                  | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497688 | Год/Ивент: 2015
+Key: Tree_G_2022              | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834441321 | Год/Ивент: 2022
+Key: Tree_K_2021              | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304756423 | Год/Ивент: 2021
+Key: Tree_K_2022              | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834400185 | Год/Ивент: 2022
+Key: Tree_K_2023              | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15635563249 | Год/Ивент: 2023
+
+--- UFOs (2 шт.) ---
+Key: UFOs_G_2025              | Type: Gun    | Rarity: Common     | AssetID: 84030107970606     | Год/Ивент: 2025
+Key: UFOs_K_2025              | Type: Knife  | Rarity: Common     | AssetID: 97641024072972     | Год/Ивент: 2025
+
+--- Vampire (5 шт.) ---
+Key: Vampire                  | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873248 | Год/Ивент: 2016
+Key: VampireG2018             | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513742751 | Год/Ивент: 2018
+Key: VampireK2018             | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513734708 | Год/Ивент: 2018
+Key: Vampire_G_2022           | Type: Gun    | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255503583 | Год/Ивент: 2022
+Key: Vampire_K_2022           | Type: Knife  | Rarity: Legendary  | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254125546 | Год/Ивент: 2022
+
+--- Vampire's Axe (5 шт.) ---
+Key: VampireAxe               | Type: Knife  | Rarity: Ancient    | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=130837676383567 | Год/Ивент: 2024
+Key: VampireAxe_Bronze        | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=124355442556907 | Год/Ивент: 2024
+Key: VampireAxe_Gold          | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=78223003853564 | Год/Ивент: 2024
+Key: VampireAxe_Purple        | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=131000108157235 | Год/Ивент: 2024
+Key: VampireAxe_Silver        | Type: Knife  | Rarity: Unique     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=112808340410054 | Год/Ивент: 2024
+
+--- Vampire's Gun (2 шт.) ---
+Key: VampireGun               | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=90274872705656 | Год/Ивент: 2024
+Key: VampireGunChroma         | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=85107391551890 | Год/Ивент: 2024
+
+--- Vines (2 шт.) ---
+Key: Vines_G_2023             | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091402817 | Год/Ивент: 2023
+Key: Vines_K_2023             | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091325210 | Год/Ивент: 2023
+
+--- Watcher (4 шт.) ---
+Key: Eyes_G_2020              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866459380 | Год/Ивент: 2020
+Key: Eyes_K_2020              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5866438542 | Год/Ивент: 2020
+Key: Watcher_G_2021           | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800256309 | Год/Ивент: 2021
+Key: Watcher_K_2021           | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800227475 | Год/Ивент: 2021
+
+--- Watergun (2 шт.) ---
+Key: Watergun                 | Type: Gun    | Rarity: Godly      | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18351388416 | Год/Ивент: 2024
+Key: WatergunChroma           | Type: Gun    | Rarity: Godly      | AssetID: 18351465514        | Год/Ивент: 2024
+
+--- Waves (2 шт.) ---
+Key: Waves_K                  | Type: Knife  | Rarity: Godly      | AssetID: 13933066522        | Год/Ивент: 2023
+Key: Waves_K_2024             | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322178053 | Год/Ивент: 2024
+
+--- Wavy (2 шт.) ---
+Key: Wavy_G_2024              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16960077712
+Key: Wavy_K_2024              | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16959755393
+
+--- Webbed (2 шт.) ---
+Key: WebbedG                  | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210936652 | Год/Ивент: 2019
+Key: WebbedK                  | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210949599 | Год/Ивент: 2019
+
+--- Webs (2 шт.) ---
+Key: Webs                     | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133325465 | Год/Ивент: 2017
+Key: Webs_G_2022              | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11284147880 | Год/Ивент: 2022
+
+--- Wolf (2 шт.) ---
+Key: Wolf                     | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531873487 | Год/Ивент: 2016
+Key: Wolf_G_2026              | Type: Gun    | Rarity: Common     | AssetID: 137524176709656    | Год/Ивент: 2026
+
+--- Wraith (2 шт.) ---
+Key: Wraith_G_2022            | Type: Gun    | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11255504462 | Год/Ивент: 2022
+Key: Wraith_K_2022            | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254118399 | Год/Ивент: 2022
+
+--- Wraiths (2 шт.) ---
+Key: Ghosts_G_2021            | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800251557 | Год/Ивент: 2021
+Key: Ghosts_K_2021            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7808362279 | Год/Ивент: 2021
+
+--- Wrap (2 шт.) ---
+Key: Gift_G_2020              | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121867603 | Год/Ивент: 2020
+Key: Gift_K_2020              | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121854816 | Год/Ивент: 2020
+
+--- Wrapped (7 шт.) ---
+Key: Wrapped                  | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=331745500 | Год/Ивент: 2015
+Key: WrappedGun               | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332497103 | Год/Ивент: 2015
+Key: Wrapped_G_2018           | Type: Gun    | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669787533 | Год/Ивент: 2018
+Key: Wrapped_G_2024           | Type: Gun    | Rarity: Uncommon   | AssetID: 109929760056853    | Год/Ивент: 2024
+Key: Wrapped_K_2018           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669640357 | Год/Ивент: 2018
+Key: Wrapped_K_2022           | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11834403282 | Год/Ивент: 2022
+Key: Wrapped_K_2024           | Type: Knife  | Rarity: Uncommon   | AssetID: 72638846676083     | Год/Ивент: 2024
+
+--- Wrapping (2 шт.) ---
+Key: Wrapping_G_2026          | Type: Gun    | Rarity: Uncommon   | AssetID: 110240077684326    | Год/Ивент: 2026
+Key: Wrapping_K_2026          | Type: Knife  | Rarity: Uncommon   | AssetID: 76783786620475     | Год/Ивент: 2026
+
+--- Wreath (2 шт.) ---
+Key: Wreath_G_2026            | Type: Gun    | Rarity: Common     | AssetID: 73967297753917     | Год/Ивент: 2026
+Key: Wreath_K_2026            | Type: Knife  | Rarity: Common     | AssetID: 137077136827028    | Год/Ивент: 2026
+
+--- Xeno (2 шт.) ---
+Key: Xeno_G_2025              | Type: Gun    | Rarity: Rare       | AssetID: 139755862211442    | Год/Ивент: 2025
+Key: Xeno_K_2025              | Type: Knife  | Rarity: Rare       | AssetID: 80492487454400     | Год/Ивент: 2025
+
+--- Zombie (5 шт.) ---
+Key: Zombie                   | Type: Knife  | Rarity: Common     | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133331875 | Год/Ивент: 2017
+Key: ZombieG2018              | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513743298 | Год/Ивент: 2018
+Key: ZombieK2018              | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513734908 | Год/Ивент: 2018
+Key: Zombie_K_2021            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800222975 | Год/Ивент: 2021
+Key: Zombie_K_2023            | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091339932 | Год/Ивент: 2023
+
+--- Zombified (3 шт.) ---
+Key: ZombifiedG               | Type: Gun    | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210944924 | Год/Ивент: 2019
+Key: ZombifiedK               | Type: Knife  | Rarity: Uncommon   | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4210928053 | Год/Ивент: 2019
+Key: Zombified_K_2022         | Type: Knife  | Rarity: Rare       | AssetID: http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254182560 | Год/Ивент: 2022
+
+=== КОНЕЦ ДАМПА ===
+[23:30:50] [Dumper] Чистый список без дублей скопирован в буфер обмена!
