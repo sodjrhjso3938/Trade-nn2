@@ -1,4 +1,4 @@
-local ScreenGui = Instance.new("ScreenGui")
+ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "AutoTradeScannerMenu"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -6,9 +6,9 @@ ScreenGui.DisplayOrder = 9999
 ScreenGui.IgnoreGuiInset = false
 ScreenGui.Parent = PlayerGui
 
-local FULL_WIDTH, FULL_HEIGHT, MIN_HEIGHT = 440, 505, 32
+FULL_WIDTH, FULL_HEIGHT, MIN_HEIGHT = 440, 505, 32
 
-local MainFrame = Instance.new("Frame")
+MainFrame = Instance.new("Frame")
 MainFrame.Size = UDim2.new(0, FULL_WIDTH, 0, 0)
 MainFrame.Position = UDim2.new(0.02, 0, 0.5, -252)
 MainFrame.BackgroundColor3 = LINORIA.BackgroundColor
@@ -48,7 +48,7 @@ TopBar.BorderSizePixel = 0
 TopBar.ZIndex = 3
 TopBar.Parent = MainFrame
 
-local TopDivider = Instance.new("Frame")
+TopDivider = Instance.new("Frame")
 TopDivider.Size = UDim2.new(1, 0, 0, 1)
 TopDivider.Position = UDim2.new(0, 0, 1, -1)
 TopDivider.BackgroundColor3 = LINORIA.OutlineColor
@@ -104,7 +104,7 @@ MinimizeBtn.TextSize = 14
 MinimizeBtn.ZIndex = 4
 MinimizeBtn.Parent = TopBar
 
-local CloseBtn = Instance.new("TextButton")
+CloseBtn = Instance.new("TextButton")
 CloseBtn.Size = UDim2.new(0, 26, 0, 22)
 CloseBtn.Position = UDim2.new(1, -29, 0.5, -11)
 CloseBtn.BackgroundColor3 = LINORIA.BackgroundColor
@@ -117,7 +117,7 @@ CloseBtn.TextSize = 13
 CloseBtn.ZIndex = 4
 CloseBtn.Parent = TopBar
 
-local Content = Instance.new("Frame")
+Content = Instance.new("Frame")
 Content.Size = UDim2.new(1, 0, 1, -(MIN_HEIGHT + 2))
 Content.Position = UDim2.new(0, 0, 0, MIN_HEIGHT + 2)
 Content.BackgroundTransparency = 1
@@ -198,7 +198,7 @@ function createCheckbox(parent, posY, labelText, defaultState, onToggle)
 	return { SetState = setState, GetState = function() return state end }
 end
 
-local TopControlGroup = Instance.new("Frame")
+TopControlGroup = Instance.new("Frame")
 TopControlGroup.Size = UDim2.new(1, -20, 0, 48)
 TopControlGroup.Position = UDim2.new(0, 10, 0, 8)
 TopControlGroup.BackgroundColor3 = LINORIA.SectionColor
@@ -215,23 +215,18 @@ TopControlAccent.ZIndex = 4
 TopControlAccent.Parent = TopControlGroup
 onThemeChanged(function(c) TopControlAccent.BackgroundColor3 = c end)
 
-function makeStatusLabel()
-	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.new(1, -20, 0, 16)
-	lbl.Position = UDim2.new(0, 10, 0, 27)
-	lbl.BackgroundTransparency = 1
-	lbl.Text = "Статус: Инициализация..."
-	lbl.TextColor3 = LINORIA.DimFontColor
-	lbl.TextStrokeTransparency = 0.6
-	lbl.TextXAlignment = Enum.TextXAlignment.Left
-	lbl.Font = LINORIA.Font
-	lbl.TextSize = 12
-	lbl.ZIndex = 4
-	lbl.Parent = TopControlGroup
-	return lbl
-end
-
-StatusLabel = makeStatusLabel()
+StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, -20, 0, 16)
+StatusLabel.Position = UDim2.new(0, 10, 0, 27)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Статус: Инициализация..."
+StatusLabel.TextColor3 = LINORIA.DimFontColor
+StatusLabel.TextStrokeTransparency = 0.6
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Font = LINORIA.Font
+StatusLabel.TextSize = 12
+StatusLabel.ZIndex = 4
+StatusLabel.Parent = TopControlGroup
 
 local TabBar = Instance.new("Frame")
 TabBar.Size = UDim2.new(1, -20, 0, 26)
@@ -344,7 +339,7 @@ ClearTradesBtn.TextSize = 12
 ClearTradesBtn.ZIndex = 4
 ClearTradesBtn.Parent = TradesHeader
 
-local Scroll = Instance.new("ScrollingFrame")
+Scroll = Instance.new("ScrollingFrame")
 Scroll.Size = UDim2.new(1, -12, 1, -34)
 Scroll.Position = UDim2.new(0, 6, 0, 30)
 Scroll.BackgroundColor3 = LINORIA.BackgroundColor
