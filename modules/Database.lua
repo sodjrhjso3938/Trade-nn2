@@ -572,4 +572,33 @@ local function formatValueSmart(ptsVal)
 		if ptsVal % VAL_UNIT == 0 then
 			return string.format("%.1f Val", ptsVal / VAL_UNIT)
 		end
-		return string.format("%.2f
+		return string.format("%.2f Val", ptsVal / VAL_UNIT)
+	else
+		local valFrac = ptsVal / VAL_UNIT
+		if ptsVal == PTS_COMMON then return "0.01 Val (1 Com)"
+		elseif ptsVal == PTS_UNCOMMON then return "0.03 Val (1 Unc)"
+		elseif ptsVal == PTS_RARE then return "0.07 Val (1 Rare)"
+		elseif ptsVal == PTS_LEGEND then return "0.20 Val (1 Leg)"
+		elseif ptsVal == PTS_VINTAGE then return "0.25 Val (1 Vintage)"
+		elseif ptsVal % PTS_LEGEND == 0 then
+			return string.format("%.2f Val (%d Leg)", valFrac, math.floor(ptsVal / PTS_LEGEND))
+		else
+			return string.format("%.2f Val (%d Com)", valFrac, ptsVal)
+		end
+	end
+end
+
+local function formatProfitInValAndCom(yourPts, theirPts)
+	local diffPts = theirPts - yourPts
+	local diffVal = diffPts / VAL_UNIT
+	if diffPts == 0 then return "0.00 Val", 0 end
+	local sign = diffPts > 0 and "+" or ""
+	local valStr = (math.abs(diffPts) >= VAL_UNIT) and string.format("%s%.1f Val", sign, diffVal) or string.format("%s%.2f Val", sign, diffVal)
+	if yourPts > 0 and diffPts > 0 then
+		local pct = math.floor((diffPts / yourPts) * 100 + 0.5)
+		return string.format("%s (+%d%%)", valStr, pct), diffPts
+	end
+	return valStr, diffPts
+end
+
+pcall(loadGameWeaponTypes)
