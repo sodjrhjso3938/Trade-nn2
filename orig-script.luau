@@ -1,3 +1,21 @@
+-- ============================================================
+--  Auto Trade Helper // MM2 — MAIN
+--  Локализация: _G.__AT_LANG (таблица ключ->строка)
+--  Словарь — в lang.lua (загрузчик ставит _G.__AT_LANG)
+-- ============================================================
+
+local L = _G.__AT_LANG or {}
+local function T(key, ...)
+	local s = L[key]
+	if not s then return key end
+	if select("#", ...) > 0 then
+		local ok, res = pcall(string.format, s, ...)
+		if ok then return res end
+		return s
+	end
+	return s
+end
+
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -30,6 +48,7 @@ local OFFER_CHANGE_COOLDOWN = 6.5
 local MAX_TRADE_DURATION = 120
 local SERVER_HOP_INTERVAL = 600
 local SHOWCASE_COUNT = 4
+local ANTI_AFK_INTERVAL = 600
 
 local VAL_UNIT = 100
 local PTS_COMMON = 1
@@ -50,7 +69,6 @@ local RARITY_PROFILES = {
 	{ Tier = "ancient", R = 100, G = 10, B = 255, Pts = PTS_HIGH_TIER, Label = "Ancient" },
 }
 
--- LinoriaLib Dynamic Theme Palette
 local LINORIA = {
 	Font = Enum.Font.Code,
 	MainColor = Color3.fromRGB(28, 28, 28),
@@ -83,6 +101,7 @@ local ENABLE_SHOWCASE = true
 local ENABLE_CONSOLE_LOGS = true
 local ENABLE_TRADE_LOGS = true
 local ENABLE_AUTO_HOP = true
+local ENABLE_ANTI_AFK = true
 local forceRebalanceFlag = false
 
 local ItemDatabaseByYearTypedTier = {}
@@ -288,7 +307,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -76, 1, 0)
 Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "Auto Trade Helper // MM2"
+Title.Text = T("title_main")
 Title.TextColor3 = LINORIA.FontColor
 Title.TextStrokeTransparency = 0.5
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -427,7 +446,7 @@ local StatusLabel = Instance.new("TextLabel")
 StatusLabel.Size = UDim2.new(1, -20, 0, 16)
 StatusLabel.Position = UDim2.new(0, 10, 0, 27)
 StatusLabel.BackgroundTransparency = 1
-StatusLabel.Text = "Статус: Инициализация..."
+StatusLabel.Text = T("status_init")
 StatusLabel.TextColor3 = LINORIA.DimFontColor
 StatusLabel.TextStrokeTransparency = 0.6
 StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -472,9 +491,9 @@ local function makeTabBtn(text, xScale, wScale)
 	return b
 end
 
-local TabTradesBtn = makeTabBtn("Трейд-логи", 0, 0.333)
-local TabLogsBtn = makeTabBtn("Логи", 0.333, 0.333)
-local TabSettingsBtn = makeTabBtn("Настройки", 0.666, 0.334)
+local TabTradesBtn = makeTabBtn(T("tab_trades"), 0, 0.333)
+local TabLogsBtn = makeTabBtn(T("tab_logs"), 0.333, 0.333)
+local TabSettingsBtn = makeTabBtn(T("tab_settings"), 0.666, 0.334)
 
 local function makePage(visible)
 	local p = Instance.new("Frame")
@@ -524,7 +543,7 @@ TradesHeader.Parent = TradesPage
 local TradesSummaryLabel = Instance.new("TextLabel")
 TradesSummaryLabel.Size = UDim2.new(1, -82, 1, 0)
 TradesSummaryLabel.BackgroundTransparency = 1
-TradesSummaryLabel.Text = "Всего: 0 | Плюс: +0.00 Val"
+TradesSummaryLabel.Text = T("trades_summary_zero")
 TradesSummaryLabel.TextColor3 = LINORIA.FontColor
 TradesSummaryLabel.TextStrokeTransparency = 0.6
 TradesSummaryLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -539,7 +558,7 @@ ClearTradesBtn.Position = UDim2.new(1, -76, 0, 2)
 ClearTradesBtn.BackgroundColor3 = LINORIA.MainColor
 ClearTradesBtn.BorderSizePixel = 1
 ClearTradesBtn.BorderColor3 = LINORIA.OutlineColor
-ClearTradesBtn.Text = "Очистить"
+ClearTradesBtn.Text = T("btn_clear")
 ClearTradesBtn.TextColor3 = LINORIA.FontColor
 ClearTradesBtn.TextStrokeTransparency = 0.6
 ClearTradesBtn.Font = LINORIA.Font
@@ -566,7 +585,6 @@ ListLayout.Padding = UDim.new(0, 4)
 ListLayout.SortOrder = Enum.SortOrder.LayoutOrder
 ListLayout.Parent = Scroll
 
--- Linoria Detail Modal with Weapon Icons
 local DetailOverlay = Instance.new("Frame")
 DetailOverlay.Size = UDim2.new(1, 0, 1, 0)
 DetailOverlay.BackgroundColor3 = LINORIA.BackgroundColor
@@ -589,7 +607,7 @@ local DetailTitle = Instance.new("TextLabel")
 DetailTitle.Size = UDim2.new(1, -84, 1, 0)
 DetailTitle.Position = UDim2.new(0, 8, 0, 0)
 DetailTitle.BackgroundTransparency = 1
-DetailTitle.Text = "Детали трейда"
+DetailTitle.Text = T("trade_details_title")
 DetailTitle.TextColor3 = LINORIA.FontColor
 DetailTitle.TextStrokeTransparency = 0.6
 DetailTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -604,7 +622,7 @@ DetailCloseBtn.Position = UDim2.new(1, -75, 0.5, -10)
 DetailCloseBtn.BackgroundColor3 = LINORIA.SectionColor
 DetailCloseBtn.BorderSizePixel = 1
 DetailCloseBtn.BorderColor3 = LINORIA.OutlineColor
-DetailCloseBtn.Text = "Закрыть"
+DetailCloseBtn.Text = T("btn_close")
 DetailCloseBtn.TextColor3 = LINORIA.FontColor
 DetailCloseBtn.TextStrokeTransparency = 0.6
 DetailCloseBtn.Font = LINORIA.Font
@@ -657,8 +675,8 @@ local function makeOfferDetailBox(posY, titleText, titleColor)
 	return itemsScroll
 end
 
-local YourBoxScroll = makeOfferDetailBox(34, "МОЙ ОФФЕР (Отдали):", Color3.fromRGB(240, 185, 130))
-local TheirBoxScroll = makeOfferDetailBox(162, "ИХ ОФФЕР (Получили):", Color3.fromRGB(165, 145, 255))
+local YourBoxScroll = makeOfferDetailBox(34, T("offer_my"), Color3.fromRGB(240, 185, 130))
+local TheirBoxScroll = makeOfferDetailBox(162, T("offer_their"), Color3.fromRGB(165, 145, 255))
 
 local DetailProfitBanner = Instance.new("Frame")
 DetailProfitBanner.Size = UDim2.new(1, -14, 0, 40)
@@ -673,7 +691,7 @@ local DetailProfitLabel = Instance.new("TextLabel")
 DetailProfitLabel.Size = UDim2.new(1, -12, 1, 0)
 DetailProfitLabel.Position = UDim2.new(0, 6, 0, 0)
 DetailProfitLabel.BackgroundTransparency = 1
-DetailProfitLabel.Text = "ИТОГО: +0.00 Val"
+DetailProfitLabel.Text = T("total_zero")
 DetailProfitLabel.TextColor3 = Color3.fromRGB(120, 245, 155)
 DetailProfitLabel.TextStrokeTransparency = 0.6
 DetailProfitLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -692,7 +710,7 @@ local function populateOfferItemsWithIcons(scrollFrame, itemsList, totalPtsStr)
 		local empty = Instance.new("TextLabel")
 		empty.Size = UDim2.new(1, -4, 0, 20)
 		empty.BackgroundTransparency = 1
-		empty.Text = " пусто (0.00 Val)"
+		empty.Text = T("offer_empty")
 		empty.TextColor3 = LINORIA.DimFontColor
 		empty.TextXAlignment = Enum.TextXAlignment.Left
 		empty.Font = LINORIA.Font
@@ -731,7 +749,7 @@ local function populateOfferItemsWithIcons(scrollFrame, itemsList, totalPtsStr)
 		iconImg.Parent = iconBox
 
 		local qtyStr = (it.Count and it.Count > 1) and (" x" .. tostring(it.Count)) or ""
-		local lineText = string.format("%s%s%s [%s] — %s", it.Name or "Item", it.Tag or "", qtyStr, it.Rarity or "", it.ValStr or "0.00 Val")
+		local lineText = string.format("%s%s%s [%s] — %s", it.Name or T("item_fallback"), it.Tag or "", qtyStr, it.Rarity or "", it.ValStr or T("val_zero"))
 
 		local lbl = Instance.new("TextLabel")
 		lbl.Size = UDim2.new(1, -32, 1, 0)
@@ -751,7 +769,7 @@ local function populateOfferItemsWithIcons(scrollFrame, itemsList, totalPtsStr)
 	local sumRow = Instance.new("TextLabel")
 	sumRow.Size = UDim2.new(1, -4, 0, 18)
 	sumRow.BackgroundTransparency = 1
-	sumRow.Text = " Итого: " .. (totalPtsStr or "0.00 Val")
+	sumRow.Text = T("offer_sum", totalPtsStr or T("val_zero"))
 	sumRow.TextColor3 = LINORIA.AccentColor
 	sumRow.TextStrokeTransparency = 0.6
 	sumRow.TextXAlignment = Enum.TextXAlignment.Left
@@ -763,7 +781,7 @@ local function populateOfferItemsWithIcons(scrollFrame, itemsList, totalPtsStr)
 end
 
 local function openTradeDetailModal(rec)
-	local statusWord = rec.Success and "ЗАВЕРШЕНО" or "ОТКЛОНЕНО"
+	local statusWord = rec.Success and T("status_completed_caps") or T("status_declined_caps")
 	DetailTitle.Text = string.format("[%s] %s — %s", rec.TimeStr, rec.Partner, statusWord)
 	populateOfferItemsWithIcons(YourBoxScroll, rec.YourItemsData, rec.YourTotalStr)
 	populateOfferItemsWithIcons(TheirBoxScroll, rec.TheirItemsData, rec.TheirTotalStr)
@@ -771,14 +789,15 @@ local function openTradeDetailModal(rec)
 	if rec.Success then
 		DetailProfitBanner.BorderColor3 = Color3.fromRGB(90, 215, 130)
 		DetailProfitLabel.TextColor3 = Color3.fromRGB(120, 245, 155)
-		DetailProfitLabel.Text = string.format("НАСКОЛЬКО В ПЛЮС: +%s", rec.ProfitValStr)
+		DetailProfitLabel.Text = T("profit_banner", rec.ProfitValStr)
 	else
 		DetailProfitBanner.BorderColor3 = Color3.fromRGB(220, 85, 85)
 		DetailProfitLabel.TextColor3 = Color3.fromRGB(245, 130, 130)
-		DetailProfitLabel.Text = string.format("ОТКЛОНЕНО: %s\n(Разница в окне была: %s)", rec.Reason, rec.ProfitValStr)
+		DetailProfitLabel.Text = T("decline_banner", rec.Reason, rec.ProfitValStr)
 	end
 	DetailOverlay.Visible = true
 end
+
 local LogHeader = Instance.new("Frame")
 LogHeader.Size = UDim2.new(1, -12, 0, 24)
 LogHeader.Position = UDim2.new(0, 6, 0, 4)
@@ -789,7 +808,7 @@ LogHeader.Parent = LogsPage
 local LogTitle = Instance.new("TextLabel")
 LogTitle.Size = UDim2.new(0.6, 0, 1, 0)
 LogTitle.BackgroundTransparency = 1
-LogTitle.Text = "Console Logs"
+LogTitle.Text = T("console_logs_title")
 LogTitle.TextColor3 = LINORIA.FontColor
 LogTitle.TextStrokeTransparency = 0.6
 LogTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -804,7 +823,7 @@ ClearLogBtn.Position = UDim2.new(1, -72, 0, 2)
 ClearLogBtn.BackgroundColor3 = LINORIA.MainColor
 ClearLogBtn.BorderSizePixel = 1
 ClearLogBtn.BorderColor3 = LINORIA.OutlineColor
-ClearLogBtn.Text = "Clear"
+ClearLogBtn.Text = T("btn_clear")
 ClearLogBtn.TextColor3 = LINORIA.FontColor
 ClearLogBtn.TextStrokeTransparency = 0.6
 ClearLogBtn.Font = LINORIA.Font
@@ -837,7 +856,7 @@ LogsDisabledNotice.Position = UDim2.new(0, 6, 0, 30)
 LogsDisabledNotice.BackgroundColor3 = LINORIA.BackgroundColor
 LogsDisabledNotice.BorderSizePixel = 1
 LogsDisabledNotice.BorderColor3 = LINORIA.OutlineColor
-LogsDisabledNotice.Text = "Console Logs отключены.\nВключите их во вкладке «Настройки»."
+LogsDisabledNotice.Text = T("console_logs_disabled_notice")
 LogsDisabledNotice.TextColor3 = LINORIA.DimFontColor
 LogsDisabledNotice.TextStrokeTransparency = 0.6
 LogsDisabledNotice.Font = LINORIA.Font
@@ -879,10 +898,9 @@ ClearLogBtn.MouseButton1Click:Connect(function()
 	for idx, ch in ipairs(LogScroll:GetChildren()) do
 		if ch:IsA("TextLabel") then ch:Destroy() end
 	end
-	writeLog("Логи очищены.", LINORIA.DimFontColor)
+	writeLog(T("logs_cleared"), LINORIA.DimFontColor)
 end)
 
--- Linoria Settings Groupbox with Accent Color Picker
 local SettingsGroup = Instance.new("Frame")
 SettingsGroup.Size = UDim2.new(1, -16, 1, -16)
 SettingsGroup.Position = UDim2.new(0, 8, 0, 8)
@@ -904,7 +922,7 @@ local SettingsTitle = Instance.new("TextLabel")
 SettingsTitle.Size = UDim2.new(1, -16, 0, 22)
 SettingsTitle.Position = UDim2.new(0, 10, 0, 4)
 SettingsTitle.BackgroundTransparency = 1
-SettingsTitle.Text = "Настройки бота, логов и темы"
+SettingsTitle.Text = T("settings_title")
 SettingsTitle.TextColor3 = LINORIA.FontColor
 SettingsTitle.TextStrokeTransparency = 0.6
 SettingsTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -915,32 +933,40 @@ SettingsTitle.Parent = SettingsGroup
 
 local renderTradeHistoryList
 
-createCheckbox(SettingsGroup, 32, "Включить Console Logs", true, function(val)
+createCheckbox(SettingsGroup, 32, T("cb_console_logs"), true, function(val)
 	ENABLE_CONSOLE_LOGS = val
 	LogScroll.Visible = val
 	ClearLogBtn.Visible = val
 	LogsDisabledNotice.Visible = not val
 end)
 
-createCheckbox(SettingsGroup, 58, "Включить Трейд-логи (история сделок)", true, function(val)
+createCheckbox(SettingsGroup, 58, T("cb_trade_logs"), true, function(val)
 	ENABLE_TRADE_LOGS = val
 	if renderTradeHistoryList then renderTradeHistoryList() end
 end)
 
-createCheckbox(SettingsGroup, 84, "Показывать витрину (до 4 лучших)", true, function(val)
+createCheckbox(SettingsGroup, 84, T("cb_showcase"), true, function(val)
 	ENABLE_SHOWCASE = val
 end)
 
-createCheckbox(SettingsGroup, 110, "Авто-перезаход на другой сервер (10 мин)", true, function(val)
+createCheckbox(SettingsGroup, 110, T("cb_auto_hop"), true, function(val)
 	ENABLE_AUTO_HOP = val
 end)
 
--- Linoria Accent Color Swatches
+createCheckbox(SettingsGroup, 136, T("cb_anti_afk"), true, function(val)
+	ENABLE_ANTI_AFK = val
+	if val then
+		writeLog(T("anti_afk_on"), Color3.fromRGB(120, 245, 155))
+	else
+		writeLog(T("anti_afk_off"), Color3.fromRGB(240, 185, 130))
+	end
+end)
+
 local ThemeLabel = Instance.new("TextLabel")
 ThemeLabel.Size = UDim2.new(1, -20, 0, 18)
-ThemeLabel.Position = UDim2.new(0, 10, 0, 140)
+ThemeLabel.Position = UDim2.new(0, 10, 0, 166)
 ThemeLabel.BackgroundTransparency = 1
-ThemeLabel.Text = "Цвет акцента меню (Linoria):"
+ThemeLabel.Text = T("theme_label")
 ThemeLabel.TextColor3 = LINORIA.FontColor
 ThemeLabel.TextStrokeTransparency = 0.6
 ThemeLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -951,7 +977,7 @@ ThemeLabel.Parent = SettingsGroup
 
 local ThemeHolder = Instance.new("Frame")
 ThemeHolder.Size = UDim2.new(1, -20, 0, 26)
-ThemeHolder.Position = UDim2.new(0, 10, 0, 160)
+ThemeHolder.Position = UDim2.new(0, 10, 0, 186)
 ThemeHolder.BackgroundTransparency = 1
 ThemeHolder.ZIndex = 5
 ThemeHolder.Parent = SettingsGroup
@@ -992,15 +1018,15 @@ for idx, preset in ipairs(themePresets) do
 			b.BorderColor3 = (j == idx) and LINORIA.FontColor or LINORIA.OutlineColor
 		end
 		if renderTradeHistoryList then renderTradeHistoryList() end
-		writeLog("Цвет темы изменён: " .. preset.Name, preset.Main)
+		writeLog(T("theme_changed", preset.Name), preset.Main)
 	end)
 end
 
 local ModeLabel = Instance.new("TextLabel")
 ModeLabel.Size = UDim2.new(1, -20, 0, 18)
-ModeLabel.Position = UDim2.new(0, 10, 0, 194)
+ModeLabel.Position = UDim2.new(0, 10, 0, 220)
 ModeLabel.BackgroundTransparency = 1
-ModeLabel.Text = "Режим подбора профита:"
+ModeLabel.Text = T("profit_mode_label")
 ModeLabel.TextColor3 = LINORIA.FontColor
 ModeLabel.TextStrokeTransparency = 0.6
 ModeLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -1011,7 +1037,7 @@ ModeLabel.Parent = SettingsGroup
 
 local DropdownMain = Instance.new("TextButton")
 DropdownMain.Size = UDim2.new(1, -20, 0, 24)
-DropdownMain.Position = UDim2.new(0, 10, 0, 214)
+DropdownMain.Position = UDim2.new(0, 10, 0, 240)
 DropdownMain.BackgroundColor3 = LINORIA.MainColor
 DropdownMain.BorderSizePixel = 1
 DropdownMain.BorderColor3 = LINORIA.OutlineColor
@@ -1024,7 +1050,7 @@ local DropSelectedLabel = Instance.new("TextLabel")
 DropSelectedLabel.Size = UDim2.new(1, -28, 1, 0)
 DropSelectedLabel.Position = UDim2.new(0, 8, 0, 0)
 DropSelectedLabel.BackgroundTransparency = 1
-DropSelectedLabel.Text = "Medium Profit (45% - 60%)"
+DropSelectedLabel.Text = T("mode_medium")
 DropSelectedLabel.TextColor3 = LINORIA.FontColor
 DropSelectedLabel.TextStrokeTransparency = 0.6
 DropSelectedLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -1065,9 +1091,9 @@ DropdownList.Parent = DropdownMain
 onThemeChanged(function(c) DropdownList.BorderColor3 = c end)
 
 local modes = {
-	{ Name = "Fair Profit (60% - 75%)", Min = 0.60, Max = 0.75 },
-	{ Name = "Medium Profit (45% - 60%)", Min = 0.45, Max = 0.60 },
-	{ Name = "Max Profit (25% - 45%)", Min = 0.25, Max = 0.45 },
+	{ Key = "mode_fair", Min = 0.60, Max = 0.75 },
+	{ Key = "mode_medium", Min = 0.45, Max = 0.60 },
+	{ Key = "mode_max", Min = 0.25, Max = 0.45 },
 }
 
 for idx, mode in ipairs(modes) do
@@ -1084,7 +1110,7 @@ for idx, mode in ipairs(modes) do
 	optLbl.Size = UDim2.new(1, -12, 1, 0)
 	optLbl.Position = UDim2.new(0, 8, 0, 0)
 	optLbl.BackgroundTransparency = 1
-	optLbl.Text = mode.Name
+	optLbl.Text = T(mode.Key)
 	optLbl.TextColor3 = LINORIA.FontColor
 	optLbl.TextStrokeTransparency = 0.6
 	optLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -1103,10 +1129,10 @@ for idx, mode in ipairs(modes) do
 		MIN_FAIR_RATIO = mode.Min
 		MAX_PROFIT_RATIO = mode.Max
 		forceRebalanceFlag = true
-		DropSelectedLabel.Text = mode.Name
+		DropSelectedLabel.Text = T(mode.Key)
 		DropdownList.Visible = false
 		DropArrow.Text = "v"
-		writeLog("Режим профита изменён: " .. mode.Name, LINORIA.AccentColor)
+		writeLog(T("mode_changed", T(mode.Key)), LINORIA.AccentColor)
 	end)
 end
 
@@ -1478,12 +1504,12 @@ local function parseCsvLine(line)
 end
 
 local function loadValuesFromGitHub(cb)
-	if cb then cb("Загружаю базу AssetID и таблицу цен...") end
+	if cb then cb(T("loading_db")) end
 	local loadedIds = loadAssetIdsFromGitHub()
 
 	local ok, response = pcall(function() return game:HttpGet(VALUES_URL) end)
 	if not ok or type(response) ~= "string" or #response < 100 then
-		if cb then cb("Таблица недоступна — определяю по RGB цветам и тегам!") end
+		if cb then cb(T("table_unavailable")) end
 		return
 	end
 	table.clear(ItemDatabaseByYearTypedTier)
@@ -1531,11 +1557,10 @@ local function loadValuesFromGitHub(cb)
 		end
 	end
 	isDatabaseLoaded = true
-	local doneMsg = string.format("База загружена (%d цен, %d AssetID, петов: %d)!", loaded, loadedIds, pets)
+	local doneMsg = T("db_loaded", loaded, loadedIds, pets)
 	if cb then cb(doneMsg) end
 	writeLog(doneMsg, Color3.fromRGB(120, 245, 155))
 end
-
 local function isPetItem(rawName, slot)
 	local clean = normalizeName(rawName)
 	local stripped = stripModifiers(clean)
@@ -1551,7 +1576,7 @@ local function resolveItemValueAndRarity(rawName, slot)
 		return 0, "Default", false, false, nil
 	end
 	if isPetItem(rawName, slot) then
-		return 0, "PET (БЛОК)", true, false, { Kind = "pet" }
+		return 0, T("pet_block"), true, false, { Kind = "pet" }
 	end
 
 	local stripped = stripModifiers(clean)
@@ -1599,6 +1624,10 @@ local function resolveItemValueAndRarity(rawName, slot)
 		if hit then
 			return hit.Pts, hit.Rarity, false, hit.IsValItem, wMeta
 		end
+		local fbTier = ItemDatabaseFallback[clean] or (stripped ~= "" and ItemDatabaseFallback[stripped])
+		if fbTier then
+			return fbTier.Pts, fbTier.Rarity, false, fbTier.IsValItem, wMeta
+		end
 		return slotPts, slotLabel, false, isHighTier, wMeta
 	end
 
@@ -1608,6 +1637,7 @@ local function resolveItemValueAndRarity(rawName, slot)
 	end
 	return PTS_COMMON, "Common", false, false, wMeta
 end
+
 local function formatValueSmart(ptsVal)
 	if ptsVal <= 0 then
 		return "0.00 Val"
@@ -1733,7 +1763,7 @@ end
 local IgnoredItems = { ["default knife"] = true, ["default gun"] = true }
 local RemovedFromYourOffer = {}
 local lastOfferChangeTime = 0
-local lastTradePartnerName = "Игрок"
+local lastTradePartnerName = T("player")
 
 local function getRemainingOfferCooldown()
 	if lastOfferChangeTime <= 0 then return 0 end
@@ -1802,8 +1832,8 @@ local function hopToAnotherServer()
 	local placeId = modeName and curPlace or DEFAULT_MM2_PLACE_ID
 	local labelMode = modeName or "MM2 Main (Fallback)"
 
-	StatusLabel.Text = string.format("Статус: Перезахожу (%s)...", labelMode)
-	writeLog(string.format("Прошло 10 минут — ищу другой сервер [%s | ID: %d]...", labelMode, placeId), LINORIA.AccentColor)
+	StatusLabel.Text = T("status_rejoining", labelMode)
+	writeLog(T("hop_search", labelMode, placeId), LINORIA.AccentColor)
 
 	local ok, servers = pcall(function()
 		local apiHost = "https://games.roblox." .. "com/v1/games/"
@@ -1828,16 +1858,16 @@ local function hopToAnotherServer()
 
 	if #candidates > 0 then
 		local chosenJobId = candidates[math.random(1, #candidates)]
-		writeLog("Найдено серверов: " .. #candidates .. " — телепортируюсь на " .. tostring(chosenJobId):sub(1, 8) .. "...", Color3.fromRGB(120, 245, 155))
+		writeLog(T("hop_found", #candidates, tostring(chosenJobId):sub(1, 8)), Color3.fromRGB(120, 245, 155))
 		local tpOk, tpErr = pcall(function()
 			TeleportService:TeleportToPlaceInstance(placeId, chosenJobId, LocalPlayer)
 		end)
 		if not tpOk then
-			writeLog("Ошибка телепорта по JobId: " .. tostring(tpErr) .. " — пробую обычный реконнект...", Color3.fromRGB(245, 145, 145))
+			writeLog(T("hop_err", tostring(tpErr)), Color3.fromRGB(245, 145, 145))
 			pcall(function() TeleportService:Teleport(placeId, LocalPlayer) end)
 		end
 	else
-		writeLog("Список серверов не получен — телепортируюсь в " .. labelMode .. "...", Color3.fromRGB(235, 200, 130))
+		writeLog(T("hop_no_list", labelMode), Color3.fromRGB(235, 200, 130))
 		pcall(function() TeleportService:Teleport(placeId, LocalPlayer) end)
 	end
 
@@ -1889,7 +1919,6 @@ local function loadAvatarHeadshotAsync(imgLabel, userId, partnerNick)
 	end)
 end
 
--- Linoria Flat Trade History Card with Player Avatar
 local function createTradeHistoryCard(rec, orderIdx)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, -6, 0, 56)
@@ -1946,7 +1975,7 @@ local function createTradeHistoryCard(rec, orderIdx)
 	midLine.Size = UDim2.new(1, -134, 0, 16)
 	midLine.Position = UDim2.new(0, 58, 0, 19)
 	midLine.BackgroundTransparency = 1
-	midLine.Text = rec.Success and ("Плюс: " .. rec.ProfitValStr) or ("Причина: " .. rec.Reason)
+	midLine.Text = rec.Success and ("+" .. rec.ProfitValStr) or (T("reason") .. ": " .. rec.Reason)
 	midLine.TextColor3 = LINORIA.FontColor
 	midLine.TextStrokeTransparency = 0.7
 	midLine.TextXAlignment = Enum.TextXAlignment.Left
@@ -1960,7 +1989,7 @@ local function createTradeHistoryCard(rec, orderIdx)
 	itemsLine.Size = UDim2.new(1, -134, 0, 16)
 	itemsLine.Position = UDim2.new(0, 58, 0, 36)
 	itemsLine.BackgroundTransparency = 1
-	itemsLine.Text = string.format("Мой: %s -> Их: %s", rec.YourShort or "пусто", rec.TheirShort or "пусто")
+	itemsLine.Text = string.format("%s: %s -> %s: %s", T("my"), rec.YourShort or T("empty"), T("their"), rec.TheirShort or T("empty"))
 	itemsLine.TextColor3 = LINORIA.DimFontColor
 	itemsLine.TextStrokeTransparency = 0.7
 	itemsLine.TextXAlignment = Enum.TextXAlignment.Left
@@ -1976,7 +2005,7 @@ local function createTradeHistoryCard(rec, orderIdx)
 	openBtn.BackgroundColor3 = LINORIA.SectionColor
 	openBtn.BorderSizePixel = 1
 	openBtn.BorderColor3 = LINORIA.AccentColor
-	openBtn.Text = "Открыть"
+	openBtn.Text = T("btn_open")
 	openBtn.TextColor3 = LINORIA.FontColor
 	openBtn.TextStrokeTransparency = 0.6
 	openBtn.Font = LINORIA.Font
@@ -1989,13 +2018,13 @@ end
 renderTradeHistoryList = function()
 	clearTradeList()
 	if not ENABLE_TRADE_LOGS then
-		TradesSummaryLabel.Text = "Трейд-логи отключены"
+		TradesSummaryLabel.Text = T("trade_logs_disabled")
 		local notice = Instance.new("TextLabel")
 		notice.Size = UDim2.new(1, -6, 0, 44)
 		notice.BackgroundColor3 = LINORIA.MainColor
 		notice.BorderSizePixel = 1
 		notice.BorderColor3 = LINORIA.OutlineColor
-		notice.Text = "Трейд-логи отключены.\nВключите их во вкладке «Настройки»."
+		notice.Text = T("trade_logs_disabled_notice")
 		notice.TextColor3 = LINORIA.DimFontColor
 		notice.TextStrokeTransparency = 0.6
 		notice.Font = LINORIA.Font
@@ -2013,7 +2042,7 @@ renderTradeHistoryList = function()
 		end
 	end
 
-	TradesSummaryLabel.Text = string.format("Всего: %d (OK: %d) | Плюс: +%.2f Val", #TradeHistory, successCount, totalProfitPts / VAL_UNIT)
+	TradesSummaryLabel.Text = T("trades_summary", #TradeHistory, successCount, totalProfitPts / VAL_UNIT)
 
 	if #TradeHistory == 0 then
 		local emptyLbl = Instance.new("TextLabel")
@@ -2021,7 +2050,7 @@ renderTradeHistoryList = function()
 		emptyLbl.BackgroundColor3 = LINORIA.MainColor
 		emptyLbl.BorderSizePixel = 1
 		emptyLbl.BorderColor3 = LINORIA.OutlineColor
-		emptyLbl.Text = " История трейдов пуста. Ожидание сделок..."
+		emptyLbl.Text = T("trade_history_empty")
 		emptyLbl.TextColor3 = LINORIA.DimFontColor
 		emptyLbl.TextStrokeTransparency = 0.6
 		emptyLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -2043,7 +2072,7 @@ ClearTradesBtn.MouseButton1Click:Connect(function()
 	table.clear(TradeHistory)
 	DetailOverlay.Visible = false
 	renderTradeHistoryList()
-	writeLog("История трейдов очищена.", LINORIA.DimFontColor)
+	writeLog(T("trade_history_cleared"), LINORIA.DimFontColor)
 end)
 
 renderTradeHistoryList()
@@ -2209,7 +2238,7 @@ local function scanOffer(offerCont)
 end
 
 local function formatShortItemsList(items)
-	if #items == 0 then return "пусто" end
+	if #items == 0 then return T("empty") end
 	local parts = {}
 	for idx, it in ipairs(items) do
 		local q = it.Count > 1 and (" x" .. tostring(it.Count)) or ""
@@ -2219,7 +2248,7 @@ local function formatShortItemsList(items)
 end
 
 local function formatCompactItemsNames(items)
-	if #items == 0 then return "пусто" end
+	if #items == 0 then return T("empty") end
 	local parts = {}
 	for idx, it in ipairs(items) do
 		local q = it.Count > 1 and (" x" .. tostring(it.Count)) or ""
@@ -2296,7 +2325,7 @@ local function addSlotToTrade(itemInfo, yourCont)
 		t1 = t1 + 0.07
 		if countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName) > startCnt then
 			lastOfferChangeTime = os.clock()
-			writeLog(string.format("[+] Добавил: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(120, 245, 155))
+			writeLog(T("added_item", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(120, 245, 155))
 			return true
 		end
 	end
@@ -2308,7 +2337,7 @@ local function addSlotToTrade(itemInfo, yourCont)
 		t2 = t2 + 0.07
 		if countOfferCopiesTyped(yourCont, itemInfo.TypedKey, itemInfo.CleanName) > startCnt then
 			lastOfferChangeTime = os.clock()
-			writeLog(string.format("[+] Добавил: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(120, 245, 155))
+			writeLog(T("added_item", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(120, 245, 155))
 			return true
 		end
 	end
@@ -2340,7 +2369,7 @@ local function removeSlotFromTrade(itemInfo, yourCont)
 		local _, nowPts = scanOffer(yourCont)
 		if nowCnt < startCnt or nowPts < startPts then
 			lastOfferChangeTime = os.clock()
-			writeLog(string.format("[-] Убрал: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 185, 130))
+			writeLog(T("removed_item", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 185, 130))
 			return true
 		end
 	end
@@ -2355,7 +2384,7 @@ local function removeSlotFromTrade(itemInfo, yourCont)
 		local _, nowPts = scanOffer(yourCont)
 		if nowCnt < startCnt or nowPts < startPts then
 			lastOfferChangeTime = os.clock()
-			writeLog(string.format("[-] Убрал: %s%s (%s)", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 185, 130))
+			writeLog(T("removed_item", itemInfo.RawName, itemInfo.WeaponTag, formatValueSmart(itemInfo.UnitPts)), Color3.fromRGB(240, 185, 130))
 			return true
 		end
 	end
@@ -2366,7 +2395,7 @@ end
 local function clearAllYourOfferSlots(yourCont)
 	if not yourCont then return end
 	local yItems = scanOffer(yourCont)
-	if #yItems > 0 then writeLog("Очищаю свой оффер...", Color3.fromRGB(240, 185, 130)) end
+	if #yItems > 0 then writeLog(T("clearing_offer"), Color3.fromRGB(240, 185, 130)) end
 	local guard = 0
 	while isTradeWindowOpen() and #yItems > 0 and guard < 16 do
 		guard = guard + 1
@@ -2375,6 +2404,7 @@ local function clearAllYourOfferSlots(yourCont)
 		yItems = scanOffer(yourCont)
 	end
 end
+
 local function calculateTargetRange(theirPts, totalInvPts)
 	if theirPts <= PTS_COMMON then return 0, 0 end
 
@@ -2516,7 +2546,7 @@ local function balanceYourOffer(theirPts, remTime)
 
 		if theirPts <= PTS_COMMON then
 			clearAllYourOfferSlots(ui.YourContainer)
-			StatusLabel.Text = string.format("Их (%s) слишком мало! Жду ещё (%dс)...", formatValueSmart(theirPts), math.ceil(remTime))
+			StatusLabel.Text = T("their_too_low", formatValueSmart(theirPts), math.ceil(remTime))
 			return
 		end
 
@@ -2563,12 +2593,12 @@ local function balanceYourOffer(theirPts, remTime)
 		end
 
 		local rangeMin, rangeMax = calculateTargetRange(theirPts, totalInv)
-		writeLog(string.format("Пересчёт под Их %s | Бюджет: %s .. %s", formatValueSmart(theirPts), formatValueSmart(rangeMin), formatValueSmart(rangeMax)), LINORIA.AccentColor)
+		writeLog(T("recalc_budget", formatValueSmart(theirPts), formatValueSmart(rangeMin), formatValueSmart(rangeMax)), LINORIA.AccentColor)
 
 		local desiredList, plannedPts = buildSmartDealPlan(fullPool, rangeMin, rangeMax, theirPts)
 		if plannedPts <= 0 then
 			clearAllYourOfferSlots(ui.YourContainer)
-			StatusLabel.Text = string.format("Их (%s) мало или нет подходящих вещей! (%dс)", formatValueSmart(theirPts), math.ceil(remTime))
+			StatusLabel.Text = T("their_low_no_items", formatValueSmart(theirPts), math.ceil(remTime))
 			return
 		end
 
@@ -2641,19 +2671,18 @@ local function balanceYourOffer(theirPts, remTime)
 		end
 
 		local profLogStr = formatProfitInValAndCom(yourPts, theirPts)
-		writeLog(string.format("Сделка собрана: Мой = %s | Их = %s | Профит: %s", formatValueSmart(yourPts), formatValueSmart(theirPts), profLogStr), Color3.fromRGB(120, 245, 155))
+		writeLog(T("deal_assembled", formatValueSmart(yourPts), formatValueSmart(theirPts), profLogStr), Color3.fromRGB(120, 245, 155))
 
 		if yourPts == 0 then
-			StatusLabel.Text = string.format("Их (%s) мало! Жду ещё (%dс)...", formatValueSmart(theirPts), math.ceil(remTime))
+			StatusLabel.Text = T("their_low_wait2", formatValueSmart(theirPts), math.ceil(remTime))
 		end
 	end)
 
 	isBalancingOffer = false
 	if not ok and err then
-		writeLog("Ошибка балансировки: " .. tostring(err), Color3.fromRGB(245, 110, 110))
+		writeLog(T("balance_error") .. tostring(err), Color3.fromRGB(245, 110, 110))
 	end
 end
-
 local function recordFinishedTrade(rec)
 	if not ENABLE_TRADE_LOGS then return end
 	table.insert(TradeHistory, rec)
@@ -2678,13 +2707,13 @@ local function handleActiveTradeSession()
 				Partner = lastTradePartnerName,
 				PartnerUserId = resolvePartnerUserId(lastTradePartnerName),
 				Success = false,
-				Reason = "Закрыто до загрузки",
+				Reason = T("reason_closed_before"),
 				YourItemsData = {},
 				TheirItemsData = {},
 				YourTotalStr = "0.00 Val",
 				TheirTotalStr = "0.00 Val",
-				YourShort = "пусто",
-				TheirShort = "пусто",
+				YourShort = T("empty"),
+				TheirShort = T("empty"),
 				YourPts = 0,
 				TheirPts = 0,
 				ProfitValStr = "0.00 Val",
@@ -2709,7 +2738,7 @@ local function handleActiveTradeSession()
 
 		local partnerName = sessionUI.PartnerName or lastTradePartnerName
 		local partnerUid = resolvePartnerUserId(partnerName)
-		writeLog(string.format("=== ОКНО ТРЕЙДА ОТКРЫТО (Партнёр: %s) ===", partnerName), LINORIA.AccentColor)
+		writeLog(T("trade_opened", partnerName), LINORIA.AccentColor)
 
 		if sessionUI.WeaponsFrame and sessionUI.WeaponsFrame:IsA("GuiObject") then
 			sessionUI.WeaponsFrame.Visible = true
@@ -2766,7 +2795,7 @@ local function handleActiveTradeSession()
 		if ENABLE_SHOWCASE then
 			isBalancingOffer = true
 			local avail = getAvailableInventory(sessionUI.Inventory, sessionUI.YourContainer, false)
-			if #avail > 0 then writeLog("Выставляю витрину (до 4 лучших вещей)...", LINORIA.DimFontColor) end
+			if #avail > 0 then writeLog(T("showcase_set"), LINORIA.DimFontColor) end
 			for step = 1, math.min(SHOWCASE_COUNT, #avail) do
 				if not isTradeWindowOpen() then break end
 				sessionUI = getTradeWindowContainers()
@@ -2794,11 +2823,11 @@ local function handleActiveTradeSession()
 		local lastBalancedForTheirSig = ""
 		local clickedConfirm = false
 		local tradeCompleted = false
-		local closeReason = "Игрок отменил или закрыл трейд"
+		local closeReason = T("reason_cancelled")
 
 		local lastYData, lastTData = {}, {}
 		local lastYTotalStr, lastTTotalStr = "0.00 Val", "0.00 Val"
-		local lastYShort, lastTShort = "пусто", "пусто"
+		local lastYShort, lastTShort = T("empty"), T("empty")
 		local lastYPts, lastTPts = 0, 0
 		local lastProfStr, lastProfPts = "0.00 Val", 0
 
@@ -2842,12 +2871,12 @@ local function handleActiveTradeSession()
 				forceRebalanceFlag = true
 				lastBalancedForTheirSig = ""
 				table.clear(RemovedFromYourOffer)
-				writeLog(string.format("Партнёр изменил оффер: %s | Итого: %s", formatShortItemsList(tItems), formatValueSmart(tPts)), LINORIA.AccentColor)
+				writeLog(T("partner_changed", formatShortItemsList(tItems), formatValueSmart(tPts)), LINORIA.AccentColor)
 			end
 
 			if timeLeft <= 0 and (tPts <= PTS_COMMON or tPts <= yPts or tHasPet) then
-				closeReason = tHasPet and "Игрок предлагал петов" or "Истекли 2 минуты (оффер не в плюс)"
-				writeLog("Таймаут 2 минуты — отклоняю трейд.", Color3.fromRGB(240, 175, 120))
+				closeReason = tHasPet and T("reason_offered_pets") or T("reason_2min_not_profit")
+				writeLog(T("timeout_2min"), Color3.fromRGB(240, 175, 120))
 				if sessionUI.DeclineBtn then clickButton(sessionUI.DeclineBtn) end
 				break
 			end
@@ -2861,8 +2890,8 @@ local function handleActiveTradeSession()
 				confYData, confTData, confYTotalStr, confTTotalStr = nil, nil, nil, nil
 				confYShort, confTShort, confYPts, confTPts, confProfStr, confProfPts = nil, nil, nil, nil, nil, nil
 				lastOfferChangeTime = os.clock()
-				closeReason = "Попытка подмены вещей!"
-				writeLog("АНТИ-СКАМ: Обнаружена подмена вещей после Accept! Снимаю готовность.", Color3.fromRGB(245, 95, 95))
+				closeReason = T("reason_swap_attempt")
+				writeLog(T("antiscam_swap"), Color3.fromRGB(245, 95, 95))
 				if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
 					triggerGuiButtonSignals(sessionUI.CancelBtn)
 					task.wait(0.3)
@@ -2875,10 +2904,10 @@ local function handleActiveTradeSession()
 			if tHasPet then
 				acceptedSnap = nil
 				clickedConfirm = false
-				closeReason = "Игрок положил пета"
-				StatusLabel.Text = string.format("БЛОК: Игрок положил пета! (%dс)", math.ceil(timeLeft))
+				closeReason = T("reason_put_pet")
+				StatusLabel.Text = T("block_pet", math.ceil(timeLeft))
 				if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
-					writeLog("Партнёр положил пета — отменяю Accept.", Color3.fromRGB(245, 125, 125))
+					writeLog(T("pet_cancel_accept"), Color3.fromRGB(245, 125, 125))
 					triggerGuiButtonSignals(sessionUI.CancelBtn)
 				end
 				task.wait(0.25)
@@ -2897,7 +2926,7 @@ local function handleActiveTradeSession()
 					clearAllYourOfferSlots(sessionUI.YourContainer)
 					isBalancingOffer = false
 				end
-				StatusLabel.Text = string.format("Их (0.01 Val / 1 Com) мало! Жду ещё (%dс)...", math.ceil(timeLeft))
+				StatusLabel.Text = T("their_low_wait", math.ceil(timeLeft))
 				task.wait(0.3)
 				continue
 			end
@@ -2921,7 +2950,7 @@ local function handleActiveTradeSession()
 					clickedConfirm = false
 
 					if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
-						writeLog("Снимаю Accept для пересчёта оффера...", Color3.fromRGB(235, 200, 140))
+						writeLog(T("cancel_accept_recalc"), Color3.fromRGB(235, 200, 140))
 						triggerGuiButtonSignals(sessionUI.CancelBtn)
 						task.wait(0.25)
 					end
@@ -2961,23 +2990,23 @@ local function handleActiveTradeSession()
 					local confirmVisible = isGuiVisible(sessionUI.ConfirmFrame)
 
 					if cd > 0 or isGuiVisible(sessionUI.AcceptCooldown) then
-						StatusLabel.Text = string.format("Оффер в + (%s > %s)! КД: %.1fс", formatValueSmart(tPts), formatValueSmart(yPts), cd)
+						StatusLabel.Text = T("offer_profit_cd", formatValueSmart(tPts), formatValueSmart(yPts), cd)
 					elseif cancelVisible then
-						StatusLabel.Text = string.format("Accept нажат! Жду партнёра (%s)...", lastProfStr)
+						StatusLabel.Text = T("accept_pressed_wait", lastProfStr)
 						if os.clock() - lastWaitPartnerLogT >= 4.0 then
 							lastWaitPartnerLogT = os.clock()
-							writeLog("Accept активен (горит Cancel) — жду, пока партнёр нажмёт Accept...", LINORIA.DimFontColor)
+							writeLog(T("accept_active_wait"), LINORIA.DimFontColor)
 						end
 					elseif confirmVisible and sessionUI.ConfirmBtn then
 						if acceptedSnap ~= nil and buildSnapshot(sessionUI.TheirContainer, sessionUI.YourContainer) ~= acceptedSnap then
-							closeReason = "Подмена вещей на Confirm!"
+							closeReason = T("reason_swap_confirm")
 							if sessionUI.DeclineBtn then clickButton(sessionUI.DeclineBtn) end
 							break
 						end
 						if os.clock() - lastConfirmT >= 2.0 then
 							lastConfirmT = os.clock()
 							clickedConfirm = true
-							closeReason = "Игрок отклонил на этапе Confirm"
+							closeReason = T("reason_declined_confirm")
 							confYData = serializeOfferItemsWithIcons(yItems)
 							confTData = serializeOfferItemsWithIcons(tItems)
 							confYTotalStr = formatValueSmart(yPts)
@@ -2986,16 +3015,16 @@ local function handleActiveTradeSession()
 							confTShort = formatCompactItemsNames(tItems)
 							confYPts, confTPts = yPts, tPts
 							confProfStr, confProfPts = formatProfitInValAndCom(yPts, tPts)
-							StatusLabel.Text = "Confirm (2/2) — жду подтверждения партнёра..."
-							writeLog("Нажимаю CONFIRM (2/2) | Ожидаемый плюс: " .. confProfStr, Color3.fromRGB(120, 245, 155))
+							StatusLabel.Text = T("confirm_wait")
+							writeLog(T("pressing_confirm") .. confProfStr, Color3.fromRGB(120, 245, 155))
 							triggerGuiButtonSignals(sessionUI.ConfirmBtn)
 						end
 					elseif sessionUI.AcceptBtn then
 						if os.clock() - lastAcceptT >= 2.0 then
 							lastAcceptT = os.clock()
 							acceptedSnap = buildSnapshot(sessionUI.TheirContainer, sessionUI.YourContainer)
-							StatusLabel.Text = "Accept (1/2)..."
-							writeLog(string.format("Нажимаю ACCEPT (1/2) | Мой: %s -> Их: %s (%s)", formatValueSmart(yPts), formatValueSmart(tPts), lastProfStr), Color3.fromRGB(120, 245, 155))
+							StatusLabel.Text = T("accept_1_2")
+							writeLog(T("pressing_accept", formatValueSmart(yPts), formatValueSmart(tPts), lastProfStr), Color3.fromRGB(120, 245, 155))
 							triggerGuiButtonSignals(sessionUI.AcceptBtn)
 						end
 					end
@@ -3005,12 +3034,12 @@ local function handleActiveTradeSession()
 					if isGuiVisible(sessionUI.CancelFrame) and sessionUI.CancelBtn then
 						triggerGuiButtonSignals(sessionUI.CancelBtn)
 					end
-					StatusLabel.Text = string.format("Жду больше: Их %s vs Наш %s (%dс)", formatValueSmart(tPts), formatValueSmart(yPts), math.ceil(timeLeft))
+					StatusLabel.Text = T("wait_more", formatValueSmart(tPts), formatValueSmart(yPts), math.ceil(timeLeft))
 				end
 			else
 				acceptedSnap = nil
 				clickedConfirm = false
-				StatusLabel.Text = string.format("Жду вещей в окне обмена (%dс)", math.ceil(timeLeft))
+				StatusLabel.Text = T("wait_items_window", math.ceil(timeLeft))
 			end
 			task.wait(0.3)
 		end
@@ -3029,7 +3058,7 @@ local function handleActiveTradeSession()
 			Partner = partnerName,
 			PartnerUserId = partnerUid,
 			Success = tradeCompleted,
-			Reason = tradeCompleted and "Сделка завершена" or closeReason,
+			Reason = tradeCompleted and T("reason_completed") or closeReason,
 			YourItemsData = confYData or lastYData,
 			TheirItemsData = confTData or lastTData,
 			YourTotalStr = confYTotalStr or lastYTotalStr,
@@ -3044,11 +3073,11 @@ local function handleActiveTradeSession()
 		})
 
 		if tradeCompleted then
-			StatusLabel.Text = string.format("Трейд с %s ЗАВЕРШЁН (%s)!", partnerName, finalProf)
-			writeLog(string.format("[ЗАВЕРШЕНО] %s | Плюс: %s", partnerName, finalProf), Color3.fromRGB(120, 245, 155))
+			StatusLabel.Text = T("trade_completed", partnerName, finalProf)
+			writeLog(T("log_completed", partnerName, finalProf), Color3.fromRGB(120, 245, 155))
 		else
-			StatusLabel.Text = string.format("Трейд с %s отклонён (%s).", partnerName, closeReason)
-			writeLog(string.format("[ОТКЛОНЕНО] %s (%s)", partnerName, closeReason), Color3.fromRGB(245, 130, 130))
+			StatusLabel.Text = T("trade_declined", partnerName, closeReason)
+			writeLog(T("log_declined", partnerName, closeReason), Color3.fromRGB(245, 130, 130))
 		end
 
 		isManagingTrade = false
@@ -3183,10 +3212,10 @@ end
 
 local function waitUntilAlive()
 	if not isCharacterAlive() then
-		StatusLabel.Text = "Статус: Жду возрождения..."
+		StatusLabel.Text = T("status_wait_respawn")
 		while isRunning and not isCharacterAlive() do task.wait(0.3) end
 		if isRunning then
-			StatusLabel.Text = "Статус: Персонаж появился, готовлюсь..."
+			StatusLabel.Text = T("status_char_spawned")
 			task.wait(1.5)
 		end
 	end
@@ -3209,12 +3238,12 @@ local function resetCharacterAndWait()
 			tOut = tOut + 0.2
 		end
 	end
-	StatusLabel.Text = "Статус: Жду появления нового персонажа..."
+	StatusLabel.Text = T("status_wait_new_char")
 	while isRunning and not isCharacterAlive() do
 		task.wait(0.25)
 	end
 	if isRunning then
-		StatusLabel.Text = "Статус: Появился! Задержка перед трейдом..."
+		StatusLabel.Text = T("status_spawned_delay")
 		task.wait(1.8)
 	end
 	isResetting = false
@@ -3254,7 +3283,7 @@ task.spawn(function()
 
 			if not isRunning or (not isActivelySending and not isResetting) then
 				if isSendingReq(loopUI) then
-					writeLog("Отменяю зависший запрос...", Color3.fromRGB(240, 185, 130))
+					writeLog(T("cancel_stuck"), Color3.fromRGB(240, 185, 130))
 					forceCancelPendingRequest(loopUI)
 					stuckSec = 0
 					return
@@ -3271,8 +3300,8 @@ task.spawn(function()
 						local acc = loopUI.ReceivingReq:FindFirstChild("Accept")
 						if acc then
 							local sObj = loopUI.ReceivingReq:FindFirstChild("Username")
-							lastTradePartnerName = (sObj and sObj:IsA("TextLabel") and sObj.Text ~= "") and sObj.Text or "Игрок"
-							writeLog("Входящий трейд от: " .. lastTradePartnerName .. " — принимаю!", LINORIA.AccentColor)
+							lastTradePartnerName = (sObj and sObj:IsA("TextLabel") and sObj.Text ~= "") and sObj.Text or T("player")
+							writeLog(T("incoming_trade", lastTradePartnerName), LINORIA.AccentColor)
 							clickButton(acc)
 							task.wait(0.6)
 							if isTradeWindowOpen() and not isManagingTrade then handleActiveTradeSession() end
@@ -3280,7 +3309,7 @@ task.spawn(function()
 					elseif isSendingReq(loopUI) or (isActivelySending and revealIfInvisiblePendingRequest(loopUI)) then
 						stuckSec = stuckSec + 0.25
 						if stuckSec >= STUCK_TIMEOUT then
-							writeLog("Запрос завис — отменяю и сбрасываю...", Color3.fromRGB(240, 185, 130))
+							writeLog(T("request_stuck"), Color3.fromRGB(240, 185, 130))
 							forceCancelPendingRequest(loopUI)
 							stuckSec = 0
 							task.spawn(resetCharacterAndWait)
@@ -3317,20 +3346,20 @@ local function runAutoTrade()
 
 		local startUI = getGameUI()
 		if not startUI or not startUI.Container or not startUI.TradeBtn then
-			StatusLabel.Text = "Статус: Жду загрузки Leaderboard..."
+			StatusLabel.Text = T("status_wait_leaderboard")
 			task.wait(1.5)
 			continue
 		end
 
 		local targets = getSortedTargets(startUI.Container)
 		if #targets == 0 then
-			StatusLabel.Text = "Статус: Жду подходящих игроков на сервере..."
+			StatusLabel.Text = T("status_wait_players")
 			task.wait(2.5)
 			continue
 		end
 
 		roundNum = roundNum + 1
-		writeLog(string.format("--- Круг #%d (Игроков в очереди: %d) ---", roundNum, #targets), LINORIA.AccentColor)
+		writeLog(T("round_start", roundNum, #targets), LINORIA.AccentColor)
 
 		for targetIdx, target in ipairs(targets) do
 			if not isRunning or not waitWhileTradeActive() or not waitUntilAlive() then break end
@@ -3346,7 +3375,7 @@ local function runAutoTrade()
 
 			local curUI = getGameUI()
 			if curUI and isSendingReq(curUI) then
-				writeLog("Отменяю предыдущий зависший запрос...", Color3.fromRGB(240, 185, 130))
+				writeLog(T("cancel_prev_stuck"), Color3.fromRGB(240, 185, 130))
 				forceCancelPendingRequest(curUI)
 				task.wait(0.3)
 				curUI = getGameUI()
@@ -3357,8 +3386,8 @@ local function runAutoTrade()
 			if not actBtn then continue end
 
 			lastTradePartnerName = target.Nick
-			StatusLabel.Text = string.format("[Круг %d | %d/%d] Игрок: %s", roundNum, targetIdx, #targets, target.Nick)
-			writeLog(string.format("[Круг %d | %d/%d] Отправляю запрос: %s (Lvl %d)", roundNum, targetIdx, #targets, target.Nick, target.Level), LINORIA.FontColor)
+			StatusLabel.Text = T("round_player", roundNum, targetIdx, #targets, target.Nick)
+			writeLog(T("sending_request", roundNum, targetIdx, #targets, target.Nick, target.Level), LINORIA.FontColor)
 			clickButton(actBtn)
 			task.wait(0.45)
 
@@ -3399,7 +3428,7 @@ local function runAutoTrade()
 					accepted = isTradeWindowOpen()
 					break
 				elseif not sawVisibleSending and reqElapsed >= TRADE_DISABLED_CHECK_TIME then
-					revealAndCancelTradeRequest(curUI, "У " .. target.Nick .. " трейды выключены — показываю окно запроса и отменяю.")
+					revealAndCancelTradeRequest(curUI, T("trades_disabled_target", target.Nick))
 					break
 				end
 			end
@@ -3414,13 +3443,13 @@ local function runAutoTrade()
 
 			curUI = getGameUI()
 			if curUI and isSendingReq(curUI) then
-				writeLog("Отменяю неотвеченный запрос для " .. target.Nick .. "...", Color3.fromRGB(240, 185, 130))
+				writeLog(T("cancel_unanswered", target.Nick), Color3.fromRGB(240, 185, 130))
 				forceCancelPendingRequest(curUI)
 				task.wait(0.3)
 			end
 
 			if isRunning and sawVisibleSending then
-				writeLog("Игрок " .. target.Nick .. " не принял за " .. WAIT_TIME .. "с — иду дальше.", Color3.fromRGB(240, 185, 130))
+				writeLog(T("player_didnt_accept", target.Nick, WAIT_TIME), Color3.fromRGB(240, 185, 130))
 				resetCharacterAndWait()
 				if isRunning then task.wait(REQUEST_DELAY) end
 			end
@@ -3434,8 +3463,8 @@ local function runAutoTrade()
 					continue
 				end
 			end
-			StatusLabel.Text = string.format("Круг #%d завершён — делаю ресет от бага запросов...", roundNum)
-			writeLog(string.format("Круг #%d завершён — сбрасываю персонажа и жду возрождения.", roundNum), LINORIA.DimFontColor)
+			StatusLabel.Text = T("round_finished_reset", roundNum)
+			writeLog(T("round_finished_wait", roundNum), LINORIA.DimFontColor)
 			local endUI = getGameUI()
 			if endUI and isSendingReq(endUI) then
 				forceCancelPendingRequest(endUI)
@@ -3448,17 +3477,15 @@ local function runAutoTrade()
 	end
 
 	isActivelySending = false
-end
-
-AutoTradeCheckbox = createCheckbox(TopControlGroup, 5, "Запустить Auto-Trade", false, function(enabled)
+endAutoTradeCheckbox = createCheckbox(TopControlGroup, 5, T("start_auto_trade"), false, function(enabled)
 	if enabled then
 		if not isRunning then
 			isRunning = true
-			writeLog("=== АВТО-ТРЕЙД ЗАПУЩЕН (БЕСКОНЕЧНЫЙ ЦИКЛ) ===", Color3.fromRGB(120, 245, 155))
+			writeLog(T("auto_trade_started"), Color3.fromRGB(120, 245, 155))
 			task.spawn(runAutoTrade)
 		end
 	elseif isRunning then
-		stopAutoTrade("Статус: Остановлено пользователем")
+		stopAutoTrade(T("status_stopped"))
 	end
 end)
 
@@ -3472,4 +3499,25 @@ CloseBtn.MouseButton1Click:Connect(function()
 	})
 	tw:Play()
 	tw.Completed:Connect(function() ScreenGui:Destroy() end)
+end)
+
+-- === [ANTI-AFK] ===
+task.spawn(function()
+	while ScreenGui.Parent do
+		task.wait(ANTI_AFK_INTERVAL)
+		if not isRunning or not ENABLE_ANTI_AFK then continue end
+		pcall(function()
+			local char = LocalPlayer.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			if hum and hum.Health > 0 then
+				hum.Jump = true
+				task.wait(0.15)
+				local dir = Vector3.new(math.random(-1, 1), 0, math.random(-1, 1))
+				if dir.Magnitude < 0.1 then dir = Vector3.new(1, 0, 0) end
+				hum:Move(dir.Unit, true)
+				task.wait(0.25)
+				hum:Move(Vector3.zero, true)
+			end
+		end)
+	end
 end)
